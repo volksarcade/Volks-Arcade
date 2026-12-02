@@ -340,3 +340,33 @@ body:not(.account-authorized) #page-platform { display: none !important; }
 .launch-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.launch-actions .button{font-size:8px}
 .launch-next{color:#ffc274;background:#38251a}.launch-live{color:#ff8d92;background:#3a2026}
 @media(max-width:760px){.launch-hub{grid-template-columns:1fr;margin-bottom:18px}.launch-art{min-height:180px}.launch-art img{min-height:180px;max-height:210px;object-fit:cover}.launch-copy{padding:14px}.launch-copy h2{font-size:20px}.launch-destinations{gap:6px}.launch-destinations a{padding:8px}.launch-actions .button{font-size:7px}.merch-product-card{grid-template-columns:minmax(100px,.55fr) minmax(0,1fr)}.merch-product-mark,.merch-product-mark.tee{height:130px}.merch-product-buy{grid-column:2;display:flex;align-items:center;justify-content:space-between}.merch-future-strip{align-items:flex-start}}
+
+
+/* Homepage creator and multistream billboard */
+.creator-billboard{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:18px;overflow:hidden;margin:0 0 28px;padding:22px;border-color:#49333e;background:radial-gradient(ellipse at 9% 5%,rgba(209,67,111,.16),transparent 44%),linear-gradient(125deg,#19151d,#111319 72%)}
+.creator-billboard-main{min-width:0}
+.creator-billboard-main>.eyebrow{display:flex;align-items:center;gap:7px}
+.creator-billboard-main>.eyebrow i{width:6px;height:6px;border-radius:50%;background:#e65b91;box-shadow:0 0 12px #e65b91}
+.creator-billboard h2{margin:9px 0;font-size:clamp(24px,3vw,38px);line-height:1.08;letter-spacing:-.045em}
+.creator-billboard h2 em{color:#f05b86;font-style:normal}
+.creator-billboard-main>p,.creator-billboard-side>p{max-width:560px;margin:0;color:#a1a2aa;font-size:10px;line-height:1.7}
+.creator-billboard-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:17px 0 14px}
+.creator-platform{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #38343d;border-radius:6px;background:#14151b;color:#f0edf0;text-decoration:none;transition:border-color .18s,transform .18s,background .18s}
+.creator-platform:hover{transform:translateY(-2px);border-color:#bd597f;background:#1b171e}
+.creator-platform>span:nth-child(2){display:grid;gap:4px;min-width:0}
+.creator-platform b{font:8px var(--mono);letter-spacing:.09em}
+.creator-platform small{overflow:hidden;color:#a9a6ae;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.creator-platform-icon{display:grid;flex:none;width:28px;height:28px;place-items:center;border:1px solid #4a3541;border-radius:5px;background:#251922;color:#f18ba8;font-size:15px}
+.creator-platform.twitch .creator-platform-icon{border-color:#40345d;background:#211a30;color:#b99cff}
+.creator-platform.kick .creator-platform-icon{border-color:#34533c;background:#18251c;color:#8edc9d}
+.creator-platform>i{margin-left:auto;color:#85858f;font-style:normal}
+.creator-billboard-side{position:relative;display:flex;min-height:225px;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:18px;border:1px solid #513442;border-radius:7px;background:radial-gradient(circle at 78% 13%,rgba(233,81,139,.2),transparent 37%),linear-gradient(145deg,#21151f,#121319 75%)}
+.creator-billboard-side:after{position:absolute;top:0;right:0;width:120px;height:120px;border:1px solid rgba(238,105,153,.14);border-radius:50%;content:"";transform:translate(30%,-35%)}
+.creator-billboard-tiktok-mark{position:absolute;top:12px;right:22px;color:#f087a7;font-size:74px;line-height:1;text-shadow:3px 2px 0 #4fe0d0,-3px -2px 0 #e84c76;transform:rotate(-8deg)}
+.creator-billboard-side .eyebrow{position:relative;z-index:1;color:#f18ba8}
+.creator-billboard-side h3{position:relative;z-index:1;margin:7px 0;font-size:19px;line-height:1.18}
+.creator-billboard-side>p{position:relative;z-index:1;font-size:9px}
+.creator-billboard-tiktok-link{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:11px;border-top:1px solid #3d3039;color:#f2c3d1;font:7px var(--mono);letter-spacing:.09em;text-decoration:none}
+.creator-billboard-tiktok-link:hover{color:#fff}
+@media(max-width:760px){.creator-billboard{grid-template-columns:1fr;margin-bottom:18px;padding:15px}.creator-billboard-platforms{gap:6px}.creator-platform{gap:6px;padding:8px 7px}.creator-platform-icon{width:24px;height:24px}.creator-platform b{font-size:7px}.creator-platform small{font-size:7px}.creator-billboard-side{min-height:180px;padding:14px}}
+@media(max-width:420px){.creator-billboard-platforms{grid-template-columns:1fr}.creator-platform{padding:9px}.creator-billboard-side{min-height:165px}}
