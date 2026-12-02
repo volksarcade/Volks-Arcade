@@ -106,7 +106,40 @@
     .challenge-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 12px 28px rgba(0,0,0,.12)}
     .challenge-card .mission-symbol{text-shadow:0 0 22px rgba(240,75,77,.45)}
     @media(prefers-reduced-motion:reduce){.dashboard-grid>.feature-card,.activity-feature .activity-item,.leaderboard-card .leader-row{transition:none}.dashboard-grid>.feature-card:hover{transform:none}}
-  </style>
+  
+    /* Clearer global early-access summary and a focused content-first creator page. */
+    .launch-preview-notice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+    .launch-preview-notice>.launch-preview-summary{grid-column:2;grid-row:1;color:#d4d2d8}
+    .launch-preview-notice>details{grid-column:3;grid-row:1;position:relative}
+    .launch-preview-notice>details>summary{padding:5px 8px;border:1px solid #39333d;border-radius:4px;color:#c8bfc7;font:7px var(--mono);letter-spacing:.08em;cursor:pointer;list-style:none;white-space:nowrap}
+    .launch-preview-notice>details>summary::-webkit-details-marker{display:none}
+    .launch-preview-notice>details>summary:after{content:"+";margin-left:7px;color:#f1a2a7}
+    .launch-preview-notice>details[open]>summary:after{content:"−"}
+    .launch-preview-notice>details[open]{grid-column:1/-1;grid-row:2}
+    .launch-preview-notice>details>span{display:none}
+    .launch-preview-notice>details[open]>span{display:block;padding-top:9px;border-top:1px solid #302a32;color:#a9a5af;font-size:8px;line-height:1.55}
+    .content-page-intro{padding:22px 2px 14px}
+    .content-page-intro h1{font-size:clamp(32px,3vw,46px);margin:7px 0}
+    #page-content #creator-feed-hub{display:grid;gap:12px}
+    #page-content .creator-channel-hub,#page-content .creator-video-hub{margin:0;padding:18px;border-radius:10px;background:linear-gradient(145deg,#15171d,#111319 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+    #page-content .creator-hub-heading{margin-bottom:15px}
+    #page-content .creator-channel-card{border-color:#353943;border-radius:8px;background:linear-gradient(140deg,#1a1c23,#15171d);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    #page-content .creator-channel-card:hover{transform:translateY(-2px);border-color:#666b78;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+    #page-content .creator-channel-card.creator-tiktok{border-color:rgba(239,76,113,.42);background:linear-gradient(120deg,rgba(239,76,113,.1),rgba(19,22,28,.95) 72%)}
+    #page-content .creator-channel-card.creator-twitch{border-color:rgba(151,119,255,.27)}
+    #page-content .creator-channel-card.creator-kick{border-color:rgba(106,194,128,.27)}
+    #page-content .creator-video-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    #page-content .creator-video-card{border-color:#323641;border-radius:8px;background:linear-gradient(145deg,#171920,#13151b);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    #page-content .creator-video-card:hover{transform:translateY(-2px);border-color:#555b68;box-shadow:0 10px 22px rgba(0,0,0,.2)}
+    #page-content .creator-video-card.tiktok-profile-card{grid-column:1/-1;align-items:stretch;border-color:rgba(239,76,113,.4);background:linear-gradient(130deg,rgba(239,76,113,.075),#14161c 52%)}
+    #page-content .tiktok-profile-card .tiktok-profile-embed{min-height:430px;max-height:520px}
+    #page-content .creator-popular-links>a{border-color:#353943;border-radius:8px;background:#171920;transition:border-color .18s,transform .18s}
+    #page-content .creator-popular-links>a:hover{transform:translateY(-2px);border-color:#727784}
+    @media(max-width:900px){#page-content .creator-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.launch-preview-notice{grid-template-columns:auto minmax(0,1fr);gap:5px 10px}.launch-preview-notice>.launch-preview-summary{grid-column:1/-1;grid-row:2}.launch-preview-notice>details{grid-column:2;grid-row:1;justify-self:end}.launch-preview-notice>details[open]{grid-column:1/-1;grid-row:3}}
+    @media(max-width:620px){#page-content .creator-channel-hub,#page-content .creator-video-hub{padding:13px}#page-content .creator-video-grid{grid-template-columns:1fr}#page-content .creator-video-card.tiktok-profile-card{grid-column:1/-1}#page-content .tiktok-profile-card .tiktok-profile-embed{min-height:380px;max-height:450px}}
+    @media(prefers-reduced-motion:reduce){#page-content .creator-channel-card,#page-content .creator-video-card,#page-content .creator-popular-links>a{transition:none}#page-content .creator-channel-card:hover,#page-content .creator-video-card:hover,#page-content .creator-popular-links>a:hover{transform:none}}
+</style>
 
 </head>
 <body>
@@ -160,7 +193,7 @@
         </div>
       </header>
 
-      <aside class="launch-preview-notice" role="status"><b>EARLY ACCESS</b><span>Player accounts, profiles, faction and staff requests, community chat and personal VA Coin wallets use the live account database. Server-verified XP and monthly scores are live for Snake (+15 XP per run), Noughts & Crosses (+15 XP per completed round), Snakes & Ladders (+100 XP per win), Checkers (+100 XP per win), Chess (+100 XP per CPU checkmate win), Tetris (5% growth per level), Dino Run (5% growth per 10 seconds) and Flappy Bird (+15 XP after a verified pipe pass) and Pong (+100 XP per verified win), Breakout (5% growth per wave survived). Other game rewards, daily and weekly challenges and streak bonuses are coming soon. VA Coin purchases use PayPal Live checkout; coins are credited only after PayPal confirms payment. Live-stream and automatic video updates are coming soon; sample cards are demonstrations, not real member records.</span></aside>
+      <aside class="launch-preview-notice" role="status"><b>EARLY ACCESS</b><span class="launch-preview-summary">Player accounts, community chat and VA Coin checkout are live. Verified XP works in 10 games; daily challenges and automatic stream/video updates are still in progress.</span><details><summary>More details</summary><span>Player accounts, profiles, faction and staff requests, community chat and personal VA Coin wallets use the live account database. Server-verified XP and monthly scores are live for Snake (+15 XP per run), Noughts & Crosses (+15 XP per completed round), Snakes & Ladders (+100 XP per win), Checkers (+100 XP per win), Chess (+100 XP per CPU checkmate win), Tetris (5% growth per level), Dino Run (5% growth per 10 seconds) and Flappy Bird (+15 XP after a verified pipe pass) and Pong (+100 XP per verified win), Breakout (5% growth per wave survived). Other game rewards, daily and weekly challenges and streak bonuses are coming soon. VA Coin purchases use PayPal Live checkout; coins are credited only after PayPal confirms payment. Live-stream and automatic video updates are coming soon; sample cards are demonstrations, not real member records.</span></details></aside>
 
       <div class="page-wrap">
         <section class="page active" id="page-home">
@@ -239,8 +272,7 @@
         </section>
 
         <section class="page" id="page-content">
-          <div class="page-intro"><span class="eyebrow"><i></i> CREATOR DESK // VOLK</span><h1>Made to <em>be replayed.</em></h1><p>Streams, clips and stories from the Volks Arcade creator desk.</p></div>
-          <div class="content-feature"><div class="content-feature-art"><div class="signal-rings"><i></i><i></i><i></i><span>V</span></div><span class="content-art-label">VOLK // TRANSMISSION 001</span><span class="play-button">▶</span></div><div class="content-feature-copy"><span class="live-tag"><i></i> FEATURED DROP</span><h2>Welcome to<br/>the <em>Arcade.</em></h2><p>Gameplay, live sessions and community highlights. Follow the feed for the next drop.</p><div class="content-tags"><span>COMMUNITY</span><span>GAMING</span><span>VOLK'S ARCADE</span></div><button class="button button-primary" data-go="socials">Find Volks Arcade <b>↗</b></button></div></div>
+          <div class="page-intro content-page-intro"><span class="eyebrow"><i></i> CONTENT // CLIPS + LIVE</span><h1>Latest from <em>Volks Arcade.</em></h1><p>TikTok clips, featured YouTube videos and live channels on Twitch and Kick, all in one place.</p></div>
           <div id="creator-feed-hub" aria-live="polite"><div class="empty-state">Loading creator videos…</div></div>
         </section>
 
@@ -306,7 +338,7 @@
   <div class="game-backdrop" id="game-backdrop" aria-hidden="true"><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title"><div class="game-modal-top"><div><span class="eyebrow" id="game-mode-label">ARCADE GAME</span><h2 id="game-title">Snake</h2></div><button class="close-button" id="game-close" aria-label="Close game">×</button></div><div id="game-mount"></div></section></div>
   <script src="backend-config.js"></script>
   <script src="backend-client.js?v=20261021-paypal-coins1"></script>
-  <script src="app.js?v=20261104-public-merch-links"></script>
+  <script src="app.js?v=20261203-content-refresh"></script>
 </body>
 </html>
 
