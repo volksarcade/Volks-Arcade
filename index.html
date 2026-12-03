@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261203-home-audit4" />
+  <link rel="stylesheet" href="styles.css?v=20261203-home-audit5" />
   <style>
     .broadcast-billboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:12px;overflow:hidden;margin:0 0 28px;padding:12px;border:1px solid #39313d;background:linear-gradient(120deg,#15151c,#101116)}
     .broadcast-hero{position:relative;display:flex;min-height:370px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;border:1px solid #37313b;border-radius:7px;background:radial-gradient(ellipse at 60% 45%,rgba(204,52,87,.23),transparent 48%),linear-gradient(115deg,#21161b,#101116 64%)}
@@ -589,6 +589,17 @@
     #page-home .leaderboard-card .weekly-no-scores>b{grid-column:2;grid-row:1;align-self:end}
     #page-home .leaderboard-card .weekly-no-scores>small{grid-column:2;grid-row:2;align-self:start}
     #page-home .leaderboard-card .weekly-no-scores>button{grid-column:3;grid-row:1 / span 2;justify-self:end;white-space:nowrap}
+
+
+    /* Keep the weekly panel and challenge panel balanced without a hollow leaderboard. */
+    #page-home .leaderboard-card{min-height:250px;display:flex;flex-direction:column}
+    #page-home .leaderboard-card .weekly-leaderboard{flex:1}
+    #page-home .leaderboard-card .weekly-no-scores{min-height:88px}
+    #page-home .challenge-card{min-height:250px;padding:16px}
+    #page-home .challenge-card .mission-symbol{margin:10px 0 0;font-size:24px}
+    #page-home .challenge-card p{max-width:290px}
+    #page-home .challenge-card .mission-reward{margin-top:9px;padding:8px 0}
+    @media(max-width:900px){#page-home .leaderboard-card{min-height:0}#page-home .challenge-card{min-height:0}}
 
 </style>
 
