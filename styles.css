@@ -502,3 +502,32 @@ body{font-size:15px}
 #page-admin .staff-note-item{grid-template-columns:28px minmax(220px,1fr) auto auto auto auto}
 #page-admin .staff-note-item.done .staff-note-text{text-decoration:none;color:#c4c8d0}
 @media(max-width:760px){#page-admin .staff-note-item{grid-template-columns:30px minmax(0,1fr) auto}}
+
+#modal:has(.auth-simple){width:min(460px,100%);max-height:88vh;padding:24px 26px;border-color:#3a323b;background:radial-gradient(ellipse at 50% 0,rgba(240,75,77,.1),transparent 42%),#13151b}
+.auth-simple{text-align:left;padding:0}
+.auth-brandmark{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 14px;border-radius:12px;background:linear-gradient(145deg,#f04b4d,#8f252e);box-shadow:0 8px 24px rgba(240,75,77,.22);color:#fff;font:800 14px var(--mono);letter-spacing:-.08em}
+.auth-simple .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 18px;border:1px solid #30333c;border-radius:9px;background:#0e1015}
+.auth-simple .auth-tabs button{min-height:40px;border:0;border-radius:6px;background:transparent;color:#a3a7b1;font:700 12px var(--mono);letter-spacing:.06em;cursor:pointer}
+.auth-simple .auth-tabs button.active{background:#242029;color:#fff;box-shadow:inset 0 0 0 1px #49343a}
+.auth-simple h3{text-align:center;font-size:24px;line-height:1.15;letter-spacing:-.04em;margin:0 0 7px}
+.auth-simple p{text-align:center;font-size:14px;line-height:1.5;color:#a8acb6;max-width:380px;margin:0 auto 14px}
+.auth-simple .google-auth-button{width:100%;min-height:44px;margin:0 0 11px;border-radius:8px;font-size:14px}
+.auth-simple .auth-google-note{display:block;margin:0 0 14px;text-align:center;color:#9297a2;font:12px/1.45 var(--font);letter-spacing:0}
+.auth-simple #auth-preview-form{display:grid;gap:11px}
+.auth-simple .form-field{display:grid;gap:6px;margin:0}
+.auth-simple .form-field label{font:700 11px var(--mono);letter-spacing:.07em;color:#c4c7cf}
+.auth-simple input.field-input{min-height:47px;padding:11px 13px;font-size:15px;border-radius:8px}
+.auth-simple .auth-resend-button{justify-self:start;min-height:34px;font-size:12px}
+.auth-simple .auth-actions{display:grid;grid-template-columns:auto 1fr;gap:9px;margin-top:3px}
+.auth-simple .auth-actions .button{height:45px;border-radius:8px;font-size:13px}
+.auth-simple .auth-secure-note{display:block;margin-top:13px;text-align:center;color:#9297a2;font:12px/1.45 var(--font);letter-spacing:0}
+.auth-simple .auth-privacy-link{display:block;margin-top:9px;text-align:center;font-size:12px}
+.auth-simple .signup-advanced{margin:3px 0 0;padding:11px 12px;border:1px solid #30333c;border-radius:8px;background:#101218}
+.auth-simple .signup-advanced summary{cursor:pointer;color:#bdc0c8;font-size:13px;font-weight:700;list-style:none}
+.auth-simple .signup-advanced summary::-webkit-details-marker{display:none}
+.auth-simple .signup-advanced summary:after{content:'+';float:right;color:#f2787b;font-size:18px;line-height:14px}
+.auth-simple .signup-advanced[open] summary:after{content:'−'}
+.auth-simple .signup-advanced[open]{display:grid;gap:12px;margin-top:4px}
+.auth-simple .signup-advanced fieldset{margin:0;padding:12px;border-radius:8px}
+.auth-simple .signup-advanced p,.auth-simple .signup-advanced small,.auth-simple .signup-advanced label{font-size:13px}
+@media(max-width:520px){#modal:has(.auth-simple){padding:20px 16px}.auth-simple h3{font-size:22px}}
