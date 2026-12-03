@@ -498,3 +498,7 @@ body{font-size:15px}
   #page-admin .staff-note-item select{grid-column:2;grid-row:3;width:max-content}
   #page-admin .staff-note-item>button{grid-column:3;grid-row:3}
 }
+
+#page-admin .staff-note-item{grid-template-columns:28px minmax(220px,1fr) auto auto auto auto}
+#page-admin .staff-note-item.done .staff-note-text{text-decoration:none;color:#c4c8d0}
+@media(max-width:760px){#page-admin .staff-note-item{grid-template-columns:30px minmax(0,1fr) auto}}
