@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261203-readable3" />
+  <link rel="stylesheet" href="styles.css?v=20261203-readable4" />
   <style>
     .broadcast-billboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:12px;overflow:hidden;margin:0 0 28px;padding:12px;border:1px solid #39313d;background:linear-gradient(120deg,#15151c,#101116)}
     .broadcast-hero{position:relative;display:flex;min-height:370px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;border:1px solid #37313b;border-radius:7px;background:radial-gradient(ellipse at 60% 45%,rgba(204,52,87,.23),transparent 48%),linear-gradient(115deg,#21161b,#101116 64%)}
@@ -709,6 +709,91 @@
     #page-store .merch-product-buy>b small{font-size:11px}
     #page-store .store-balances small{font-size:11px}
     @media(max-width:720px){.launch-preview-notice{font-size:12px}.launch-preview-summary{font-size:12px!important}}
+
+
+    /* Readability pass for Home profile, discovery cards, shortcuts, and player rows. */
+    #page-home .welcome-panel .eyebrow,#page-home .dashboard-grid .feature-index{font-size:11px}
+    #page-home .welcome-panel .panel-heading h2{font-size:18px}
+    #page-home .player-summary .status-line{font-size:11px}
+    #page-home .player-summary h3{font-size:19px}
+    #page-home .player-summary p{font-size:13px}
+    #page-home .rank-chip{font-size:11px}
+    #page-home .xp-label,#page-home .xp-foot{font-size:11px}
+    #page-home .xp-label b{font-size:16px}
+    #page-home .xp-label small{font-size:11px}
+    #page-home .text-link{font-size:11px}
+    #page-home .summary-stats b{font-size:18px}
+    #page-home .summary-stats span{font-size:10px}
+    #page-home .faction-info small{font-size:10px;line-height:1.4}
+    #page-home .faction-info b{font-size:12px;line-height:1.4}
+    #page-home .faction-info i{font-size:10px;line-height:1.4}
+    #page-home .activity-feature .feature-index,#page-home .home-contact-feature .feature-index{font-size:11px}
+    #page-home .activity-feature .preview-chip,#page-home .home-contact-feature .preview-chip{font-size:10px}
+    #page-home .activity-feature .activity-item{font-size:13px;line-height:1.45;min-height:54px}
+    #page-home .activity-feature .activity-item>span:last-child{font-size:13px;line-height:1.45}
+    #page-home .activity-feature .activity-item small,#page-home .activity-feature .activity-item>span:last-child>small{font-size:11px;line-height:1.4}
+    #page-home .home-contact-intro h3{font-size:19px}
+    #page-home .home-contact-intro p{font-size:13px;line-height:1.55}
+    #page-home .home-contact-links>a{min-height:42px}
+    #page-home .home-contact-links>a>span:nth-child(2)>b{font-size:12px}
+    #page-home .home-contact-links>a>span:nth-child(2)>small{font-size:11px}
+    #page-home .home-contact-arrow{font-size:13px}
+    #page-home .about-pathways-intro p{font-size:14px;line-height:1.65}
+    #page-home .home-pathway{min-height:76px;grid-template-columns:34px minmax(0,1fr) 14px;gap:8px}
+    #page-home .home-pathway-copy b{font-size:14px;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip}
+    #page-home .home-pathway-copy small{font-size:12px;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip}
+    #page-home .home-pathway-arrow{font-size:14px}
+    #page-home .dashboard-grid .soon-tag{font-size:10px}
+    #page-home .below-grid>.challenge-card p{font-size:13px}
+    #page-home .leaderboard-card .weekly-no-scores b{font-size:14px}
+    #page-home .leaderboard-card .weekly-no-scores small{font-size:12px}
+    #page-home .leaderboard-card .weekly-no-scores button{font-size:11px}
+    #page-home .home-contact-setup span{font-size:10px}
+    /* Make account and progression details legible wherever they appear. */
+    .profile-identity p,.profile-mini-stats,.profile-mini-stats b,.profile-faction-row b,.profile-faction-row small,.faction-profile p,.faction-profile small{font-size:12px}
+    .profile-mini-stats{line-height:1.5;flex-wrap:wrap}
+    .profile-identity p{line-height:1.5}
+    .badge-item,.badge-item small,.profile-level .xp-foot,.profile-level .eyebrow{font-size:11px}
+    .profile-social-links a>span,.profile-store-shortcut p{font-size:12px}
+    /* Guild descriptions, player names, faction ranks and requirements. */
+    #page-guilds .page-intro p{font-size:15px}
+    #page-guilds .rank-global .eyebrow,#page-guilds .rank-global>span:not(.eyebrow),#page-guilds .rank-global small{font-size:12px}
+    #page-guilds .rank-global strong{font-size:38px}
+    #page-guilds .rank-global p{font-size:13px;line-height:1.6}
+    #page-guilds .rank-faction small{font-size:11px}
+    #page-guilds .rank-faction b{font-size:13px}
+    #page-guilds .rank-visual-label{font-size:10px}
+    #page-guilds .section-heading .eyebrow,#page-guilds .section-heading .muted-label{font-size:11px}
+    #page-guilds .guild-status,#page-guilds .guild-spaces{font-size:10px}
+    #page-guilds .guild-card .eyebrow{font-size:11px}
+    #page-guilds .guild-card h3{font-size:19px;line-height:1.2}
+    #page-guilds .guild-card p{min-height:0;font-size:13px;line-height:1.6}
+    #page-guilds .guild-stats b{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+    #page-guilds .guild-stats small{font-size:10px;line-height:1.4}
+    #page-guilds .faction-requirements{font-size:10px}
+    #page-guilds .faction-requirements small{font-size:12px}
+    #page-guilds .faction-roster-heading>b{font-size:11px}
+    #page-guilds .faction-roster-heading small{font-size:10px}
+    #page-guilds .faction-player-row{min-height:44px;padding:7px 8px}
+    #page-guilds .faction-player-row b{font-size:13px}
+    #page-guilds .faction-player-row small,#page-guilds .faction-player-row strong{font-size:10px;line-height:1.4}
+    #page-guilds .faction-roster-empty{font-size:12px}
+    #page-guilds .faction-join-callout>b{font-size:11px}
+    #page-guilds .faction-join-callout>span{font-size:12px}
+    #page-guilds .guild-card>.button{font-size:12px}
+    /* Catch small labels in other sections too. */
+    #page-content .creator-channel-card small,#page-content .creator-popular-links small{font-size:11px}
+    #page-content .creator-youtube-copy b{font-size:13px}
+    #page-content .creator-youtube-copy em,#page-content .creator-more-copy em{font-size:11px}
+    #page-content .content-jump-nav button{font-size:11px}
+    #page-content .content-feature-setup .content-art-label{font-size:10px}
+    #page-community .activity-item,#page-community .activity-item small{font-size:12px}
+    #page-members .member-card p{font-size:13px}
+    #page-platform .platform-roster-heading>div>b,#page-platform .platform-chat-members .chat-member-name{font-size:13px}
+    #page-platform .platform-roster-filters button{font-size:11px}
+    .notification-item time,.chat-mention-chip small{font-size:10px}
+    .public-profile-layout .game-tags span,.public-profile-privacy{font-size:11px;line-height:1.5}
+    @media(max-width:720px){#page-home .home-pathway{min-height:74px}#page-guilds .guild-stats{flex-wrap:wrap;gap:10px}#page-guilds .guild-stats span{min-width:42%}}
 
 </style>
 
