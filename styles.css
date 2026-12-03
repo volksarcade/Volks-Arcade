@@ -395,3 +395,25 @@ body:not(.account-authorized) #page-platform { display: none !important; }
 @media(max-width:900px){.broadcast-billboard{grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr)}.broadcast-hero{min-height:340px;padding:16px}.broadcast-platforms{padding:13px}.broadcast-platform{grid-template-columns:34px minmax(0,1fr) 16px;gap:8px}.broadcast-platform-note{display:none}.broadcast-platform-symbol{width:32px;height:32px}}
 @media(max-width:720px){.broadcast-billboard{grid-template-columns:1fr;margin-bottom:18px;padding:8px}.broadcast-hero{min-height:340px}.broadcast-avatar{object-position:center}.broadcast-platforms{padding:14px}.broadcast-platform-note{display:block}}
 @media(max-width:420px){.broadcast-hero{min-height:315px;padding:14px}.broadcast-topline{font-size:6px}.broadcast-copy h2{font-size:36px}.broadcast-platform{grid-template-columns:34px minmax(0,1fr) auto 16px}.broadcast-platform-note{font-size:6px}}
+
+
+/* Site-wide readability pass: keep decorative details compact while making actual UI copy comfortable to read. */
+body{font-size:15px}
+.sidebar .brand-copy b{font-size:13px}.sidebar .brand-copy small{font-size:10px}.side-label{font-size:10px}
+.nav-item{font-size:13px}.nav-item kbd,.nav-pill{font-size:10px}
+.topbar .breadcrumb{font-size:11px}.system-status{font-size:10px}
+.button{font-size:12px}.button.compact{font-size:11px}
+.eyebrow{font-size:10px}.hero-coord,.hero-overline{font-size:10px}.hero-description{font-size:14px;max-width:390px}
+.page p{font-size:14px;line-height:1.65}
+.page-intro p{font-size:15px}
+.feature-card p,.challenge-card p,.content-tile p,.game-card-info p,.guild-card p,.member-card p,.social-card p,.profile-identity p,.creator-video-card p,.creator-feed-note,.demo-note,.field-hint,.merch-shop-head p,.merch-product-copy p,.merch-future-strip p,.merch-shop-note{font-size:13px;line-height:1.6}
+.activity-item{font-size:12px}.activity-item small{font:10px var(--mono)}
+.leader-name small,.leader-row .leader-name small{font-size:10px}.leader-row .leader-name b{font-size:12px}
+.muted,.muted-label,.status-line,.hero-foot,.page-footer{font-size:10px}
+.filter-chip,.leaderboard-summary{font-size:10px}.leaderboard-summary small{font-size:9px}
+.content-tile .text-link,.creator-platform small,.creator-feed-note,.creator-popular-links small,.creator-channel-card small,.broadcast-platform-note{font-size:10px}
+.merch-live-label{font-size:9px}.merch-product-copy h3{font-size:15px}.merch-product-buy{font-size:12px}
+.store-sections button,.store-section-nav button{font-size:12px}
+.demo-note,.field-hint{color:#a6aab4}.broadcast-feed-link{font-size:10px}
+@media(max-width:720px){body{font-size:15px}.page-wrap{padding:18px 16px}.page p{font-size:14px}.nav-item{font-size:13px}.hero-description{font-size:14px}}
+@media(max-width:420px){.page-intro p{font-size:14px}.button{font-size:12px}.hero-description{font-size:13px}}
