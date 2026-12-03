@@ -376,6 +376,41 @@
     @media(max-width:560px){#page-store .store-page-intro{grid-template-columns:minmax(0,1fr) 85px;gap:8px;padding:16px}#page-store .store-page-copy h1{font-size:34px}#page-store .store-page-copy p{font-size:10px}#page-store .store-hero-mark span{display:none}#page-store .store-jump-nav button{padding:8px 9px;font-size:9px}#page-store .merch-shop{padding:13px}#page-store .merch-shop-head{align-items:flex-start;flex-direction:column}#page-store .merch-product-grid{grid-template-columns:1fr}#page-store .merch-product-card{grid-template-rows:180px auto auto}#page-store .merch-product-mark,#page-store .merch-product-mark.tee{height:180px}#page-store .exchange-options{grid-template-columns:1fr}#page-store .coin-pack-grid{grid-template-columns:1fr}#page-store .store-catalog .reward-row{align-items:flex-start;flex-wrap:wrap}#page-store .store-catalog .buy-button{margin-left:auto}}
     @media(prefers-reduced-motion:reduce){#page-store .merch-product-card,#page-store .merch-product-mark img,#page-store .exchange-options button,#page-store .coin-pack-grid article,#page-store .store-catalog .reward-row{transition:none}#page-store .merch-product-card:hover,#page-store .exchange-options button:hover,#page-store .coin-pack-grid article:hover,#page-store .store-catalog .reward-row:hover{transform:none}}
 
+
+    /* VA Store polish: compact product tiles, clearer groups and a transparent VA mark. */
+    #page-store .store-hero-mark img{background:transparent;filter:drop-shadow(0 8px 20px rgba(255,255,255,.14))}
+    #page-store .store-page-intro{background:radial-gradient(ellipse at 84% 55%,rgba(232,75,97,.12),transparent 34%),linear-gradient(120deg,#19171d,#111319 72%)}
+    #page-store .store-jump-nav button{min-height:38px}
+    #page-store .merch-shop{padding:17px;background:linear-gradient(150deg,#16181f,#111319 76%)}
+    #page-store .merch-shop-head{display:flex;justify-content:space-between}
+    #page-store .merch-shop-head>div{min-width:0}
+    #page-store .merch-shop-head .button{flex:none}
+    #page-store .merch-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    #page-store .merch-product-card{grid-template-rows:128px minmax(74px,1fr) auto;gap:9px;padding:10px;border-radius:9px}
+    #page-store .merch-product-mark,#page-store .merch-product-mark.tee{height:128px;padding:7px;border-radius:7px;background:radial-gradient(ellipse at 50% 18%,rgba(239,83,101,.09),transparent 62%),#101218}
+    #page-store .merch-product-mark img{object-fit:contain}
+    #page-store .merch-product-copy h3{font-size:13px}
+    #page-store .merch-product-copy p{font-size:9px;line-height:1.42}
+    #page-store .merch-product-buy{gap:6px}
+    #page-store .merch-product-buy>b{font-size:14px}
+    #page-store .merch-product-buy .button{min-height:31px;padding:0 8px;font-size:8px}
+    #page-store .store-economy-grid{align-items:stretch}
+    #page-store .store-balance-card,#page-store .xp-exchange-card{border-radius:11px}
+    #page-store .coin-history-card{margin:12px 0!important;padding:14px 16px;background:linear-gradient(145deg,#15171e,#111319)}
+    #page-store #store-coin-history .staff-notes-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+    #page-store #store-coin-history .admin-staff-row{min-width:0;gap:8px;padding:9px;border:1px solid #2c3039;border-radius:8px;background:#15171d}
+    #page-store #store-coin-history .admin-staff-row>span b{font-size:9px}
+    #page-store #store-coin-history .admin-staff-row>span small{font-size:7px}
+    #page-store #store-coin-history .admin-staff-row>b{font-size:9px;white-space:nowrap}
+    #page-store .coin-packs,#page-store .store-cosmetics-section{padding:18px;border:1px solid #30343e;border-radius:12px;background:linear-gradient(145deg,#15171e,#111319 76%)}
+    #page-store .coin-packs .section-heading,#page-store .store-cosmetics-section .section-heading{margin-bottom:12px}
+    #page-store .coin-pack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #page-store .store-catalog .reward-row{min-height:58px}
+    @media(max-width:1250px){#page-store .merch-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:950px){#page-store .merch-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-store #store-coin-history .staff-notes-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){#page-store .merch-shop-head{align-items:flex-start;flex-direction:row}#page-store .coin-packs,#page-store .store-cosmetics-section{padding:14px}}
+    @media(max-width:560px){#page-store .merch-shop-head{flex-direction:column}#page-store .merch-product-grid,#page-store .coin-pack-grid{grid-template-columns:1fr}#page-store .merch-product-card{grid-template-columns:90px minmax(0,1fr);grid-template-rows:minmax(95px,auto) auto;align-items:center;gap:8px}#page-store .merch-product-mark,#page-store .merch-product-mark.tee{grid-column:1;grid-row:1/3;width:90px;height:112px;padding:5px}#page-store .merch-product-copy{grid-column:2;grid-row:1}#page-store .merch-product-buy{grid-column:2;grid-row:2}#page-store #store-coin-history .staff-notes-list{grid-template-columns:1fr}#page-store .coin-packs,#page-store .store-cosmetics-section{padding:12px}}
+
 </style>
 
 </head>
