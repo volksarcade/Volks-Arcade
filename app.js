@@ -285,7 +285,7 @@
     const sanction=data.memberOverrides[data.profile.display]||{},suspended=sanction.status==='suspended'&&sanction.endsAt&&new Date(sanction.endsAt).getTime()>Date.now();if(sanction.status==='banned'&&name!=='admin'){showToast('This account is banned from the platform.');return;}if(suspended&&(sanction.categories||[]).some(category=>category==='platform'&&name==='platform'||category==='chat'&&name==='platform'||category===name)){showToast(`Access to ${name} is suspended until ${new Date(sanction.endsAt).toLocaleString('en-GB')}.`);return;}
     document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === `page-${name}`));
     document.querySelectorAll('[data-route]').forEach(b => b.classList.toggle('active', b.dataset.route === name));
-    const labels = {home:'HOME', content:'CONTENT', arcade:'ARCADE', store:'VA STORE', community:'COMMUNITY', platform:'PLATFORM CHAT', guilds:'GUILDS / FACTIONS', members:'MEMBERS', profile:'PLAYER PROFILE', socials:'SOCIALS', premium:'PREMIUM', admin:'ADMIN PREVIEW'};
+    const labels = {home:'HOME', content:'CONTENT', arcade:'ARCADE', store:'VA STORE', community:'COMMUNITY', platform:'PLATFORM CHAT', guilds:'GUILDS / ORGS', members:'MEMBERS', profile:'PLAYER PROFILE', socials:'SOCIALS', premium:'PREMIUM', admin:'ADMIN PREVIEW'};
     document.getElementById('page-title').textContent = labels[name] || 'HOME';
     history.replaceState(null, '', `#${name}`);
     closeSidebar();
