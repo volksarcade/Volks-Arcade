@@ -166,8 +166,16 @@
     hosts.forEach(host=>host.innerHTML='<div class="empty-state">Loading live rankings…</div>');
     try{
       const backend=await window.VABackendReady,rows=await backend.weeklyXpLeaderboard(10);
-      const markup=rows.length?rows.map((row,index)=>`<div class="leader-row"><span class="leader-place ${index===0?'first':index===1?'second':''}">${String(row.place||index+1).padStart(2,'0')}</span><span class="avatar ${['avatar-cyan','avatar-purple','avatar-amber'][index%3]}">${esc(String(row.username||'P').trim().charAt(0).toUpperCase())}</span><span class="leader-name"><b><button type="button" class="profile-name-link" data-view-profile-name="${esc(row.username)}">${esc(row.username)}</button></b><small>VOLKS ARCADE · THIS WEEK</small></span><span class="leader-xp">${num(row.weekly_xp)} <small>XP</small></span><span class="leader-badge">✦</span></div>`).join(''):'<div class="empty-state">No public player profiles are available for this ranking.</div>';
-      hosts.forEach(host=>host.innerHTML=markup);
+      const scoredRows=rows.filter(row=>num(row.weekly_xp)>0);
+      hosts.forEach(host=>{
+        if(!rows.length){host.innerHTML='<div class="empty-state">No public player profiles are available for this ranking.</div>';return;}
+        if(!scoredRows.length){host.innerHTML='<div class="empty-state weekly-no-scores"><b>No XP logged this week yet.</b><small>Play an XP-enabled game to claim the top spot.</small><button type="button" class="button button-dark compact" data-go="arcade">PLAY A GAME ↗</button></div>';return;}
+        const limit=host.id==='home-weekly-leaderboard'?5:10;
+        host.innerHTML=scoredRows.slice(0,limit).map((row,index)=>{
+          const place=String(row.place||index+1).padStart(2,'0'),name=esc(row.username),avatar=esc(String(row.username||'P').trim().charAt(0).toUpperCase());
+          return '<div class="leader-row"><span class="leader-place '+(index===0?'first':index===1?'second':'')+'">'+place+'</span><span class="avatar '+['avatar-cyan','avatar-purple','avatar-amber'][index%3]+'">'+avatar+'</span><span class="leader-name"><b><button type="button" class="profile-name-link" data-view-profile-name="'+name+'">'+name+'</button></b><small>VOLKS ARCADE · THIS WEEK</small></span><span class="leader-xp">'+num(row.weekly_xp)+' <small>XP</small></span><span class="leader-badge">✦</span></div>';
+        }).join('');
+      });
     }catch(error){console.warn('Weekly rankings could not load:',error.message);hosts.forEach(host=>host.innerHTML='<div class="empty-state">Weekly rankings are temporarily unavailable.</div>');}
   }
   function renderRecentActivity() {
