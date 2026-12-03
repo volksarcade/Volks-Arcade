@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261202-broadcast-art" />
+  <link rel="stylesheet" href="styles.css?v=20261203-home-audit2" />
   <style>
     .broadcast-billboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:12px;overflow:hidden;margin:0 0 28px;padding:12px;border:1px solid #39313d;background:linear-gradient(120deg,#15151c,#101116)}
     .broadcast-hero{position:relative;display:flex;min-height:370px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;border:1px solid #37313b;border-radius:7px;background:radial-gradient(ellipse at 60% 45%,rgba(204,52,87,.23),transparent 48%),linear-gradient(115deg,#21161b,#101116 64%)}
@@ -530,6 +530,46 @@
     @media(max-width:620px){#page-home .dashboard-grid>.activity-feature{min-height:0;padding:14px}#page-home .dashboard-grid>.activity-feature .activity-list{grid-template-columns:1fr;margin:10px 0 8px}#page-home .dashboard-grid>.activity-feature>.text-link{position:static;display:inline-flex;margin-left:auto}#page-home .dashboard-grid>.activity-feature .activity-item small{display:block;margin:2px 0 0}#page-home .home-pathway-grid{grid-template-columns:1fr}#page-home .home-pathway{grid-template-columns:32px minmax(0,1fr) 12px;min-height:56px}}
     @media(prefers-reduced-motion:reduce){#page-home .home-pathway{transition:none}#page-home .home-pathway:hover{transform:none}}
 
+
+    /* Home page finishing pass: clearer section hierarchy, calmer card density, and visible activity. */
+    #page-home .section-heading{margin:32px 1px 14px}
+    #page-home .section-heading h2{font-size:clamp(21px,2.2vw,27px);letter-spacing:-.055em}
+    #page-home .section-heading h2 span{color:#f07a86}
+    #page-home .dashboard-grid{align-items:stretch;gap:14px}
+    #page-home .dashboard-grid>.feature-card{min-height:250px;padding:18px;border-radius:13px}
+    #page-home .dashboard-grid>.arcade-feature{min-height:250px}
+    #page-home .dashboard-grid>.stream-feature{min-height:250px}
+    #page-home .dashboard-grid>.activity-feature{min-height:170px;padding-bottom:46px}
+    #page-home .dashboard-grid .feature-head{gap:10px}
+    #page-home .dashboard-grid .feature-index{font-size:8px;letter-spacing:.12em}
+    #page-home .dashboard-grid .soon-tag,#page-home .dashboard-grid .preview-chip{font-size:7px}
+    #page-home .dashboard-grid .feature-card h3{font-size:19px;line-height:1.1;letter-spacing:-.045em}
+    #page-home .dashboard-grid .feature-card>p{max-width:42ch;color:#aeb1bc;font-size:10px;line-height:1.65}
+    #page-home .home-creator-clips{gap:9px}
+    #page-home .activity-feature .activity-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0 10px}
+    #page-home .activity-feature .activity-item{min-width:0;min-height:53px;padding:8px 9px;font-size:9px}
+    #page-home .activity-feature>.text-link{position:absolute;right:17px;bottom:16px}
+    #page-home .below-grid{gap:14px;margin-top:14px}
+    #page-home .leaderboard-card,#page-home .challenge-card{border-radius:13px}
+    #page-home .leaderboard-card{padding:18px}
+    #page-home .leaderboard-card .weekly-no-scores{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;margin:14px 0 6px;padding:14px;border:1px solid #303541;border-radius:10px;background:linear-gradient(110deg,rgba(106,216,219,.07),rgba(255,255,255,.015))}
+    #page-home .leaderboard-card .weekly-no-scores:before{content:'✦';display:grid;width:36px;height:36px;place-items:center;border:1px solid #384049;border-radius:9px;background:#171d22;color:#78dadd;font-size:17px}
+    #page-home .leaderboard-card .weekly-no-scores b{display:block;color:#f1f2f4;font-size:11px}
+    #page-home .leaderboard-card .weekly-no-scores small{display:block;margin-top:4px;color:#a4a9b4;font-size:9px}
+    #page-home .leaderboard-card .weekly-no-scores button{padding:8px 10px;border:1px solid #43505a;border-radius:7px;background:#1a2328;color:#d9f2f2;font-size:9px;cursor:pointer}
+    #page-home .challenge-card{min-height:100%;padding:18px}
+    #page-home .about-pathways{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.3fr);align-items:center;gap:24px;margin-top:14px;padding:20px;border-radius:13px;background:radial-gradient(ellipse at 0 0,rgba(240,75,77,.08),transparent 42%),linear-gradient(145deg,#15171d,#111319)}
+    #page-home .about-pathways-intro h2{margin:7px 0;font-size:clamp(20px,2vw,26px);letter-spacing:-.055em}
+    #page-home .about-pathways-intro h2 span{color:#f07885}
+    #page-home .about-pathways-intro p{margin:0;color:#9fa3ad;font-size:10px;line-height:1.6}
+    #page-home .home-pathway-grid{gap:9px}
+    #page-home .home-pathway-grid .home-pathway{min-height:76px;padding:11px 12px;border-radius:10px;background:linear-gradient(140deg,#1b1e26,#14161c);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    #page-home .home-pathway-grid .home-pathway:hover{transform:translateY(-2px);border-color:#5b505b;background:linear-gradient(140deg,#23212a,#17191f)}
+    @media(max-width:1050px){#page-home .about-pathways{grid-template-columns:1fr;gap:13px}}
+    @media(max-width:900px){#page-home .section-heading{margin-top:26px}#page-home .dashboard-grid>.feature-card{min-height:235px}#page-home .activity-feature .activity-list{grid-template-columns:repeat(3,minmax(0,1fr))}#page-home .below-grid{grid-template-columns:1fr}#page-home .about-pathways{grid-template-columns:1fr}}
+    @media(max-width:620px){#page-home .section-heading{align-items:flex-start}#page-home .dashboard-grid{gap:10px}#page-home .dashboard-grid>.feature-card{min-height:215px;padding:14px}#page-home .activity-feature .activity-list{grid-template-columns:1fr}#page-home .activity-feature .activity-item{min-height:0}#page-home .activity-feature>.text-link{position:static}#page-home .leaderboard-card .weekly-no-scores{grid-template-columns:34px minmax(0,1fr)}#page-home .leaderboard-card .weekly-no-scores:before{width:32px;height:32px}#page-home .leaderboard-card .weekly-no-scores button{grid-column:2;justify-self:start}#page-home .home-pathway-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){#page-home .home-pathway-grid .home-pathway{transition:none}#page-home .home-pathway-grid .home-pathway:hover{transform:none}}
+
 </style>
 
 </head>
@@ -729,7 +769,7 @@
   <div class="game-backdrop" id="game-backdrop" aria-hidden="true"><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title"><div class="game-modal-top"><div><span class="eyebrow" id="game-mode-label">ARCADE GAME</span><h2 id="game-title">Snake</h2></div><button class="close-button" id="game-close" aria-label="Close game">×</button></div><div id="game-mount"></div></section></div>
   <script src="backend-config.js"></script>
   <script src="backend-client.js?v=20261021-paypal-coins1"></script>
-  <script src="app.js?v=20261203-home-audit1"></script>
+  <script src="app.js?v=20261203-home-audit2"></script>
 </body>
 </html>
 
