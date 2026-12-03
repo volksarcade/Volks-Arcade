@@ -120,6 +120,20 @@ function checkCheckers(history:CheckersMove[]){
   return {score:redCaptures,progression:history.length,won:winner==='r'};
 }
 
+
+type ConnectFourMoveHistory=number[];
+function checkConnectFour(history:ConnectFourMoveHistory){
+  if(!Array.isArray(history)||history.length<3||history.length>42||history.some(col=>!Number.isInteger(col)||col<0||col>6))throw new Error('Invalid Connect 4 move history.');
+  const rows=6,cols=7,priority=[3,2,4,1,5,0,6],board=Array.from({length:rows},()=>Array(cols).fill(null)) as (string|null)[][];
+  const landing=(col:number)=>{for(let row=rows-1;row>=0;row--)if(!board[row][col])return row;return -1};
+  const wins=(side:'r'|'y')=>{for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(board[r][c]===side)for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){let n=1;for(let k=1;k<4;k++)if(board[r+dr*k]?.[c+dc*k]===side)n++;else break;if(n===4)return true}return false};
+  const cpuColumn=()=>{for(const col of priority){const row=landing(col);if(row<0)continue;board[row][col]='y';const win=wins('y');board[row][col]=null;if(win)return col}for(const col of priority){const row=landing(col);if(row<0)continue;board[row][col]='r';const threat=wins('r');board[row][col]=null;if(threat)return col}return priority.find(col=>landing(col)>=0)??-1};
+  let winner:'r'|'y'|'draw'|null=null;
+  for(const col of history){if(winner)throw new Error('Moves continue after the match ended.');const row=landing(col);if(row<0)throw new Error('Invalid Connect 4 move.');board[row][col]='r';if(wins('r')){winner='r';break}if(board.every(line=>line.every(Boolean))){winner='draw';break}const cpu=cpuColumn();if(cpu<0){winner='draw';break}board[landing(cpu)][cpu]='y';if(wins('y')){winner='y';break}if(board.every(line=>line.every(Boolean))){winner='draw';break}}
+  if(!winner)throw new Error('Finish the Connect 4 match before submitting it.');
+  return {score:winner==='r'?1:0,progression:history.length,won:winner==='r'};
+}
+
 type ChessMove={side:'w'|'b';fromX:number;fromY:number;toX:number;toY:number};
 function checkChess(history:ChessMove[]){
   if(!Array.isArray(history)||history.length<4||history.length>500)throw new Error('Invalid Chess move history.');
@@ -206,7 +220,7 @@ Deno.serve(async(request)=>{
   if(authError||!authData.user)return respond({error:'Your session could not be verified. Sign in again.'},401,origin);
   try{
     const body=await request.json(),gameKey=body.gameKey;
-    if(!['noughts','ladders','tetris','checkers','chess'].includes(gameKey))return respond({error:'This game is not enabled for verified results yet.'},400,origin);
+    if(!['noughts','ladders','tetris','checkers','connect-four','chess'].includes(gameKey))return respond({error:'This game is not enabled for verified results yet.'},400,origin);
     if(body.action==='start'){
       const {count,error:countError}=await admin.from('verified_arcade_runs').select('id',{count:'exact',head:true})
         .eq('user_id',authData.user.id).gt('started_at',new Date(Date.now()-60_000).toISOString());
@@ -222,7 +236,7 @@ Deno.serve(async(request)=>{
     if(runError)throw runError;
     if(!run||run.user_id!==authData.user.id||run.game_key!==gameKey)return respond({error:'Arcade run not found.'},404,origin);
     if(run.finished_at)return respond({score:run.score,xp_reward:0,already_counted:true},200,origin);
-    const result=gameKey==='noughts'?checkNoughts(body.moves):gameKey==='ladders'?checkLadders(Number(run.seed),Number(body.rollCount)):gameKey==='tetris'?checkTetris(Number(run.seed),body.placements):gameKey==='checkers'?checkCheckers(body.moves):checkChess(body.moves);
+    const result=gameKey==='noughts'?checkNoughts(body.moves):gameKey==='ladders'?checkLadders(Number(run.seed),Number(body.rollCount)):gameKey==='tetris'?checkTetris(Number(run.seed),body.placements):gameKey==='checkers'?checkCheckers(body.moves):gameKey==='connect-four'?checkConnectFour(body.moves):checkChess(body.moves);
     const {data,error}=await admin.rpc('record_verified_board_run',{p_run_id:run.id,p_game_key:gameKey,p_score:result.score,p_progression_count:result.progression,p_won:result.won});
     if(error)throw error;
     return respond(data,200,origin);
