@@ -823,7 +823,83 @@
     #page-guilds .rank-visual-label{font-size:11px}
     @media(max-width:620px){#page-home .home-contact-setup span{font-size:10px}}
 
-</style>
+
+    /* Guilds / Orgs refresh */
+    #page-guilds .page-intro{padding:24px 2px 25px}
+    #page-guilds .page-intro .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.025);font-size:10px;letter-spacing:.12em;color:#b9bbc5}
+    #page-guilds .page-intro .eyebrow i{width:8px;height:8px;border-radius:50%;background:#f04b4d;box-shadow:0 0 14px rgba(240,75,77,.7)}
+    #page-guilds .page-intro h1{max-width:900px;font-size:clamp(40px,5vw,62px);line-height:.99;letter-spacing:-.065em;margin:17px 0 12px}
+    #page-guilds .page-intro h1 em{color:#ff666a}
+    #page-guilds .page-intro p{max-width:760px;font-size:16px;line-height:1.65;color:#b0b3bd}
+    #page-guilds .rank-separation{min-height:280px;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);border:1px solid rgba(255,255,255,.1);border-radius:20px;background:radial-gradient(ellipse at 80% 42%,rgba(205,57,68,.19),transparent 40%),linear-gradient(125deg,#19161d,#111319 58%,#19151b);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+    #page-guilds .rank-global{padding:30px 34px}
+    #page-guilds .rank-global>strong{font-size:44px;letter-spacing:-.055em}
+    #page-guilds .rank-global .eyebrow,#page-guilds .rank-global>span:not(.eyebrow),#page-guilds .rank-global small{font-size:12px}
+    #page-guilds .rank-global p{max-width:620px;font-size:14px;line-height:1.65;color:#b0b3bd}
+    #page-guilds .rank-visual{background:radial-gradient(circle,rgba(240,75,77,.1),transparent 62%)}
+    #page-guilds .rank-radial{width:180px;height:180px;border-color:rgba(240,75,77,.34);box-shadow:0 0 55px rgba(240,75,77,.13)}
+    #page-guilds .rank-radial span{font-size:54px}
+    #page-guilds .rank-visual-label{font-size:10px}
+    #page-guilds>.section-heading{margin:38px 0 17px;align-items:flex-end}
+    #page-guilds .section-heading h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.045em}
+    #page-guilds .section-heading .eyebrow,#page-guilds .section-heading .muted-label{font-size:10px}
+    #page-guilds .guild-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    #page-guilds .guild-card{padding:23px;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.045),transparent 40%),linear-gradient(145deg,#191b23,#12141a);box-shadow:0 12px 32px rgba(0,0,0,.14)}
+    #page-guilds .guild-card.active-guild{border-color:rgba(240,75,77,.3);background:radial-gradient(ellipse at 85% 0%,rgba(240,75,77,.14),transparent 43%),linear-gradient(145deg,#1b191f,#12141a)}
+    #page-guilds .guild-card .eyebrow{font-size:10px;letter-spacing:.11em;color:#aeb1bb}
+    #page-guilds .guild-card h3{font-size:23px;line-height:1.2;letter-spacing:-.035em;margin:10px 0}
+    #page-guilds .guild-card p{min-height:0;margin:0 0 15px;font-size:14px;line-height:1.65;color:#b8bbc5}
+    #page-guilds .guild-top{margin-bottom:20px}
+    #page-guilds .guild-crest{width:54px;height:56px;font-size:19px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
+    #page-guilds .guild-status,#page-guilds .guild-spaces{padding:7px 10px;border-radius:999px;font-size:10px;letter-spacing:.05em}
+    #page-guilds .guild-stats{gap:12px;padding-top:15px;margin:15px 0;border-color:rgba(255,255,255,.09)}
+    #page-guilds .guild-stats span{flex:1;min-width:30%;gap:6px}
+    #page-guilds .guild-stats b{font:700 11px/1.4 var(--mono);color:#e6e7eb;overflow-wrap:anywhere}
+    #page-guilds .guild-stats small{font:10px/1.4 var(--mono);color:#9296a1}
+    #page-guilds .faction-requirements{display:inline-flex;margin:2px 0 12px;padding:8px 10px;border-radius:9px;font:10px var(--mono)}
+    #page-guilds .faction-requirements small{font-size:12px}
+    #page-guilds .faction-live-roster{margin:13px 0;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(6,8,12,.2);padding:0 12px}
+    #page-guilds .faction-roster-heading{padding:12px 0}
+    #page-guilds .faction-roster-heading>b{font-size:10px;letter-spacing:.06em}
+    #page-guilds .faction-roster-heading small{font-size:10px}
+    #page-guilds .faction-player-row{min-height:48px;padding:9px 2px}
+    #page-guilds .faction-player-row b{font-size:13px}
+    #page-guilds .faction-player-row small,#page-guilds .faction-player-row strong{font-size:11px;line-height:1.4}
+    #page-guilds .faction-roster-empty{font-size:12px}
+    #page-guilds .faction-join-callout{gap:8px;margin:14px 0;padding:16px;border:1px solid rgba(240,75,77,.26);border-radius:14px;background:linear-gradient(130deg,rgba(47,27,32,.82),rgba(19,21,27,.9))}
+    #page-guilds .faction-join-callout>b{font-size:11px;letter-spacing:.08em}
+    #page-guilds .faction-join-callout>span{font-size:12px;line-height:1.55}
+    #page-guilds .guild-card>.button{min-height:42px;margin-top:7px;border-radius:10px;font-size:11px}
+    #page-guilds .volkori-org-card{border-color:rgba(226,174,102,.34);background:radial-gradient(ellipse at 92% 0%,rgba(183,115,53,.17),transparent 42%),radial-gradient(ellipse at 0 100%,rgba(140,48,43,.13),transparent 45%),linear-gradient(145deg,#1d191a,#131419 70%)}
+    #page-guilds .crest-volkori{clip-path:none;border:1px solid rgba(237,192,125,.48);border-radius:15px;background:linear-gradient(145deg,#6b3c29,#241c1b);color:#f2d3a5;letter-spacing:-.04em}
+    #page-guilds .org-open-status{color:#a9e1bd;border-color:rgba(105,192,140,.35);background:rgba(39,104,69,.12)}
+    #page-guilds .org-coming-banner{display:flex;align-items:center;gap:12px;margin:16px 0;padding:14px 16px;border:1px solid rgba(234,180,104,.26);border-radius:14px;background:linear-gradient(110deg,rgba(106,68,35,.19),rgba(39,29,24,.35))}
+    #page-guilds .org-coming-icon{width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(234,180,104,.32);border-radius:11px;background:rgba(171,112,49,.15);color:#f0c98b;font-size:18px}
+    #page-guilds .org-coming-banner b{display:block;color:#f2d5a4;font:700 10px var(--mono);letter-spacing:.08em}
+    #page-guilds .org-coming-banner small{display:block;margin-top:4px;color:#c3b8a9;font-size:12px;line-height:1.45}
+    @media(max-width:1040px){
+      #page-guilds .guild-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #page-guilds .rank-separation{grid-template-columns:minmax(0,1fr) minmax(240px,.7fr)}
+    }
+    @media(max-width:700px){
+      #page-guilds .page-intro{padding:20px 1px}
+      #page-guilds .page-intro h1{font-size:clamp(38px,10vw,52px)}
+      #page-guilds .page-intro p{font-size:14px}
+      #page-guilds .rank-separation{grid-template-columns:1fr}
+      #page-guilds .rank-global{padding:22px}
+      #page-guilds .rank-visual{min-height:200px}
+      #page-guilds .guild-grid{grid-template-columns:1fr;gap:12px}
+      #page-guilds .guild-card{padding:19px}
+      #page-guilds .guild-card h3{font-size:21px}
+      #page-guilds .guild-stats{flex-wrap:wrap}
+      #page-guilds .guild-stats span{min-width:42%}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      #page-guilds .guild-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+      #page-guilds .guild-card:hover{transform:translateY(-2px);border-color:rgba(240,75,77,.24);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+    }
+
+  </style>
 
 </head>
 <body>
@@ -852,7 +928,7 @@
         <button class="nav-item" data-route="store"><span class="nav-icon">▧</span><span>VA Store</span><span class="nav-pill">COINS</span></button>
         <button class="nav-item" data-route="community"><span class="nav-icon">◎</span><span>Community</span><kbd>05</kbd></button>
         <button class="nav-item" data-route="platform"><span class="nav-icon">▤</span><span>Platform chat</span><span class="nav-pill">LIVE</span></button>
-        <button class="nav-item" data-route="guilds"><span class="nav-icon">⚑</span><span>Guilds / Factions</span><kbd>06</kbd></button>
+        <button class="nav-item" data-route="guilds"><span class="nav-icon">⚑</span><span>Guilds / Orgs</span><kbd>06</kbd></button>
         <button class="nav-item" data-route="members"><span class="nav-icon">♧</span><span>Members</span><kbd>07</kbd></button>
         <button class="nav-item" data-route="premium"><span class="nav-icon">◇</span><span>Premium</span><span class="nav-pill locked-pill">LOCKED</span></button>
       </nav>
@@ -980,9 +1056,9 @@
         </section>
 
         <section class="page" id="page-guilds">
-          <div class="page-intro"><span class="eyebrow"><i></i> MULTI-FACTION NETWORK</span><h1>Your crew.<br/><em>Your command.</em></h1><p>Factions give every game its own identity. Your global level stays yours, wherever you fight.</p></div>
-          <div class="rank-separation"><div class="rank-global"><span class="eyebrow">GLOBAL PROGRESSION</span><strong id="guild-global-level">LVL 18</strong><span>VETERAN · <b>4,280 XP</b></span><small>Follows you across every game and faction.</small><div class="separation-line"><span>≠</span></div><div class="rank-faction"><span class="faction-crest">V</span><span><small>HOUSE VOL'KAH · STAR TREK ONLINE</small><b>JOH · LEADER OF THE HOUSE</b></span></div><p>Faction ranks belong to the guild. Leave the faction and its rank goes with it; your XP and achievements stay.</p></div><div class="rank-visual"><div class="rank-radial"><span>V</span><i>LEVEL<br/>18</i></div><span class="rank-visual-label">YOUR PATH. YOUR PACE.</span></div></div>
-          <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR BANNER</span><h2>Factions <span>& guilds</span></h2></div><span class="muted-label">MULTI-GAME FACTIONS</span></div><div class="guild-grid"><article class="guild-card active-guild"><div class="guild-top"><span class="guild-crest crest-volkah">V</span><span class="guild-status">YOUR HOUSE</span></div><span class="eyebrow">STAR TREK ONLINE · FLEET</span><h3>House Vol'Kah</h3><p>Forged in fire. United under Kahless. A Klingon House following the ways of T'Kuvma and the old code.</p><div class="guild-stats"><span><b>—</b><small>MEMBERS</small></span><span><b>JoH · RANK 7</b><small>HOUSE LEADER: VOL'KAH</small></span><span><b>LEVEL 18</b><small>YOUR GLOBAL</small></span></div><span class="faction-requirements" title="Requirements: KDF Alignment">REQUIREMENTS ⓘ <small>KDF Alignment</small></span><div class="faction-live-roster" data-faction-roster="house-volkah"><div class="faction-roster-heading"><b>VERIFIED PLAYERS</b><small>LEADER</small></div></div><div class="faction-join-callout"><b>JOIN HOUSE VOL'KAH</b><span>Verified members earn +250 XP.</span><button class="button button-primary wide" data-apply-faction="house-volkah">APPLY &amp; SELECT RANK ↗</button></div><button class="button button-secondary wide" data-open-house="true">Read House doctrine ↗</button><button class="button button-dark wide" data-chat-room="house-volkah">Message House Vol'Kah ↗</button><a class="button button-primary wide" href="https://store.steampowered.com/app/9900/Star_Trek_Online/" target="_blank" rel="noopener noreferrer">PLAY STAR TREK ONLINE ↗</a></article><article class="guild-card"><div class="guild-top"><span class="guild-crest crest-ueeif">E</span><span class="guild-spaces">RANK 0–5 · ORG ROLES</span></div><span class="eyebrow">STAR CITIZEN · ORGANIZATION</span><h3>United Empire of Earth Imperial Fleet</h3><p>Order through strength. A private military organization built around discipline, expeditionary operations and defense contracts.</p><div class="guild-stats"><span><b>EMPERORVOLKORIAN</b><small>ORG LEADER</small></span><span><b>FOUNDER · GENERAL</b><small>ORG ROLE</small></span><span><b>COLONEL · RANK 5</b><small>MEMBER RANK</small></span></div><span class="faction-requirements" title="Requirements: None">REQUIREMENTS ⓘ <small>None</small></span><div class="faction-live-roster" data-faction-roster="ueeif"><div class="faction-roster-heading"><b>VERIFIED PLAYERS</b><small>LEADER</small></div></div><div class="faction-join-callout"><b>JOIN THE UEEIF</b><span>Verified members earn +250 XP.</span><button class="button button-primary wide" data-apply-faction="ueeif">APPLY &amp; SELECT RANK ↗</button></div><button class="button button-dark wide" data-open-ueeif="true">View org profile ↗</button><button class="button button-dark wide" data-chat-room="ueeif">Message UEEIF ↗</button><a class="button button-primary wide" href="https://robertsspaceindustries.com/en/orgs/UEEIF" target="_blank" rel="noopener noreferrer">Join the UEEIF ↗</a><a class="button button-secondary wide" href="https://www.robertsspaceindustries.com/enlist?referral=STAR-JR9F-TC2Q" target="_blank" rel="noopener noreferrer">PLAY STAR CITIZEN · REFERRAL ↗</a></article><article class="guild-card"><div class="guild-top"><span class="guild-crest crest-vampiric">V</span><span class="guild-spaces">FOUNDED 19 MAY 2021</span></div><span class="eyebrow">THE ELDER SCROLLS ONLINE · GUILD</span><h3>Vampiric Hierarchy</h3><p>A player guild founded and led by @EmperorVolkorian.</p><div class="guild-stats"><span><b>@EmperorVolkorian</b><small>GUILDMASTER</small></span><span><b>19 MAY 2021</b><small>FOUNDED</small></span><span><b>7 RANKS</b><small>HIERARCHY</small></span></div><span class="faction-requirements" title="Requirements: EU server">REQUIREMENTS ⓘ <small>EU server</small></span><div class="faction-live-roster" data-faction-roster="vampiric-hierarchy"><div class="faction-roster-heading"><b>VERIFIED PLAYERS</b><small>LEADER</small></div></div><div class="faction-join-callout"><b>JOIN THE HIERARCHY</b><span>Verified members earn +250 XP.</span><button class="button button-primary wide" data-apply-faction="vampiric-hierarchy">APPLY &amp; SELECT RANK ↗</button></div><button class="button button-dark wide" data-open-vampiric="true">View guild ranks ↗</button><button class="button button-dark wide" data-chat-room="vampiric-hierarchy">Message Vampiric Hierarchy ↗</button><a class="button button-primary wide" href="https://store.steampowered.com/app/306130/The_Elder_Scrolls_Online/" target="_blank" rel="noopener noreferrer">PLAY ELDER SCROLLS ONLINE ↗</a></article></div>
+          <div class="page-intro"><span class="eyebrow"><i></i> GUILDS & ORGS // MULTI-GAME NETWORK</span><h1>Your people.<br/><em>Your organization.</em></h1><p>Find a guild, clan, fleet or org for the games you love. Your global level stays yours wherever you play.</p></div>
+          <div class="rank-separation"><div class="rank-global"><span class="eyebrow">GLOBAL PROGRESSION</span><strong id="guild-global-level">LVL 18</strong><span>VETERAN · <b>4,280 XP</b></span><small>Follows you across every game and org.</small><div class="separation-line"><span>≠</span></div><div class="rank-faction"><span class="faction-crest">V</span><span><small>HOUSE VOL'KAH · STAR TREK ONLINE</small><b>JOH · LEADER OF THE HOUSE</b></span></div><p>Organization ranks belong to each crew. Your global XP and achievements stay with you.</p></div><div class="rank-visual"><div class="rank-radial"><span>V</span><i>LEVEL<br/>18</i></div><span class="rank-visual-label">YOUR PATH. YOUR PACE.</span></div></div>
+          <div class="section-heading"><div><span class="eyebrow">FIND YOUR CREW</span><h2>Guilds <span>&amp; orgs</span></h2></div><span class="muted-label">GUILDS, CLANS & ORGS</span></div><div class="guild-grid"><article class="guild-card active-guild"><div class="guild-top"><span class="guild-crest crest-volkah">V</span><span class="guild-status">YOUR HOUSE</span></div><span class="eyebrow">STAR TREK ONLINE · FLEET</span><h3>House Vol'Kah</h3><p>Forged in fire. United under Kahless. A Klingon House following the ways of T'Kuvma and the old code.</p><div class="guild-stats"><span><b>—</b><small>MEMBERS</small></span><span><b>JoH · RANK 7</b><small>HOUSE LEADER: VOL'KAH</small></span><span><b>LEVEL 18</b><small>YOUR GLOBAL</small></span></div><span class="faction-requirements" title="Requirements: KDF Alignment">REQUIREMENTS ⓘ <small>KDF Alignment</small></span><div class="faction-live-roster" data-faction-roster="house-volkah"><div class="faction-roster-heading"><b>VERIFIED PLAYERS</b><small>LEADER</small></div></div><div class="faction-join-callout"><b>JOIN HOUSE VOL'KAH</b><span>Verified members earn +250 XP.</span><button class="button button-primary wide" data-apply-faction="house-volkah">APPLY &amp; SELECT RANK ↗</button></div><button class="button button-secondary wide" data-open-house="true">Read House doctrine ↗</button><button class="button button-dark wide" data-chat-room="house-volkah">Message House Vol'Kah ↗</button><a class="button button-primary wide" href="https://store.steampowered.com/app/9900/Star_Trek_Online/" target="_blank" rel="noopener noreferrer">PLAY STAR TREK ONLINE ↗</a></article><article class="guild-card"><div class="guild-top"><span class="guild-crest crest-ueeif">E</span><span class="guild-spaces">RANK 0–5 · ORG ROLES</span></div><span class="eyebrow">STAR CITIZEN · ORGANIZATION</span><h3>United Empire of Earth Imperial Fleet</h3><p>Order through strength. A private military organization built around discipline, expeditionary operations and defense contracts.</p><div class="guild-stats"><span><b>EMPERORVOLKORIAN</b><small>ORG LEADER</small></span><span><b>FOUNDER · GENERAL</b><small>ORG ROLE</small></span><span><b>COLONEL · RANK 5</b><small>MEMBER RANK</small></span></div><span class="faction-requirements" title="Requirements: None">REQUIREMENTS ⓘ <small>None</small></span><div class="faction-live-roster" data-faction-roster="ueeif"><div class="faction-roster-heading"><b>VERIFIED PLAYERS</b><small>LEADER</small></div></div><div class="faction-join-callout"><b>JOIN THE UEEIF</b><span>Verified members earn +250 XP.</span><button class="button button-primary wide" data-apply-faction="ueeif">APPLY &amp; SELECT RANK ↗</button></div><button class="button button-dark wide" data-open-ueeif="true">View org profile ↗</button><button class="button button-dark wide" data-chat-room="ueeif">Message UEEIF ↗</button><a class="button button-primary wide" href="https://robertsspaceindustries.com/en/orgs/UEEIF" target="_blank" rel="noopener noreferrer">Join the UEEIF ↗</a><a class="button button-secondary wide" href="https://www.robertsspaceindustries.com/enlist?referral=STAR-JR9F-TC2Q" target="_blank" rel="noopener noreferrer">PLAY STAR CITIZEN · REFERRAL ↗</a></article><article class="guild-card"><div class="guild-top"><span class="guild-crest crest-vampiric">V</span><span class="guild-spaces">FOUNDED 19 MAY 2021</span></div><span class="eyebrow">THE ELDER SCROLLS ONLINE · GUILD</span><h3>Vampiric Hierarchy</h3><p>A player guild founded and led by @EmperorVolkorian.</p><div class="guild-stats"><span><b>@EmperorVolkorian</b><small>GUILDMASTER</small></span><span><b>19 MAY 2021</b><small>FOUNDED</small></span><span><b>7 RANKS</b><small>HIERARCHY</small></span></div><span class="faction-requirements" title="Requirements: EU server">REQUIREMENTS ⓘ <small>EU server</small></span><div class="faction-live-roster" data-faction-roster="vampiric-hierarchy"><div class="faction-roster-heading"><b>VERIFIED PLAYERS</b><small>LEADER</small></div></div><div class="faction-join-callout"><b>JOIN THE HIERARCHY</b><span>Verified members earn +250 XP.</span><button class="button button-primary wide" data-apply-faction="vampiric-hierarchy">APPLY &amp; SELECT RANK ↗</button></div><button class="button button-dark wide" data-open-vampiric="true">View guild ranks ↗</button><button class="button button-dark wide" data-chat-room="vampiric-hierarchy">Message Vampiric Hierarchy ↗</button><a class="button button-primary wide" href="https://store.steampowered.com/app/306130/The_Elder_Scrolls_Online/" target="_blank" rel="noopener noreferrer">PLAY ELDER SCROLLS ONLINE ↗</a></article><article class="guild-card volkori-org-card"><div class="guild-top"><span class="guild-crest crest-volkori">VF</span><span class="guild-status org-open-status">APPLICATIONS OPEN</span></div><span class="eyebrow">GRAND THEFT AUTO VI · VICE CITY</span><h3>The Volkori Family</h3><p>An organized mafia family based in Vice City. Build the crew now and get ready for GTA VI Online together. In-game operations will begin when GTA VI Online is available.</p><div class="org-coming-banner"><span class="org-coming-icon">⌛</span><span><b>AWAITING GTA VI ONLINE</b><small>Pre-launch applications are open now.</small></span></div><div class="guild-stats"><span><b>VICE CITY</b><small>HOME TURF</small></span><span><b>PRE-LAUNCH</b><small>ROSTER STATUS</small></span><span><b>PROSPECTIVE MEMBER</b><small>STARTING ROLE</small></span></div><div class="faction-live-roster" data-faction-roster="volkori-family"><div class="faction-roster-heading"><b>PRE-LAUNCH ROSTER</b><small>MEMBERS</small></div></div><div class="faction-join-callout"><b>JOIN THE VOLKORI FAMILY</b><span>Apply now to join the pre-launch roster. Staff will review your application.</span><button class="button button-primary wide" data-apply-faction="volkori-family">APPLY &amp; JOIN THE ROSTER ↗</button></div><button class="button button-dark wide" data-chat-room="volkori-family">OPEN FAMILY CHAT ↗</button></article></div>
         </section>
 
         <section class="page" id="page-members">
@@ -1034,7 +1110,7 @@
   <div class="game-backdrop" id="game-backdrop" aria-hidden="true"><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title"><div class="game-modal-top"><div><span class="eyebrow" id="game-mode-label">ARCADE GAME</span><h2 id="game-title">Snake</h2></div><button class="close-button" id="game-close" aria-label="Close game">×</button></div><div id="game-mount"></div></section></div>
   <script src="backend-config.js"></script>
   <script src="backend-client.js?v=20261021-paypal-coins1"></script>
-  <script src="app.js?v=20261203-account-start3"></script>
+  <script src="app.js?v=20261203-guilds-org1"></script>
 </body>
 </html>
 
