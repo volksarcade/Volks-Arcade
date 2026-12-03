@@ -518,7 +518,7 @@ body{font-size:15px}
 .auth-simple .form-field label{font:700 11px var(--mono);letter-spacing:.07em;color:#c4c7cf}
 .auth-simple input.field-input{min-height:47px;padding:11px 13px;font-size:15px;border-radius:8px}
 .auth-simple .auth-resend-button{justify-self:start;min-height:34px;font-size:12px}
-.auth-simple .auth-actions{display:grid;grid-template-columns:auto 1fr;gap:9px;margin-top:3px}
+.auth-simple .auth-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:3px}
 .auth-simple .auth-actions .button{height:45px;border-radius:8px;font-size:13px}
 .auth-simple .auth-secure-note{display:block;margin-top:13px;text-align:center;color:#9297a2;font:12px/1.45 var(--font);letter-spacing:0}
 .auth-simple .auth-privacy-link{display:block;margin-top:9px;text-align:center;font-size:12px}
