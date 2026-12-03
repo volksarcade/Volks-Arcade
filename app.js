@@ -1767,6 +1767,7 @@
   }
   renderCreatorFeed();
   document.querySelector('.content-jump-nav')?.addEventListener('click',event=>{const button=event.target.closest('[data-content-jump]');if(!button)return;const target=document.getElementById(button.dataset.contentJump);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+  document.querySelector('.store-jump-nav')?.addEventListener('click',event=>{const button=event.target.closest('[data-store-jump]');if(!button)return;const target=document.getElementById(button.dataset.storeJump);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
   document.getElementById('owner-site-form')?.addEventListener('submit',async e=>{
     e.preventDefault();if(currentStaffRole()!=='Owner'){showToast('Only the site owner can save these live controls.');return;}
     const form=e.currentTarget,fd=new FormData(form),maintenance=Object.fromEntries([...form.querySelectorAll('[name="maintenance"]')].map(input=>[input.value,input.checked])),broadcasts=Object.fromEntries([...form.querySelectorAll('[name="broadcast"]')].map(input=>[input.value,input.checked]));
