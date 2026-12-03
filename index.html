@@ -194,6 +194,32 @@
     @media(max-width:620px){#page-content .content-jump-nav{position:relative;top:auto;width:100%;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;border-radius:12px}#page-content .content-jump-nav::-webkit-scrollbar{display:none}#page-content .content-jump-label{display:none}#page-content .content-jump-nav button{flex:none;padding:9px 11px;font-size:10px}#page-content .creator-video-grid{grid-template-columns:1fr}#page-content .creator-video-card.tiktok-profile-card{grid-column:1/-1;padding:12px}#page-content .tiktok-profile-card .tiktok-profile-embed{min-height:360px;max-height:410px}#page-content .creator-video-hub .creator-hub-heading{align-items:flex-start;flex-direction:column;gap:8px}}
     @media(prefers-reduced-motion:reduce){#page-content .content-jump-nav button{transition:none}}
 
+
+    /* Creator links feel like intentional destinations, with platform-specific color and clear tap targets. */
+    #page-content a:focus-visible{outline:2px solid #ff8997;outline-offset:3px}
+    #page-content .creator-more-section{margin-top:18px;padding-top:16px;border-top:1px solid #2e313a}
+    #page-content .creator-more-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:11px}
+    #page-content .creator-more-heading h3{margin:5px 0 0;font-size:17px;letter-spacing:-.025em}
+    #page-content .creator-more-heading h3 em{color:#ef7887;font-style:normal}
+    #page-content .creator-more-heading>.creator-feed-status{padding:6px 8px;border:1px solid #353842;border-radius:999px;background:#111319}
+    #page-content .creator-popular-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+    #page-content .creator-popular-links>a.creator-more-card{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) 34px;align-items:center;gap:12px;min-height:94px;overflow:hidden;padding:15px 16px;border:1px solid #393b46;border-radius:12px;background:linear-gradient(115deg,#191b22,#13151b 74%);color:#f3f3f6;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    #page-content .creator-popular-links>a.creator-more-card:before{position:absolute;inset:0 auto 0 0;width:3px;background:#f14e5d;content:""}
+    #page-content .creator-popular-links>a.creator-more-tiktok:before{background:linear-gradient(180deg,#5be6de,#f15a88)}
+    #page-content .creator-popular-links>a.creator-more-card:hover{transform:translateY(-3px);border-color:#616574;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+    #page-content .creator-more-mark{display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(241,78,93,.32);border-radius:10px;background:rgba(241,78,93,.09);color:#ff727f;font-size:21px}
+    #page-content .creator-more-tiktok .creator-more-mark{border-color:rgba(100,222,220,.32);background:linear-gradient(145deg,rgba(89,224,223,.1),rgba(241,78,128,.12));color:#f5f5f7;text-shadow:2px 1px #e65282,-2px -1px #59dedd}
+    #page-content .creator-more-copy{display:grid;min-width:0;gap:4px}
+    #page-content .creator-more-copy small{color:#a3a6b1;font:8px var(--mono);letter-spacing:.09em}
+    #page-content .creator-more-copy b{overflow:hidden;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+    #page-content .creator-more-copy em{overflow:hidden;color:#a6a8b1;font-size:10px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+    #page-content .creator-more-arrow{display:grid;width:32px;height:32px;place-items:center;border:1px solid #3b3e49;border-radius:50%;background:#171920;color:#e3e4e9;font-size:14px;transition:transform .2s,background .2s}
+    #page-content .creator-more-card:hover .creator-more-arrow{transform:translate(2px,-2px);background:#28202a}
+    #page-content .creator-channel-card:focus-visible,#page-content .creator-video-card>a:focus-visible,#page-content .content-feature-copy .button:focus-visible{outline:2px solid #ff8997;outline-offset:3px}
+    @media(max-width:760px){#page-content .creator-more-heading{align-items:flex-start;flex-direction:column;gap:6px}}
+    @media(max-width:620px){#page-content .creator-popular-links{grid-template-columns:1fr;gap:8px}#page-content .creator-popular-links>a.creator-more-card{min-height:82px;padding:12px}#page-content .creator-more-mark{width:40px;height:40px}}
+    @media(prefers-reduced-motion:reduce){#page-content .creator-popular-links>a.creator-more-card,#page-content .creator-more-arrow{transition:none}#page-content .creator-popular-links>a.creator-more-card:hover{transform:none}}
+
 </style>
 
 </head>
@@ -400,7 +426,7 @@
   <div class="game-backdrop" id="game-backdrop" aria-hidden="true"><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title"><div class="game-modal-top"><div><span class="eyebrow" id="game-mode-label">ARCADE GAME</span><h2 id="game-title">Snake</h2></div><button class="close-button" id="game-close" aria-label="Close game">×</button></div><div id="game-mount"></div></section></div>
   <script src="backend-config.js"></script>
   <script src="backend-client.js?v=20261021-paypal-coins1"></script>
-  <script src="app.js?v=20261203-content-navigation1"></script>
+  <script src="app.js?v=20261203-content-links1"></script>
 </body>
 </html>
 
