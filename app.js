@@ -514,7 +514,7 @@
     host.innerHTML=affiliations.map(affiliation=>{
       const rank=affiliation.rank||'Member';
       const rankLabel=affiliation.isLeader&&!/leader|master/i.test(rank)?`LEADER · ${rank}`:rank;
-      const crest=(affiliation.faction||'V').split(/\\s+/).filter(Boolean).map(part=>part[0]).join('').slice(0,2).toUpperCase()||'V';
+      const crest=(affiliation.faction||'V').slice(0,2).toUpperCase()||'V';
       return `<div class="rank-faction"><span class="faction-crest">${esc(crest)}</span><span><small>${esc(affiliation.faction)} · ${esc(affiliation.game||'MULTI-GAME')}</small><b>${esc(rankLabel)}</b></span></div>`;
     }).join('');
   }
