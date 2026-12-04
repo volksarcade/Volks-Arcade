@@ -830,3 +830,53 @@ body{font-size:15px}
 @media(max-width:1040px){#page-platform .platform-chat-workspace{grid-template-columns:minmax(0,1fr) 220px}}
 @media(max-width:760px){#page-platform .platform-chat-layout{grid-template-columns:1fr;min-height:0}#page-platform .platform-room-sidebar{padding:14px;border-right:0;border-bottom:1px solid var(--line)}#page-platform .platform-room-sidebar #platform-room-list,#page-platform .platform-leader-group>div{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px}#page-platform .platform-room-button{flex:0 0 auto;min-width:175px;width:auto}#page-platform .platform-leader-group{margin-top:10px;padding-top:9px}#page-platform .platform-chat-workspace{grid-template-columns:minmax(0,1fr) 48px;min-height:70vh}#page-platform .platform-chat-thread{padding:15px}#page-platform .platform-roster-heading{padding:12px 8px}#page-platform .platform-roster-heading b,#page-platform .platform-roster-heading .eyebrow{display:none}#page-platform .platform-roster-filters{padding:0 7px 8px;flex-direction:column}#page-platform .platform-chat-members{padding:9px 7px}#page-platform .platform-chat-members .chat-mention-chip{padding:8px 6px}#page-platform .platform-chat-members .chat-mention-chip small{display:none}}
 @media(max-width:520px){#page-platform .platform-chat-workspace{display:flex;flex-direction:column;min-height:0}#page-platform .platform-roster{width:100%;max-height:260px;border-left:0;border-top:1px solid var(--line)}#page-platform .platform-roster.collapsed{width:100%;height:44px;min-height:44px}#page-platform .platform-roster-heading{display:flex;justify-content:space-between;align-items:center;padding:10px 13px}#page-platform .platform-roster-heading b,#page-platform .platform-roster-heading .eyebrow{display:block}#page-platform .platform-roster-filters{flex-direction:row;padding:0 12px 9px}#page-platform .platform-chat-members{grid-template-columns:repeat(2,minmax(0,1fr));max-height:150px;overflow:auto}#page-platform .platform-chat-thread .platform-chat-log{min-height:240px;max-height:48vh}#page-platform .platform-room-heading h2{font-size:19px}}
+
+
+/* Members directory: profile first, org ranks visible, controls easy to scan. */
+#page-members .page-intro{max-width:1280px;margin:0 auto;padding:22px 2px 24px}
+#page-members .page-intro .eyebrow{font-size:10px;letter-spacing:.13em}
+#page-members .page-intro h1{font-size:clamp(38px,4.8vw,58px);line-height:1;letter-spacing:-.06em;margin:15px 0 10px}
+#page-members .page-intro h1 em{color:#ff686d}
+#page-members .page-intro p{max-width:650px;font-size:15px;line-height:1.65;color:#b5b8c2}
+#page-members .member-toolbar{display:grid;grid-template-columns:minmax(240px,1fr) auto auto;align-items:center;gap:12px;margin:20px 0 8px;padding:14px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:linear-gradient(145deg,#191b23,#12141a)}
+#page-members .search-field{min-height:44px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#101218}
+#page-members .search-field>span{font-size:20px;color:#f17679}
+#page-members .search-field input{font-size:13px;color:#f5f5f7}
+#page-members .search-field input::placeholder{color:#858a95}
+#page-members .member-filter-set{display:flex;gap:6px;padding:4px;border:1px solid rgba(255,255,255,.07);border-radius:11px;background:#101218}
+#page-members .member-filter{min-height:34px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#aeb2bd;font:11px var(--font);font-weight:700;white-space:nowrap;cursor:pointer}
+#page-members .member-filter:hover{color:#fff;background:rgba(255,255,255,.05)}
+#page-members .member-filter.active{border-color:rgba(240,75,77,.26);background:linear-gradient(135deg,rgba(240,75,77,.2),rgba(74,35,42,.45));color:#fff}
+#page-members .member-filter i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#77d9a6;box-shadow:0 0 9px rgba(119,217,166,.55)}
+#page-members .member-sort-label{display:flex;align-items:center;gap:8px;color:#8e939f;font:9px var(--mono);letter-spacing:.08em;white-space:nowrap}
+#page-members .member-sort-label select{min-height:38px;max-width:150px;padding:0 9px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:#15171e;color:#e6e7ec;font:11px var(--font);cursor:pointer}
+#page-members .member-results-bar{display:flex;justify-content:space-between;gap:12px;margin:15px 2px 12px;color:#aeb2bd;font:10px var(--mono);letter-spacing:.045em}
+#page-members .member-results-bar span:last-child{color:#797f8b}
+#page-members .member-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#page-members .member-card{display:flex;min-width:0;flex-direction:column;padding:17px;border:1px solid rgba(255,255,255,.09);border-radius:16px;background:radial-gradient(ellipse at 100% 0%,rgba(240,75,77,.06),transparent 48%),linear-gradient(145deg,#191b23,#12141a);box-shadow:0 12px 28px rgba(0,0,0,.12);transition:transform .18s,border-color .18s,box-shadow .18s}
+#page-members .member-card:hover{transform:translateY(-3px);border-color:rgba(240,75,77,.3);box-shadow:0 18px 36px rgba(0,0,0,.2)}
+#page-members .member-card-head{gap:12px;min-height:48px}
+#page-members .member-card .avatar{flex:0 0 48px;width:48px;height:48px;border:1px solid rgba(255,255,255,.14);font-size:18px}
+#page-members .member-card-name{min-width:0;gap:5px}
+#page-members .member-card-name b{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:14px;line-height:1.3}
+#page-members .member-card-name .profile-name-link{overflow-wrap:anywhere}
+#page-members .member-card-name small{font:10px var(--mono);color:#c2a0a3}
+#page-members .member-online{flex:0 0 9px;width:9px;height:9px;box-shadow:0 0 12px rgba(100,211,160,.55)}
+#page-members .member-card>p{min-height:44px;margin:14px 0;color:#c0c3cc;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+#page-members .member-card-section{margin-top:10px}
+#page-members .member-card-section>.eyebrow{display:block;margin-bottom:7px;color:#9297a3;font-size:9px;letter-spacing:.09em}
+#page-members .member-card-tags{gap:6px}
+#page-members .member-game-chip{max-width:100%;padding:5px 8px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.035);color:#d6d8df;font:10px var(--font);line-height:1.25;overflow-wrap:anywhere}
+#page-members .member-game-chip.more{color:#ff9699;border-color:rgba(240,75,77,.2)}
+#page-members .member-org-list{display:grid;gap:6px}
+#page-members .member-org-chip{display:grid;gap:3px;min-width:0;padding:8px 9px;border:1px solid rgba(255,255,255,.075);border-radius:9px;background:rgba(255,255,255,.025)}
+#page-members .member-org-chip small{font-size:10px;line-height:1.35;color:#c3c5ce;overflow-wrap:anywhere}
+#page-members .member-org-chip b{font:9px var(--mono);line-height:1.4;color:#ffb1b2;overflow-wrap:anywhere}
+#page-members .member-org-empty{color:#9297a3;font-size:11px}
+#page-members .member-card-foot{margin-top:auto;padding-top:13px;border-top:1px solid rgba(255,255,255,.08);font:9px var(--mono);color:#9da1ad}
+#page-members .member-card-foot .text-link{font-size:10px;color:#ff8588}
+#page-members .member-staff-badge,#page-members .supporter-badge{display:inline-flex;align-items:center;padding:4px 6px;border-radius:999px;font:8px var(--mono);white-space:normal}
+#page-members .members-foot{margin-top:8px;padding:15px 2px;color:#848995;font:9px var(--mono);letter-spacing:.04em}
+@media(max-width:1000px){#page-members .member-toolbar{grid-template-columns:minmax(200px,1fr) auto}#page-members .member-sort-label{grid-column:2;justify-self:end}#page-members .member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#page-members .member-toolbar{grid-template-columns:1fr;padding:11px}#page-members .member-filter-set{overflow-x:auto}#page-members .member-filter{flex:1;padding:0 9px}#page-members .member-sort-label{grid-column:auto;justify-self:stretch;justify-content:space-between}#page-members .member-sort-label select{max-width:none;flex:1}#page-members .member-results-bar{font-size:9px}#page-members .member-grid{grid-template-columns:1fr;gap:10px}#page-members .member-card{padding:15px}#page-members .member-card>p{min-height:0}}
+@media(max-width:430px){#page-members .page-intro h1{font-size:37px}#page-members .member-results-bar{flex-direction:column;gap:4px}#page-members .member-card-name b{font-size:13px}}
