@@ -107,6 +107,7 @@
     await refreshStreakAndNotifications(false); scheduleStreakReminder();
     persist(); update();
     refreshRecentSignups();
+    if (document.getElementById('page-guilds')?.classList.contains('active') && databaseMode && data.currentUserId) void refreshMemberDirectory();
     if (document.getElementById('page-members')?.classList.contains('active') && can(role, 'manageMembers')) refreshMemberDirectory();
     if(role||data.moderatorAssignments.length){ await refreshBackendAdminData(); void refreshMemberDirectory(); }
     if (googleProfileSetupRequired) openModal('google-profile');
@@ -233,6 +234,7 @@
     }
     renderMembers(query);
     renderFactionRosters();
+    renderGuildProgression();
     renderPlatformChat();
     if(document.getElementById('page-admin')?.classList.contains('active')&&can(currentStaffRole(),'manageMembers'))renderAdminMembers(document.getElementById('admin-member-search')?.value||'');
   }
@@ -291,6 +293,7 @@
     closeSidebar();
     window.scrollTo({ top: 0, behavior: data.settings.reducedMotion ? 'instant' : 'smooth' });
     if (name === 'members') { renderMembers(); if(databaseMode&&data.currentUserId)refreshMemberDirectory(); }
+    if (name === 'guilds' && databaseMode && data.currentUserId) refreshMemberDirectory();
     if (name === 'community' || name === 'arcade') { renderChallenges(); if(databaseMode&&data.currentUserId)refreshLiveChallenges(); }
     if (name === 'platform') { renderPlatformChat(); if(databaseMode&&data.currentUserId) { refreshMemberDirectory(); refreshLiveChat(data.activeChatRoom); } }
     if (name === 'profile') updateProfilePage();
@@ -499,6 +502,23 @@
       host.innerHTML=`<div class="faction-roster-heading"><b>VERIFIED PLAYERS · ${members.length}</b><small>LEADER: ${esc(configuredLeader)}</small></div>${rows||'<small class="faction-roster-empty">No verified public members yet.</small>'}`;
     });
   }
+  function renderGuildProgression(){
+    const host=document.getElementById('guild-rank-affiliations');
+    if(!host)return;
+    if(!databaseMode||!data.currentUserId){host.innerHTML=`<div class="rank-faction"><span class="faction-crest">V</span><span><small>YOUR ORGS &amp; RANKS</small><b>Sign in to see your affiliations</b></span></div>`;return;}
+    if(liveMemberDirectoryState==='loading'){host.innerHTML=`<div class="rank-faction"><span class="faction-crest">V</span><span><small>YOUR ORGS &amp; RANKS</small><b>Loading your guilds and ranks…</b></span></div>`;return;}
+    if(liveMemberDirectoryState==='error'){host.innerHTML=`<div class="rank-faction-empty">Your org memberships could not load right now.</div>`;return;}
+    const player=liveMemberDirectory.find(member=>String(member.id)===String(data.currentUserId));
+    const affiliations=player?.factionMemberships||[];
+    if(!affiliations.length){host.innerHTML=`<div class="rank-faction-empty">No guilds or orgs yet. Join one below and your rank will appear here.</div>`;return;}
+    host.innerHTML=affiliations.map(affiliation=>{
+      const rank=affiliation.rank||'Member';
+      const rankLabel=affiliation.isLeader&&!/leader|master/i.test(rank)?`LEADER · ${rank}`:rank;
+      const crest=(affiliation.faction||'V').split(/\\s+/).filter(Boolean).map(part=>part[0]).join('').slice(0,2).toUpperCase()||'V';
+      return `<div class="rank-faction"><span class="faction-crest">${esc(crest)}</span><span><small>${esc(affiliation.faction)} · ${esc(affiliation.game||'MULTI-GAME')}</small><b>${esc(rankLabel)}</b></span></div>`;
+    }).join('');
+  }
+
   function renderFactionApplyNotices(){document.querySelectorAll('[data-apply-faction]').forEach(button=>{const factionId=button.dataset.applyFaction,claim=[...(data.factionClaims||[])].reverse().find(item=>item.factionId===factionId&&String(item.username||'').toLowerCase()===String(data.profile.display).toLowerCase());const box=button.closest('.faction-join-callout');if(!box)return;box.hidden=claim?.status==='approved';if(claim?.status==='pending'){button.disabled=true;button.textContent='APPLICATION PENDING';}else{button.disabled=false;button.textContent='APPLY & SELECT RANK ↗';}});}
   function updateProfilePage() {
     const pub = data.profile.public && data.settings.profilePublic;
