@@ -779,3 +779,5 @@ body{font-size:15px}
  #page-community .community-tabs{overflow-x:auto;padding-bottom:2px}
  #page-community .community-tab{font-size:10px;padding:0 13px}
 }
+
+.rank-faction-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:16px}.rank-faction-list .rank-faction{min-width:0;align-items:flex-start;margin-top:0;padding:6px 0}.rank-faction-list .rank-faction .faction-crest{flex:0 0 34px;width:34px;height:36px;font-size:13px}.rank-faction-list .rank-faction span:last-child{min-width:0}.rank-faction-list .rank-faction small{font-size:8px;line-height:1.35;color:#a7aab4}.rank-faction-list .rank-faction b{font-size:10px;line-height:1.35;overflow-wrap:anywhere}.rank-faction-empty{font-size:10px;line-height:1.5;color:#b3b6c0;margin:16px 0}@media(max-width:700px){.rank-faction-list{grid-template-columns:1fr}}
