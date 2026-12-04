@@ -62,6 +62,8 @@
   let livePresenceChannel = null;
   let livePresenceIds = new Set();
   let chatRosterFilter = 'active';
+  let memberDirectoryFilter = 'all';
+  let memberDirectorySort = 'recent';
   let reactionStarted = 0;
   let ladder = null;
   let previewOriginalProfile = null;
@@ -1065,20 +1067,39 @@
   }
   document.addEventListener('click',e=>{const target=e.target.closest('[data-view-profile]');if(target?.dataset.viewProfile)void openPublicMemberProfile(target.dataset.viewProfile);else{const named=e.target.closest('[data-view-profile-name]');if(named){const member=liveMemberDirectory.find(item=>item.name.toLowerCase()===named.dataset.viewProfileName.toLowerCase());if(member)void openPublicMemberProfile(member.id);else if(databaseMode&&data.currentUserId){void (async()=>{try{const backend=await window.VABackendReady,profile=await backend.publicMemberProfileByUsername(named.dataset.viewProfileName);if(profile?.user_id)await openPublicMemberProfile(profile.user_id);else showToast('This player’s profile is private or unavailable.');}catch(error){console.warn('Public player profile could not load:',error.message);showToast('This player’s profile is temporarily unavailable.');}})();}}}});
   function renderMembers(query='') {
-    const selfFactionNames=[...new Set((data.factionClaims||[]).filter(claim=>claim.username?.toLowerCase()===data.profile.display.toLowerCase()&&claim.status==='approved').map(claim=>claim.factionName))];
-    const selfCard={name:data.profile.display,initial:(data.profile.display[0]||'V').toUpperCase(),color:'avatar-volk',rank:levelTitle(progress().level),faction:selfFactionNames.join(' · ')||'Independent',level:progress().level,game:'Multi-game',bio:data.profile.bio||'Arcade player.',online:Boolean(data.profile.online)};
+    const selfFactionClaims=(data.factionClaims||[]).filter(claim=>claim.username?.toLowerCase()===data.profile.display.toLowerCase()&&claim.status==='approved');
+    const selfFactionNames=[...new Set(selfFactionClaims.map(claim=>claim.factionName))];
+    const selfMemberships=selfFactionClaims.map(claim=>({faction:claim.factionName,game:claim.game,rank:claim.claimedRank,isLeader:/leader|overlord|guildmaster|colonel|boss|underboss/i.test(claim.claimedRank||'')}));
+    const selfCard={name:data.profile.display,initial:(data.profile.display[0]||'V').toUpperCase(),color:'avatar-volk',rank:levelTitle(progress().level),faction:selfFactionNames.join(' · ')||'Independent',factionMemberships:selfMemberships,level:progress().level,game:'Multi-game',bio:data.profile.bio||'Arcade player.',online:Boolean(data.profile.online)};
     const localRoster=[...(data.profile.public&&data.settings.profilePublic?[selfCard]:[]),...demoMembers.filter(m=>m.name.toLowerCase()!==data.profile.display.toLowerCase())].map(m=>({...m,...(data.memberOverrides[m.name]||{})}));
     const roster=databaseMode?liveMemberDirectory:localRoster;
-    const list=roster.filter(m=>!isMemberRestricted(m.name)&&!data.removedMembers.includes(m.name)&&`${m.name} ${m.faction} ${m.game} ${m.rank}`.toLowerCase().includes(query.toLowerCase()));
-    const grid=document.getElementById('member-grid');
+    const search=String(query||'').trim().toLowerCase();
+    let list=roster.filter(m=>!isMemberRestricted(m.name)&&!data.removedMembers.includes(m.name));
+    if(memberDirectoryFilter==='online')list=list.filter(m=>m.online);
+    if(memberDirectoryFilter==='orgs')list=list.filter(m=>(m.factionMemberships||[]).length>0||(m.faction&&m.faction!=='Independent'));
+    if(search)list=list.filter(m=>`${m.name} ${m.faction} ${m.game} ${m.rank} ${(m.factionMemberships||[]).map(row=>`${row.faction} ${row.game} ${row.rank}`).join(' ')}`.toLowerCase().includes(search));
+    list.sort((a,b)=>memberDirectorySort==='level'?(Number(b.level||0)-Number(a.level||0))||String(a.name).localeCompare(String(b.name)):memberDirectorySort==='name'?String(a.name).localeCompare(String(b.name),undefined,{sensitivity:'base'}):new Date(b.createdAt||0).getTime()-new Date(a.createdAt||0).getTime());
+    const grid=document.getElementById('member-grid'),count=document.getElementById('member-result-count');
+    if(count)count.textContent=databaseMode&&liveMemberDirectoryState==='loading'?'Loading players…':`${list.length} ${list.length===1?'player':'players'}${search?' found':''}`;
     if(databaseMode&&liveMemberDirectoryState==='loading')grid.innerHTML='<div class="empty-state">Loading player accounts…</div>';
     else if(databaseMode&&liveMemberDirectoryState==='error')grid.innerHTML='<div class="empty-state">Player accounts could not load. Please refresh and try again.</div>';
-    else grid.innerHTML=list.length?list.map(m=>{const staff=staffRecord(m.name),badge=staff?`<span class="member-staff-badge">⬟ ${esc(staffBadgeName(staff.role))}</span>`:moderatorBadgeFor(m.name)?'<span class="member-staff-badge">⬟ COMMUNITY MOD</span>':'';const support=premiumApplicationFor(m.name),supportBadge=support?.status==='approved'?`<span class="member-staff-badge supporter-badge">${esc(support.type)}</span>`:'';return `<article class="member-card"><div class="member-card-head"><button type="button" class="avatar profile-avatar-link ${esc(m.color||'avatar-cyan')}" data-view-profile="${esc(m.id||'')}" aria-label="View ${esc(m.name)} profile">${m.avatar?`<img src="${esc(m.avatar)}" alt="" loading="lazy">`:esc(m.initial||m.name[0]||'P')}</button><span class="member-card-name"><b><button type="button" class="profile-name-link" data-view-profile="${esc(m.id||'')}">${esc(m.name)}</button> ${badge}${supportBadge}</b><small>LEVEL ${m.level} · ${esc(String(m.rank||'PLAYER').toUpperCase())}</small></span>${m.online?'<i class="member-online" title="Online"></i>':''}</div><p>${esc(m.bio||'Arcade player.')}</p><div class="member-card-tags"><span>${esc(m.game||'Multi-game')}</span><span>${esc(m.faction||'Independent')}</span></div><div class="member-card-foot"><span>${databaseMode?`JOINED ${esc(timeAgo(m.createdAt))}`:m.online?'ONLINE NOW':'RECENTLY ACTIVE'}</span><button class="text-link" data-chat-room="global">JOIN CHAT ↗</button></div></article>`;}).join(''):'<div class="empty-state">No public player accounts match that search.</div>';
+    else grid.innerHTML=list.length?list.map(m=>{
+      const staff=staffRecord(m.name),badge=staff?`<span class="member-staff-badge">⬟ ${esc(staffBadgeName(staff.role))}</span>`:moderatorBadgeFor(m.name)?'<span class="member-staff-badge">⬟ COMMUNITY MOD</span>':'';
+      const support=premiumApplicationFor(m.name),supportBadge=support?.status==='approved'?`<span class="member-staff-badge supporter-badge">${esc(support.type)}</span>`:'';
+      const memberships=(m.factionMemberships||[]).filter(row=>row.faction&&row.faction!=='Independent');
+      const orgMarkup=memberships.length?memberships.map(row=>`<span class="member-org-chip"><small>${esc(row.faction)}</small><b>${esc(row.rank||'Member')}${row.isLeader?' · LEADER':''}</b></span>`).join(''):`<span class="member-org-empty">${esc(m.faction||'Independent')}</span>`;
+      const games=String(m.game||'Multi-game').split(' · ').filter(Boolean);
+      const gameMarkup=games.slice(0,3).map(game=>`<span class="member-game-chip">${esc(game)}</span>`).join('')+(games.length>3?`<span class="member-game-chip more">+${games.length-3}</span>`:'');
+      return `<article class="member-card"><div class="member-card-head"><button type="button" class="avatar profile-avatar-link ${esc(m.color||'avatar-cyan')}" data-view-profile="${esc(m.id||'')}" aria-label="View ${esc(m.name)} profile">${m.avatar?`<img src="${esc(m.avatar)}" alt="" loading="lazy">`:esc(m.initial||m.name[0]||'P')}</button><span class="member-card-name"><b><button type="button" class="profile-name-link" data-view-profile="${esc(m.id||'')}">${esc(m.name)}</button> ${badge}${supportBadge}</b><small>LEVEL ${Number(m.level)||1} <span>·</span> ${esc(String(m.rank||'PLAYER'))}</small></span>${m.online?'<i class="member-online" title="Online"></i>':''}</div><p>${esc(m.bio||'Arcade player.')}</p><div class="member-card-section"><span class="eyebrow">GAMES</span><div class="member-card-tags">${gameMarkup||'<span class="member-game-chip">Multi-game</span>'}</div></div><div class="member-card-section"><span class="eyebrow">ORGANIZATION & RANK</span><div class="member-org-list">${orgMarkup}</div></div><div class="member-card-foot"><span>${databaseMode?`JOINED ${esc(timeAgo(m.createdAt))}`:m.online?'ONLINE NOW':'RECENTLY ACTIVE'}</span><button class="text-link" data-chat-room="global">CHAT ↗</button></div></article>`;
+    }).join(''):'<div class="empty-state">No players match those filters. Try another search or filter.</div>';
     const intro=document.querySelector('#page-members .page-intro .eyebrow');if(intro)intro.innerHTML=`<i></i> PLAYER NETWORK // ${databaseMode?liveMemberDirectory.length:'SAMPLE'} ${databaseMode?'PUBLIC ACCOUNTS':'DEMO'}`;
     const foot=document.querySelector('.members-foot span');if(foot)foot.textContent=databaseMode?`${liveMemberDirectory.length} PUBLIC PROFILES · PRIVATE WALLETS HIDDEN`:`SHOWING ${list.length} SAMPLE PROFILES`;
+    document.querySelectorAll('[data-members-filter]').forEach(button=>button.classList.toggle('active',button.dataset.membersFilter===memberDirectoryFilter));
   }
-  document.getElementById('member-search').addEventListener('input', e => renderMembers(e.target.value));
-  document.getElementById('member-grid').addEventListener('click', e => { if(e.target.closest('[data-chat-room]')){data.activeChatRoom='global';route('platform');} });
+  document.getElementById('member-search').addEventListener('input',e=>renderMembers(e.target.value));
+  document.getElementById('member-sort').addEventListener('change',e=>{memberDirectorySort=e.target.value;renderMembers(document.getElementById('member-search').value)});
+  document.querySelectorAll('[data-members-filter]').forEach(button=>button.addEventListener('click',()=>{memberDirectoryFilter=button.dataset.membersFilter;renderMembers(document.getElementById('member-search').value)}));
+  document.getElementById('member-grid').addEventListener('click',e=>{if(e.target.closest('[data-chat-room]')){data.activeChatRoom='global';route('platform')}});
   function renderAdminFactions() {
     const host = document.getElementById('admin-faction-list');
     host.innerHTML = data.factions.length ? data.factions.map((f,i)=>`<div class="admin-faction-row"><span class="faction-crest">${esc(f.name[0] || 'F')}</span><span><b>${esc(f.name)}</b><small>${esc(f.game)} · ${esc(f.status)} · Leader: ${esc(f.leader)} · ${esc(f.ranks.join(' / '))}</small></span><button data-remove-faction="${i}">REMOVE</button></div>`).join('') : '<div class="empty-state">No custom factions in this local preview yet.</div>';
