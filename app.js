@@ -487,10 +487,14 @@
     document.querySelectorAll('[data-faction-roster]').forEach(host=>{
       const id=host.dataset.factionRoster,faction=factionCatalog().find(item=>item.id===id);
       const members=liveMemberDirectory.filter(member=>(member.factionMemberships||[]).some(entry=>entry.factionId===id));
-      const configuredLeader=id==='house-volkah'?"Vol'Kah":id==='volkori-family'?data.profile.display:'EmperorVolkorian';
+      const leader=members.find(member=>(member.factionMemberships||[]).some(entry=>entry.factionId===id&&entry.isLeader));
+      const configuredLeader=leader?.name||(id==='house-volkah'?"Vol'Kah":id==='volkori-family'?data.profile.display:'EmperorVolkorian');
       const rows=members.map(member=>{
         const affiliation=member.factionMemberships.find(entry=>entry.factionId===id);
-        return `<button type="button" class="faction-player-row" data-view-profile="${esc(member.id)}">${member.avatar?`<img src="${esc(member.avatar)}" alt="" loading="lazy">`:`<span class="faction-player-initial">${esc(member.initial)}</span>`}<span><b>${esc(member.name)}</b><small>${affiliation?.isLeader?'LEADER · ':''}${esc(affiliation?.rank||'Member')}</small></span><strong>LVL ${member.level}</strong></button>`;
+        const rank=affiliation?.rank||'Member';
+        const rankLabel=affiliation?.isLeader&&!/leader|master/i.test(rank)?`LEADER · ${rank}`:rank;
+        const orgLabel=[faction?.name,faction?.game].filter(Boolean).join(' · ');
+        return `<button type="button" class="faction-player-row" data-view-profile="${esc(member.id)}">${member.avatar?`<img src="${esc(member.avatar)}" alt="" loading="lazy">`:`<span class="faction-player-initial">${esc(member.initial)}</span>`}<span><b>${esc(member.name)}</b><small>${esc(rankLabel)}</small><small class="faction-player-org">${esc(orgLabel)}</small></span><strong>LVL ${member.level}</strong></button>`;
       }).join('');
       host.innerHTML=`<div class="faction-roster-heading"><b>VERIFIED PLAYERS · ${members.length}</b><small>LEADER: ${esc(configuredLeader)}</small></div>${rows||'<small class="faction-roster-empty">No verified public members yet.</small>'}`;
     });
