@@ -996,3 +996,8 @@ body{font-size:15px}
 @media(max-width:1180px) and (min-width:901px){#page-home .homepage-frontdoor{grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr)}#page-home .home-contact-panel{padding:20px;gap:15px}.home-contact-method{grid-template-columns:36px minmax(0,1fr) 16px;gap:8px;padding:8px 9px;min-height:62px}.home-contact-method-icon{width:34px;height:34px}.home-contact-method b{font-size:11px}}
 @media(max-width:900px){#page-home .home-contact-panel{min-height:0;gap:18px}.home-contact-bio p{max-width:680px}.home-contact-methods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#page-home .home-contact-panel{padding:19px;border-radius:16px;gap:16px}.home-contact-panel-top .eyebrow{font-size:8px}.home-contact-bio h2{font-size:31px}.home-contact-bio p{font-size:14px;line-height:1.65}.home-contact-methods{grid-template-columns:1fr}.home-contact-method{min-height:64px}.home-contact-panel-foot{font-size:7px}}
+
+/* Keep the official email on one line in the compact right-hand card. */
+#page-home .home-contact-method[href^="mailto:"] b{font-size:10px;letter-spacing:-.025em;white-space:nowrap;overflow-wrap:normal}
+@media(max-width:900px){#page-home .home-contact-method[href^="mailto:"] b{font-size:12px}}
+@media(max-width:620px){#page-home .home-contact-method[href^="mailto:"] b{font-size:11px}}
