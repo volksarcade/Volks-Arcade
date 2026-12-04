@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261204-store-guest1" />
+  <link rel="stylesheet" href="styles.css?v=20261204-topbar-modern1" />
   <style>
     .broadcast-billboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:12px;overflow:hidden;margin:0 0 28px;padding:12px;border:1px solid #39313d;background:linear-gradient(120deg,#15151c,#101116)}
     .broadcast-hero{position:relative;display:flex;min-height:370px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;border:1px solid #37313b;border-radius:7px;background:radial-gradient(ellipse at 60% 45%,rgba(204,52,87,.23),transparent 48%),linear-gradient(115deg,#21161b,#101116 64%)}
@@ -967,9 +967,14 @@
 
     <main class="main-area">
       <header class="topbar">
-        <div class="breadcrumb"><button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button><span class="crumb-muted">VOLKS ARCADE</span><span class="crumb-slash">/</span><b id="page-title">HOME</b></div>
+        <div class="breadcrumb">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+          <button class="topbar-brand" type="button" data-route="home" aria-label="Volks Arcade home"><img src="assets/polished-chrome-va.svg?v=20261203-mark2" alt=""><span><b>VOLKS ARCADE</b><small>PLAY · CONNECT · CREATE</small></span></button>
+          <span class="crumb-slash" aria-hidden="true"></span><b class="topbar-page-label" id="page-title">HOME</b>
+        </div>
         <div class="top-actions">
-          <div class="system-status"><span class="live-dot"></span> SYSTEM ONLINE</div>
+          <div class="system-status"><span class="live-dot"></span><span>SYSTEM ONLINE</span></div>
+          <span class="top-action-divider" aria-hidden="true"></span>
           <button class="top-wallet" id="top-wallet" type="button" data-go="store" aria-label="VA Coins wallet. Open the store"><span>◈</span><b id="top-wallet-balance">0</b><small>VA COINS</small></button>
           <button class="icon-button" id="messages-button" aria-label="Open platform chat" title="Platform chat"><span>▤</span></button>
           <button class="icon-button" id="notification-button" aria-label="Notifications" title="Notifications"><span>♢</span><i class="notification-count" hidden>0</i></button>
