@@ -318,6 +318,8 @@
   function update() {
     const p = data.profile, lv = progress(), title = levelTitle(lv.level);
     const authenticated=hasAccount(), staffRole=currentStaffRole(), staffVisible=authenticated&&(['Owner','Administrator','Moderator'].includes(staffRole)||moderatorAssignmentsFor(p.display).length>0), memberVisible=authenticated&&can(staffRole,'manageMembers');
+    document.querySelectorAll('[data-store-account-only]').forEach(section=>section.hidden=!authenticated);
+    const storeGate=document.getElementById('store-account-gate');if(storeGate)storeGate.hidden=authenticated;
     document.querySelectorAll('.auth-button:not(#signout-button):not(#preview-player-button)').forEach(button=>button.hidden=authenticated);
     document.getElementById('signout-button').hidden=!authenticated;
     const publicRoutes=['home','content','store'];
@@ -634,7 +636,7 @@
   }
 
   document.addEventListener('click', async e => {
-    if (!hasAccount() && e.target.closest('#page-store button, #page-store input, #page-store select, #page-store a, #page-store [role="button"]') && !e.target.closest('#page-store a[data-public-merch-link]')) {
+    if (!hasAccount() && e.target.closest('#page-store button, #page-store input, #page-store select, #page-store a, #page-store [role="button"]') && !e.target.closest('#page-store a[data-public-merch-link], #page-store [data-store-jump="store-merch"], #store-account-gate')) {
       e.preventDefault(); openModal('auth','signup'); showToast('Sign up or sign in to use VA Store features.'); return;
     }
     const communityTab=e.target.closest('[data-community-tab]');if(communityTab){document.querySelectorAll('[data-community-tab]').forEach(tab=>tab.classList.toggle('active',tab===communityTab));document.querySelectorAll('[data-community-panel]').forEach(panel=>panel.hidden=panel.dataset.communityPanel!==communityTab.dataset.communityTab);if(communityTab.dataset.communityTab==='events')renderChallenges();return;}
