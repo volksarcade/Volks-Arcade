@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261204-sidebar-modern1" />
+  <link rel="stylesheet" href="styles.css?v=20261204-home-contact-right1" />
   <style>
     .broadcast-billboard{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:12px;overflow:hidden;margin:0 0 28px;padding:12px;border:1px solid #39313d;background:linear-gradient(120deg,#15151c,#101116)}
     .broadcast-hero{position:relative;display:flex;min-height:370px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;border:1px solid #37313b;border-radius:7px;background:radial-gradient(ellipse at 60% 45%,rgba(204,52,87,.23),transparent 48%),linear-gradient(115deg,#21161b,#101116 64%)}
@@ -1014,6 +1014,18 @@
               <div class="summary-stats"><div><b id="stat-achievements">08</b><span>BADGES</span></div><div><b>04</b><span>GAMES</span></div><div><b>12</b><span>STREAK DAYS</span></div></div>
               <div class="faction-row"><span class="faction-crest">V</span><span class="faction-info"><small>YOUR FACTIONS · 02</small><b>HOUSE VOL'KAH <i>JOH · RANK 7</i></b></span><button class="plain-icon" data-go="guilds">↗</button></div><div class="faction-row"><span class="faction-crest crest-ueeif">E</span><span class="faction-info"><small>STAR CITIZEN · ORG LEADER</small><b>UEEIF <i>FOUNDER · GENERAL · COLONEL</i></b></span><button class="plain-icon" data-go="guilds">↗</button></div>
             </aside>
+            <aside class="home-contact-panel" id="home-contact-panel" aria-labelledby="home-contact-title" hidden>
+              <div class="home-contact-panel-glow" aria-hidden="true"></div>
+              <div class="home-contact-panel-top"><span class="eyebrow"><i></i> OFFICIAL CONTACT · ABOUT VOLK</span><span class="home-contact-index">VA / 01</span></div>
+              <div class="home-contact-profile"><span class="home-contact-monogram" aria-hidden="true">V</span><span><b>FOUNDER &amp; CREATOR</b><small>VOLKS ARCADE NETWORK</small></span></div>
+              <div class="home-contact-bio"><h2 id="home-contact-title">Meet <em>Volk.</em></h2><p>I’m Volk, the gamer and creator behind Volks Arcade. I built this community to bring players together through games, live streams and shared adventures.</p></div>
+              <div class="home-contact-methods" aria-label="Contact options">
+                <a class="home-contact-method" href="mailto:volksarcade@gmail.com"><span class="home-contact-method-icon">✉</span><span><small>OFFICIAL ENQUIRIES</small><b>volksarcade@gmail.com</b></span><span class="home-contact-method-arrow">↗</span></a>
+                <a class="home-contact-method discord" href="https://discord.gg/SGgerQV24V" target="_blank" rel="noopener noreferrer"><span class="home-contact-method-icon"><svg class="va-platform-logo"><use href="#va-icon-discord"></use></svg></span><span><small>TALK WITH VOLK &amp; THE COMMUNITY</small><b>Join the Discord server</b></span><span class="home-contact-method-arrow">↗</span></a>
+              </div>
+              <div class="home-contact-socials"><span>FIND VOLK</span><a href="https://www.tiktok.com/@volksarcade" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://www.twitch.tv/volksarcade" target="_blank" rel="noopener noreferrer">Twitch ↗</a><a href="https://kick.com/volksarcade" target="_blank" rel="noopener noreferrer">Kick ↗</a></div>
+              <div class="home-contact-panel-foot"><span>PLAY · CONNECT · CREATE</span><span>VOLKS ARCADE</span></div>
+            </aside>
           </div>
 
           <div class="section-heading"><div><span class="eyebrow">YOUR WORLD, AT A GLANCE</span><h2>Explore the <span>network.</span></h2></div><button class="text-link" data-go="community">OPEN COMMUNITY ↗</button></div>
@@ -1021,17 +1033,6 @@
             <article class="feature-card arcade-feature"><div class="feature-head"><span class="feature-index">01 / ARCADE</span><span class="soon-tag"><i></i> 8 GAMES WITH VERIFIED XP</span></div><div class="pixel-orbit"><span>✳</span><i></i></div><h3>Quick play.<br/><em>Real bragging rights.</em></h3><p>Choose from 8 browser games with verified XP, then chase a new personal best on this month’s boards.</p><button class="button button-dark" data-go="arcade">Enter arcade <b>↗</b></button></article>
             <article class="feature-card stream-feature"><div class="feature-head"><span class="feature-index">02 / CREATOR FEED</span><span class="soon-tag"><i></i> LATEST CLIPS</span></div><div class="home-creator-clips" id="home-creator-clips" aria-label="Recent creator videos"></div><h3>From the <em>front lines.</em></h3><p>Open the creator feed for full videos and the latest TikTok posts.</p><button class="text-link" data-go="content">VIEW CONTENT ↗</button></article>
             <article class="feature-card activity-feature"><div class="feature-head"><span class="feature-index">03 / COMMUNITY ACTIVITY</span><span class="preview-chip">RECENT JOINS</span></div><div class="activity-list" id="home-activity-list"><div class="empty-state">Loading recent players…</div></div><button class="text-link" data-go="community">SEE COMMUNITY ↗</button></article>
-            <article class="home-contact-feature">
-              <div class="feature-head"><span class="feature-index">04 / ABOUT VOLK</span><span class="preview-chip">CONTACT</span></div>
-              <div class="home-contact-intro"><span class="home-contact-avatar">V</span><div><h3>Meet Volk</h3><p>Gamer and creator behind Volks Arcade. Catch the clips and live streams across TikTok, Twitch and Kick.</p></div></div>
-              <div class="home-contact-setup" aria-label="Volk's gaming setup">
-                <span>OMEN 50 SERIES PC</span><span>3 × 32″ OMEN MONITORS</span><span>MAGNUS PRO XL DESK + ARMS</span><span>HYPERX 4K CAMERA + FLIPCAST MIC</span>
-              </div>
-              <nav class="home-contact-links" aria-label="Contact Volks Arcade">
-                <a href="mailto:volksarcade@gmail.com"><span class="home-contact-link-icon">✉</span><span><b>Email Volks Arcade</b><small>volksarcade@gmail.com</small></span><b class="home-contact-arrow">↗</b></a>
-                <a href="https://discord.gg/SGgerQV24V" target="_blank" rel="noopener noreferrer"><span class="home-contact-link-icon"><svg class="va-platform-logo"><use href="#va-icon-discord"></use></svg></span><span><b>Join the Discord</b><small>Talk with the community</small></span><b class="home-contact-arrow">↗</b></a>
-              </nav>
-            </article>
           </div>
           <div class="below-grid"><article class="leaderboard-card panel-card"><div class="card-title-row"><div><span class="eyebrow">LIVE DATA · THIS WEEK</span><h3>Weekly rankings <span class="muted">/ XP earned</span></h3></div><button class="text-link" data-go="members">MEMBERS ↗</button></div><div id="home-weekly-leaderboard" class="weekly-leaderboard"><div class="empty-state">Loading live rankings…</div></div><p class="demo-note">Rankings include public accounts and XP awarded since Monday, UTC.</p></article>
             <article class="challenge-card"><div class="challenge-noise"></div><div class="feature-head"><span class="feature-index">ARCADE CHALLENGES</span><span class="preview-chip">DAILY & WEEKLY EVENTS · COMING SOON</span></div><span class="mission-symbol">⌁</span><span class="eyebrow">DAILY &amp; WEEKLY</span><h3>Play. Return.<br/><em>Build your streak.</em></h3><p>Daily goals and streak rewards are in development. Verified game XP and monthly boards are live now.</p><div class="mission-reward"><span>GAME · DAILY · STREAK</span><b>COMING SOON</b></div><button class="button button-primary" data-go="community">VIEW COMMUNITY <b>↗</b></button></article></div>
@@ -1134,7 +1135,7 @@
   <div class="game-backdrop" id="game-backdrop" aria-hidden="true"><section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title"><div class="game-modal-top"><div><span class="eyebrow" id="game-mode-label">ARCADE GAME</span><h2 id="game-title">Snake</h2></div><button class="close-button" id="game-close" aria-label="Close game">×</button></div><div id="game-mount"></div></section></div>
   <script src="backend-config.js"></script>
   <script src="backend-client.js?v=20261021-paypal-coins1"></script>
-  <script src="app.js?v=20261204-store-guest1"></script>
+  <script src="app.js?v=20261204-home-contact-right1"></script>
 </body>
 </html>
 
