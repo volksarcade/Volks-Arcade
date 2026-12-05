@@ -1028,3 +1028,16 @@ body{font-size:15px}
   .topbar-brand img{width:30px;height:24px}
   .topbar .top-wallet{padding-left:6px;padding-right:6px}
 }
+
+.weekly-game-rankings{margin:20px 0 24px;padding:24px;min-width:0}
+.weekly-game-picker{display:flex;align-items:center;gap:10px;color:var(--muted,#9da0aa);font:700 11px/1.2 var(--mono,monospace);letter-spacing:.12em}
+.weekly-game-picker select{min-width:190px;padding:12px 36px 12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#111319;color:#f4f4f6;font:600 14px var(--sans,Arial);letter-spacing:0}
+.profile-reward-tools{margin-top:18px;padding:22px;border-color:rgba(244,73,82,.34);background:linear-gradient(135deg,rgba(244,73,82,.09),rgba(255,255,255,.025))}
+.profile-reward-tools h3{margin:8px 0;font-size:21px}.profile-reward-tools p{color:var(--muted,#a0a2aa)}
+.admin-reward-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-top:16px}
+.admin-reward-form label{display:grid;gap:7px;color:var(--muted,#a0a2aa);font:700 11px var(--mono,monospace);letter-spacing:.1em}
+.admin-reward-form input{width:100%;min-width:0;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#0d0f14;color:#fff;font:500 15px var(--sans,Arial);letter-spacing:0}
+.admin-reward-form .admin-reward-reason{grid-column:1/-1}
+.admin-reward-form button{grid-column:1/-1;justify-self:start}
+.admin-open-profile{border:1px solid rgba(244,73,82,.35);background:rgba(244,73,82,.09);color:#ff747b}
+@media(max-width:680px){.weekly-game-rankings{padding:16px}.weekly-game-rankings>.card-title-row{align-items:stretch;flex-direction:column}.weekly-game-picker{justify-content:space-between}.weekly-game-picker select{flex:1;min-width:0}.admin-reward-form{grid-template-columns:1fr}.admin-reward-form .admin-reward-reason,.admin-reward-form button{grid-column:auto}}
