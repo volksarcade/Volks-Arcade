@@ -274,6 +274,15 @@
       async monthlyArcadeLeaderboard() {
         return unwrap(await client.rpc('monthly_arcade_leaderboard'));
       },
+      async weeklyArcadeGameLeaderboard() {
+        return unwrap(await client.rpc('weekly_arcade_game_leaderboard'));
+      },
+      async weeklyGameWinnerAchievements(userId) {
+        return unwrap(await client.rpc('weekly_game_winner_achievements', { p_user_id:userId }));
+      },
+      async adminGrantPlayerRewards(userId, xpAmount, coinAmount, reason) {
+        return unwrap(await client.rpc('admin_grant_player_rewards', { p_target_user_id:userId, p_xp_amount:xpAmount, p_coin_amount:coinAmount, p_reason:reason }));
+      },
       async assignScopedModerator(userId, scopes) {
         return unwrap(await client.rpc('assign_scoped_moderator', { p_user_id:userId, p_scopes:scopes }));
       },
