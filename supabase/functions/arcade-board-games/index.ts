@@ -53,6 +53,61 @@ const tetrisShapes:number[][][]=[
   [[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],
   [[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]
 ];
+function checkFlappy(seedInput:number,frames:number,flapFrames:number[]){
+  if(!Number.isInteger(frames)||frames<240||frames>300000||!Array.isArray(flapFrames)||flapFrames.length>Math.ceil(frames/8)||flapFrames.some((frame,index)=>!Number.isInteger(frame)||frame<0||frame>=frames||(index>0&&frame<=flapFrames[index-1])||(index>0&&frame-flapFrames[index-1]<8)))throw new Error('Invalid Flappy Bird flight history.');
+  let seed=seedInput>>>0;if(!seed)seed=0x6d2b79f5;
+  const random=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296};
+  let y=180,vy=0,score=0,nextPipe=87,pipes:{x:number;top:number;passed:boolean}[]=[];const flaps=new Set(flapFrames);let ended=false;
+  for(let frame=0;frame<frames;frame++){
+    if(flaps.has(frame)){if(y<0)throw new Error('Invalid Flappy Bird flap timing.');vy=-7.2;}
+    vy+=0.36;y+=vy;
+    if(frame===nextPipe){pipes.push({x:660,top:50+random()*170,passed:false});nextPipe+=87;}
+    for(const pipe of pipes)pipe.x-=3.2;
+    for(const pipe of pipes)if(!pipe.passed&&pipe.x+52<55){pipe.passed=true;score++;}
+    const hitPipe=pipes.some(pipe=>pipe.x<75&&pipe.x+52>38&&(y<pipe.top||y>pipe.top+128));
+    const hitEdge=y<0||y>360;
+    if(hitPipe||hitEdge){if(frame!==frames-1)throw new Error('Flaps continue after the flight ended.');ended=true;break;}
+  }
+  if(!ended)throw new Error('Finish the Flappy Bird run before submitting it.');
+  return {score,progression:Math.min(500,Math.max(1,Math.floor(frames/600)+1)),won:false};
+}
+function checkBreakout(frames:number,inputs:number[]){
+  if(!Number.isInteger(frames)||frames<240||frames>300000||!Array.isArray(inputs)||inputs.length!==frames||inputs.some(move=>!Number.isInteger(move)||move< -1||move>1))throw new Error('Invalid Breakout input history.');
+  let paddle=280,ball={x:320,y:320,vx:3.5,vy:-4},bricks:{x:number;y:number;alive:boolean}[]=[],rowCount=0,score=0,nextDropFrame=60,ended=false;
+  const addRow=(y:number)=>{for(let c=0;c<11;c++)bricks.push({x:28+c*53,y,alive:true});rowCount++;};
+  for(let r=0;r<5;r++)addRow(35+r*24);
+  for(let frame=0;frame<frames;frame++){
+    const move=inputs[frame];paddle=Math.max(0,Math.min(560,paddle+move*7));ball.x+=ball.vx;ball.y+=ball.vy;
+    if(ball.x<7||ball.x>633)ball.vx*=-1;
+    if(ball.y<7)ball.vy=Math.abs(ball.vy);
+    if(ball.y>330&&ball.y<350&&ball.x>paddle&&ball.x<paddle+80){ball.vy=-Math.abs(ball.vy);ball.vx=((ball.x-(paddle+40))/40)*5;}
+    for(const brick of bricks)if(brick.alive&&ball.x+7>brick.x&&ball.x-7<brick.x+45&&ball.y+7>brick.y&&ball.y-7<brick.y+16){brick.alive=false;ball.vy*=-1;score+=10;break;}
+    if(bricks.every(brick=>!brick.alive)){if(frame!==frames-1)throw new Error('Breakout inputs continue after clearing the wall.');ended=true;break;}
+    if(frame+1>=nextDropFrame){bricks.filter(brick=>brick.alive).forEach(brick=>brick.y+=15);addRow(12);nextDropFrame+=60;if(bricks.some(brick=>brick.alive&&brick.y+16>=326)){if(frame!==frames-1)throw new Error('Breakout inputs continue after the wall reaches the paddle.');ended=true;break;}}
+  }
+  if(!ended)throw new Error('Finish a Breakout wave before submitting it.');
+  return {score,progression:Math.max(1,Math.floor(score/10)),won:false};
+}
+function checkDino(seedInput:number,frames:number,jumpFrames:number[]){
+  if(!Number.isInteger(frames)||frames<300||frames>300000||!Array.isArray(jumpFrames)||jumpFrames.length>Math.ceil(frames/15)||jumpFrames.some((frame,index)=>!Number.isInteger(frame)||frame<0||frame>=frames||(index>0&&frame<=jumpFrames[index-1])))throw new Error('Invalid Dino Run history.');
+  let seed=seedInput>>>0;if(!seed)seed=0x6d2b79f5;
+  const random=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296};
+  let nextObstacle=55+Math.floor(random()*36),y=230,vy=0,obstacles:{x:number;w:number;h:number}[]=[];
+  const jumps=new Set(jumpFrames);let ended=false;
+  for(let currentFrame=0;currentFrame<frames;currentFrame++){
+    if(jumps.has(currentFrame)){if(y<229)throw new Error('Invalid Dino jump timing.');vy=-12;}
+    if(currentFrame===nextObstacle){obstacles.push({x:650,w:18+random()*18,h:26+random()*22});nextObstacle=currentFrame+100+Math.floor(random()*66);}
+    const speed=5+(currentFrame+1)/5000;vy+=0.62;y=Math.min(230,y+vy);if(y>=230)vy=0;
+    for(const obstacle of obstacles)obstacle.x-=speed;
+    obstacles=obstacles.filter(obstacle=>obstacle.x>-40);
+    const hit=obstacles.some(obstacle=>obstacle.x<82&&obstacle.x+obstacle.w>50&&y+36>260-obstacle.h);
+    if(hit){if(currentFrame!==frames-1)throw new Error('Dino frames continue after the run ended.');ended=true;break;}
+  }
+  if(!ended)throw new Error('Finish the Dino Run before submitting it.');
+  const score=Math.floor(frames/10);if(score<30)throw new Error('Survive for at least five seconds before submitting Dino Run.');
+  return {score,progression:Math.max(1,Math.floor(frames/600)+1),won:false};
+}
+
 function checkTetris(seed:number,placements:{shapeId:number;rotation:number;x:number}[]){
   if(!Array.isArray(placements)||placements.length<1||placements.length>500)throw new Error('Invalid Tetris placement history.');
   const random=rng(seed),grid=Array.from({length:20},()=>Array(10).fill(0));
@@ -220,7 +275,7 @@ Deno.serve(async(request)=>{
   if(authError||!authData.user)return respond({error:'Your session could not be verified. Sign in again.'},401,origin);
   try{
     const body=await request.json(),gameKey=body.gameKey;
-    if(!['noughts','ladders','tetris','checkers','connect-four','chess'].includes(gameKey))return respond({error:'This game is not enabled for verified results yet.'},400,origin);
+    if(!['noughts','ladders','tetris','checkers','connect-four','chess','dino','flappy-bird','breakout'].includes(gameKey))return respond({error:'This game is not enabled for verified results yet.'},400,origin);
     if(body.action==='start'){
       const {count,error:countError}=await admin.from('verified_arcade_runs').select('id',{count:'exact',head:true})
         .eq('user_id',authData.user.id).gt('started_at',new Date(Date.now()-60_000).toISOString());
@@ -236,7 +291,7 @@ Deno.serve(async(request)=>{
     if(runError)throw runError;
     if(!run||run.user_id!==authData.user.id||run.game_key!==gameKey)return respond({error:'Arcade run not found.'},404,origin);
     if(run.finished_at)return respond({score:run.score,xp_reward:0,already_counted:true},200,origin);
-    const result=gameKey==='noughts'?checkNoughts(body.moves):gameKey==='ladders'?checkLadders(Number(run.seed),Number(body.rollCount)):gameKey==='tetris'?checkTetris(Number(run.seed),body.placements):gameKey==='checkers'?checkCheckers(body.moves):gameKey==='connect-four'?checkConnectFour(body.moves):checkChess(body.moves);
+    const result=gameKey==='noughts'?checkNoughts(body.moves):gameKey==='ladders'?checkLadders(Number(run.seed),Number(body.rollCount)):gameKey==='tetris'?checkTetris(Number(run.seed),body.placements):gameKey==='checkers'?checkCheckers(body.moves):gameKey==='connect-four'?checkConnectFour(body.moves):gameKey==='dino'?checkDino(Number(run.seed),Number(body.frames),body.jumpFrames):gameKey==='flappy-bird'?checkFlappy(Number(run.seed),Number(body.frames),body.flapFrames):gameKey==='breakout'?checkBreakout(Number(body.frames),body.inputs):checkChess(body.moves);
     const {data,error}=await admin.rpc('record_verified_board_run',{p_run_id:run.id,p_game_key:gameKey,p_score:result.score,p_progression_count:result.progression,p_won:result.won});
     if(error)throw error;
     return respond(data,200,origin);
