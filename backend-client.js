@@ -48,7 +48,7 @@
         return unwrap(await client.auth.updateUser({ data: { display_name: displayName, profile_complete: true } }));
       },
       async profile(userId) {
-        const result = await client.from('profiles').select('id,username,bio,favorite_games,social_links,avatar_url,banner_url,is_public,show_online').eq('id', userId).single();
+        const result = await client.from('profiles').select('id,username,bio,favorite_games,social_links,avatar_url,banner_url,is_public,show_online,equipped_cosmetics').eq('id', userId).single();
         return unwrap(result);
       },
       async weeklyXpLeaderboard(limit = 10) {
@@ -64,14 +64,14 @@
         return unwrap(await client.from('profiles').select('username,created_at,is_public').eq('is_public', true).order('created_at', { ascending: false }).limit(Math.max(1, Math.min(10, Number(limit) || 3))));
       },
       async memberDirectory() {
-        return unwrap(await client.rpc('public_member_directory'));
+        return unwrap(await client.rpc('public_member_directory_v2'));
       },
       async publicMemberProfile(userId) {
-        const rows=unwrap(await client.rpc('public_member_profile', { p_user_id:userId }));
+        const rows=unwrap(await client.rpc('public_member_profile_v2', { p_user_id:userId }));
         return Array.isArray(rows)?(rows[0]||null):rows;
       },
       async publicMemberProfileByUsername(username) {
-        const rows=unwrap(await client.rpc('public_member_profile_by_username', { p_username:username }));
+        const rows=unwrap(await client.rpc('public_member_profile_by_username_v2', { p_username:username }));
         return Array.isArray(rows)?(rows[0]||null):rows;
       },
       async memberFactionMemberships(userIds) {
@@ -100,6 +100,9 @@
       },
       async ownedStoreItems(userId) {
         return unwrap(await client.from('store_purchases').select('item_id,price_coins,created_at').eq('user_id', userId).order('created_at'));
+      },
+      async saveEquippedCosmetics(equipped) {
+        return unwrap(await client.rpc('save_equipped_cosmetics', { p_equipped:equipped }));
       },
       async purchaseStoreItem(itemId) {
         return unwrap(await client.rpc('purchase_store_item', { p_item_id: itemId }));
