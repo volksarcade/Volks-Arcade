@@ -1130,3 +1130,18 @@ body{font-size:15px}
   .profile-v2 .profile-v2-actions{display:grid;grid-template-columns:1fr 1fr}
   .profile-v2-actions .button{padding-inline:10px}
 }
+
+
+/* Equipped cosmetics carry through to the public player card. */
+.profile-equipped-cosmetics{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:11px}
+.profile-equipped-cosmetics>small{color:#9a9eaa;font:700 8px var(--mono,monospace);letter-spacing:.15em}
+.profile-equipped-cosmetics>span{display:inline-flex;align-items:center;gap:5px;min-height:27px;padding:5px 9px;border:1px solid rgba(255,205,126,.25);border-radius:999px;background:rgba(255,205,126,.07);color:#f2d49a;font-size:10px;font-weight:700}
+.own-profile-cosmetics{margin-top:8px}
+.profile-v2 .public-profile-hero.has-crimson-frame{border-color:rgba(255,83,94,.58);box-shadow:inset 0 0 0 2px rgba(255,83,94,.18),0 0 25px rgba(230,45,59,.09)}
+.profile-v2 .public-profile-hero.has-neon-banner{background:radial-gradient(ellipse at 82% 6%,rgba(87,220,255,.21),transparent 38%),radial-gradient(ellipse at 10% 100%,rgba(245,72,82,.14),transparent 42%),linear-gradient(125deg,#171a22,#11141b 55%,#17151b)}
+.profile-v2 .public-profile-hero.has-legendary-effect:after{position:absolute;z-index:-1;inset:0;content:"";background:radial-gradient(ellipse at 85% 60%,rgba(255,67,79,.25),transparent 42%);animation:profile-cosmetic-pulse 3s ease-in-out infinite}
+.profile-v2 .public-profile-avatar.has-crimson-frame,.profile-v2 .public-profile-hero .avatar-xxl.has-crimson-frame{box-shadow:0 0 0 4px rgba(255,75,88,.88),0 0 0 8px rgba(255,75,88,.18),0 12px 35px rgba(0,0,0,.4)}
+.profile-v2 .public-profile-avatar.has-legendary-effect,.profile-v2 .public-profile-hero .avatar-xxl.has-legendary-effect{filter:drop-shadow(0 0 12px rgba(255,57,74,.72))}
+@keyframes profile-cosmetic-pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.profile-v2 .public-profile-hero.has-legendary-effect:after{animation:none;opacity:.55}}
+@media(max-width:680px){.profile-equipped-cosmetics{gap:5px;margin-top:9px}.profile-equipped-cosmetics>span{font-size:9px}}
