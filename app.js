@@ -15,6 +15,8 @@
     daily: {}, supportLinks:{paypal:'https://www.paypal.biz/volksarcade',subscription:''}, settings: { profilePublic: true, showActivity: true, showOnline: true, reducedMotion: false }, chats: {}
   };
   let data = load();
+  let weeklyGameAchievements = [];
+  let weeklyGameLeaderboardRows = [];
   let siteConfiguration = { siteTitle:'VOLKS ARCADE', tagline:'PLAY · CONNECT · CREATE', status:'online', statusMessage:'', maintenance:{}, broadcasts:{}, featuredVideos:[] };
   let siteConfigurationLoading = false;
   let recentSignups = [];
@@ -25,6 +27,8 @@
   // When the live backend is enabled, never render a cached/demo player as a guest.
   // The account and staff state are repopulated only after Supabase confirms a session.
   function clearLiveGuestState() {
+    weeklyGameAchievements = [];
+    weeklyGameLeaderboardRows = [];
     googleProfileSetupRequired = false;
     data.currentUserId = null;
     data.accountCreated = false;
@@ -83,7 +87,8 @@
   }
   function persist() { data.economyVersion=2;const saved=isNewPlayerPreview()?{...data,profile:previewOriginalProfile,xp:previewOriginalXp.xp,spendableXp:previewOriginalXp.spendableXp,wallet:previewOriginalXp.wallet,level:previewOriginalXp.level,badges:previewOriginalXp.badges,accountCreated:true}:data; localStorage.setItem(KEY, JSON.stringify(saved)); }
   async function hydrateBackendUser(backend, user) {
-    const [profile, wallet, staff, claims, support, entitlements, communityRows, moderationRows] = await Promise.all([backend.profile(user.id), backend.wallet(user.id), backend.staffAssignment(user.id), backend.factionApplications(user.id), backend.supportApplications(user.id), backend.premiumEntitlements(user.id), backend.communityXpClaims(user.id), backend.moderationActions()]);
+    const [profile, wallet, staff, claims, support, entitlements, communityRows, moderationRows, weeklyAwards] = await Promise.all([backend.profile(user.id), backend.wallet(user.id), backend.staffAssignment(user.id), backend.factionApplications(user.id), backend.supportApplications(user.id), backend.premiumEntitlements(user.id), backend.communityXpClaims(user.id), backend.moderationActions(), backend.weeklyGameWinnerAchievements(user.id)]);
+    weeklyGameAchievements = weeklyAwards || [];
     const authProvider = user.app_metadata?.provider || user.identities?.[0]?.provider;
     googleProfileSetupRequired = authProvider === 'google' && user.user_metadata?.profile_complete !== true;
     const links = profile.social_links || {};
@@ -181,6 +186,20 @@
       });
     }catch(error){console.warn('Weekly rankings could not load:',error.message);hosts.forEach(host=>host.innerHTML='<div class="empty-state">Weekly rankings are temporarily unavailable.</div>');}
   }
+  function renderWeeklyArcadeGameLeaderboard(){
+    const host=document.getElementById('arcade-weekly-game-board'),select=document.getElementById('arcade-weekly-game-select');if(!host||!select)return;
+    const selected=select.value,rows=weeklyGameLeaderboardRows.filter(row=>row.game_key===selected);
+    if(!databaseMode){host.innerHTML='<div class="empty-state">Weekly game rankings appear after sign-in.</div>';return;}
+    if(!rows.length){host.innerHTML='<div class="empty-state">No verified scores for '+esc(arcadeGameNames[selected]||'this game')+' yet this week.</div>';return;}
+    host.innerHTML=rows.slice(0,3).map((row,index)=>'<div class="leader-row"><span class="leader-place '+(index===0?'first':index===1?'second':'')+'">'+String(row.place||index+1).padStart(2,'0')+'</span><span class="avatar '+['avatar-cyan','avatar-purple','avatar-amber'][index%3]+'">'+esc(String(row.username||'P').trim().slice(0,1).toUpperCase())+'</span><span class="leader-name"><b><button type="button" class="profile-name-link" data-view-profile-name="'+esc(row.username||'')+'">'+esc(row.username||'Player')+'</button></b><small>'+esc(arcadeGameNames[selected]||selected)+' · THIS WEEK</small></span><span class="leader-xp">'+num(row.best_score)+' <small>PTS</small></span><span class="leader-badge">✦</span></div>').join('');
+  }
+  async function refreshWeeklyArcadeGameLeaderboard(){
+    const host=document.getElementById('arcade-weekly-game-board');if(!host)return;
+    if(!databaseMode){renderWeeklyArcadeGameLeaderboard();return;}
+    host.innerHTML='<div class="empty-state">Loading this week’s game scores…</div>';
+    try{const backend=await window.VABackendReady;weeklyGameLeaderboardRows=await backend.weeklyArcadeGameLeaderboard()||[];renderWeeklyArcadeGameLeaderboard();}
+    catch(error){console.warn('Weekly game rankings could not load:',error.message);host.innerHTML='<div class="empty-state">Game rankings are temporarily unavailable.</div>';}
+  }
   function renderRecentActivity() {
     const host = document.getElementById('home-activity-list');
     if (!host) return;
@@ -274,7 +293,9 @@
   }
   function isDonationApplication(item){return item?.kind==='donation'||/donat(or|ion)/i.test(String(item?.type||''));}
   function supporterTier(username){const total=(data.premiumApplications||[]).filter(item=>item.username.toLowerCase()===String(username||'').toLowerCase()&&item.status==='approved'&&isDonationApplication(item)).reduce((sum,item)=>sum+Math.max(0,Number(item.amount)||0),0);return total>=100?'Gold Supporter':total>=25?'Silver Supporter':total>=5?'Bronze Supporter':'';}
-  function profileBadgeList() { const assigned = staffRecord(data.profile.display), extra = assigned ? staffBadgeName(assigned.role) : moderatorBadgeFor(data.profile.display), tier=supporterTier(data.profile.display),shopBadges=rewardCatalog.filter(item=>item.kind==='badge'&&ownsReward(item)&&data.equipped.badge===item.id).map(item=>item.name); return [...new Set([...data.badges,...[extra,tier].filter(Boolean),...shopBadges])]; }
+  const arcadeGameNames={snake:'Snake',ladders:'Snakes & Ladders',tetris:'Tetris',checkers:'Checkers','connect-four':'Connect 4',noughts:'Noughts & Crosses',chess:'Chess',dino:'Dino Run','flappy-bird':'Flappy Bird',pong:'Pong',breakout:'Breakout',pacman:'Pac-Man'};
+  function weeklyGameAchievementLabels(rows){return (Array.isArray(rows)?rows:[]).filter(row=>Number(row.streak_weeks)>0).map(row=>Number(row.streak_weeks)+' Week'+(Number(row.streak_weeks)===1?'':'s')+' Streak · '+(arcadeGameNames[row.game_key]||String(row.game_key||'Arcade').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())));}
+  function profileBadgeList() { const assigned = staffRecord(data.profile.display), extra = assigned ? staffBadgeName(assigned.role) : moderatorBadgeFor(data.profile.display), tier=supporterTier(data.profile.display),shopBadges=rewardCatalog.filter(item=>item.kind==='badge'&&ownsReward(item)&&data.equipped.badge===item.id).map(item=>item.name); return [...new Set([...data.badges,...weeklyGameAchievementLabels(weeklyGameAchievements),...[extra,tier].filter(Boolean),...shopBadges])]; }
   function showToast(message) {
     const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 6000);
   }
@@ -299,7 +320,7 @@
     if (name === 'community' || name === 'arcade') { renderChallenges(); if(databaseMode&&data.currentUserId)refreshLiveChallenges(); }
     if (name === 'platform') { renderPlatformChat(); if(databaseMode&&data.currentUserId) { refreshMemberDirectory(); refreshLiveChat(data.activeChatRoom); } }
     if (name === 'profile') updateProfilePage();
-    if (name === 'home' || name === 'arcade') { refreshWeeklyLeaderboard(); if(name==='arcade')refreshMonthlyArcadeBoards(); if(databaseMode&&data.currentUserId)refreshMemberDirectory(); }
+    if (name === 'home' || name === 'arcade') { refreshWeeklyLeaderboard(); if(name==='arcade'){refreshMonthlyArcadeBoards();refreshWeeklyArcadeGameLeaderboard();} if(databaseMode&&data.currentUserId)refreshMemberDirectory(); }
     if (name === 'admin') { if(databaseMode&&can(currentStaffRole(),'manageMembers'))refreshMemberDirectory(); renderAdminFactions(); renderAdminClaims(); renderPremiumClaims(); renderCommunityXpClaims(); renderAdminStaff(); renderAdminModerators(); renderAdminNotes(); renderAdminMembers(); applyAdminPermissions(); if(databaseMode&&data.currentUserId){refreshBackendAdminData();refreshAdminChatData();} }
     if (name === 'premium') { renderPremiumAccess(); renderSupportOptions(); renderPaypalSubscription(); }
     if (name === 'store') { renderRewardShop(); void renderCoinCheckout(); if(databaseMode&&data.currentUserId)void renderCoinLedger(); }
@@ -636,6 +657,7 @@
     document.getElementById('reaction-best-label').textContent = data.reactionBest ? `${data.reactionBest} ms` : '—';
   }
 
+  document.addEventListener('change',event=>{if(event.target?.id==='arcade-weekly-game-select')renderWeeklyArcadeGameLeaderboard();});
   document.addEventListener('click', async e => {
     if (!hasAccount() && e.target.closest('#page-store button, #page-store input, #page-store select, #page-store a, #page-store [role="button"]') && !e.target.closest('#page-store a[data-public-merch-link], #page-store [data-store-jump="store-merch"], #store-account-gate')) {
       e.preventDefault(); openModal('auth','signup'); showToast('Sign up or sign in to use VA Store features.'); return;
