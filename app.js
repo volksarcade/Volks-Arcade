@@ -1869,7 +1869,7 @@
     mount.querySelector('#noughts-reset').addEventListener('click',()=>void fresh());void fresh();
   }
 
-  document.querySelectorAll('.filter-chip').forEach(chip=>chip.addEventListener('click',()=>{if(chip.closest('.filter-tabs')){chip.parentElement.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('selected'));chip.classList.add('selected');showToast(`${chip.textContent.trim()} leaderboard filter selected.`)}}));
+  document.querySelectorAll('.filter-chip:not([data-arcade-filter])').forEach(chip=>chip.addEventListener('click',()=>{if(chip.closest('.filter-tabs')){chip.parentElement.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('selected'));chip.classList.add('selected');showToast(`${chip.textContent.trim()} leaderboard filter selected.`)}}));
   document.getElementById('page-arcade').insertAdjacentHTML('beforeend', `<div class="challenge-schedule"><article><span class="eyebrow">WEEKLY CHALLENGE</span><h3>Squad score <b>+250 XP</b></h3><p>Team up and push your combined arcade score.</p><span class="schedule-state">PREVIEW · CONNECT ACCOUNTS LATER</span></article><article><span class="eyebrow">MONTHLY COMPETITION</span><h3>Arcade champion <b>SEASON 01</b></h3><p>Monthly leaderboard, achievements and faction bragging rights.</p><span class="schedule-state">PREVIEW · NO LIVE RANKINGS YET</span></article></div>`);
   const defaultFeaturedVideos=[
     {platform:'youtube',url:'https://www.youtube.com/shorts/ukF2TKhRzaE',title:'Sir The House Seems To Be On Firee · KCD2'},
