@@ -671,8 +671,24 @@
     document.getElementById('reaction-best-label').textContent = data.reactionBest ? `${data.reactionBest} ms` : '—';
   }
 
+  function applyArcadeFilters(){
+    const page=document.getElementById('page-arcade');if(!page)return;
+    const filter=page.querySelector('[data-arcade-filter].selected')?.dataset.arcadeFilter||'all';
+    const query=String(page.querySelector('#arcade-game-search')?.value||'').trim().toLowerCase();
+    const quick=new Set(['game-snake','game-reaction','game-tetris','game-noughts','game-pacman','game-invaders','game-dino','game-pong','game-flappy','game-breakout']);
+    const strategy=new Set(['game-checkers','game-connect-four','game-chess']);
+    const multiplayer=new Set(['game-ladders','game-chess']);
+    const cards=[...page.querySelectorAll('.games-grid .game-card')];
+    let shown=0;
+    cards.forEach(card=>{const text=(card.innerText||'').toLowerCase();const category=filter==='all'||(filter==='quick'&&[...quick].some(name=>card.classList.contains(name)))||(filter==='strategy'&&[...strategy].some(name=>card.classList.contains(name)))||(filter==='multiplayer'&&[...multiplayer].some(name=>card.classList.contains(name)));const matches=category&&(!query||text.includes(query));card.hidden=!matches;if(matches)shown++;});
+    const count=page.querySelector('#arcade-result-count');if(count)count.textContent=`${shown} ${shown===1?'GAME':'GAMES'}`;
+    const empty=page.querySelector('#arcade-empty-results');if(empty)empty.hidden=shown>0;
+  }
+  document.addEventListener('input',event=>{if(event.target?.id==='arcade-game-search')applyArcadeFilters();});
   document.addEventListener('change',event=>{if(event.target?.id==='arcade-weekly-game-select')renderWeeklyArcadeGameLeaderboard();});
   document.addEventListener('click', async e => {
+    const arcadeFilter=e.target.closest('[data-arcade-filter]');
+    if(arcadeFilter){const page=document.getElementById('page-arcade');page?.querySelectorAll('[data-arcade-filter]').forEach(button=>{const active=button===arcadeFilter;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));});applyArcadeFilters();return;}
     if (!hasAccount() && e.target.closest('#page-store button, #page-store input, #page-store select, #page-store a, #page-store [role="button"]') && !e.target.closest('#page-store a[data-public-merch-link], #page-store [data-store-jump="store-merch"], #store-account-gate')) {
       e.preventDefault(); openModal('auth','signup'); showToast('Sign up or sign in to use VA Store features.'); return;
     }
