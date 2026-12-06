@@ -1123,7 +1123,7 @@
     if(can(currentStaffRole(),'manageMembers')){
       const scopes=moderatorAssignmentsFor(data.profile.display).map(item=>item.scope);
       const broad=['Owner','Administrator'].includes(currentStaffRole());
-      const allScopes=['website','platform-chat','discord','tiktok','twitch','kick','staff-notes','review-claims','review-premium','review-community','manage-factions','manage-moderators',...factionCatalog().map(f=>'faction:'+f.id)];
+      const allScopes=['website','platform-chat','discord','tiktok','twitch','kick','youtube','staff-notes','review-claims','review-premium','review-community','manage-factions','manage-moderators',...factionCatalog().map(f=>'faction:'+f.id)];
       const editableScopes=broad?allScopes:scopes;
       const currentScopes=moderatorAssignmentsFor(member.name).map(item=>item.scope),protectedTarget=['Owner','Administrator'].includes(staffRecord(member.name)?.role);
       const staffChoices=protectedTarget?'<small>Owner and administrator assignments are protected.</small>':editableScopes.map(scope=>'<label class="profile-admin-scope"><input type="checkbox" value="'+esc(scope)+'" '+(currentScopes.includes(scope)?'checked':'')+'><span>'+esc(moderatorScopeName(scope))+'</span></label>').join('');
