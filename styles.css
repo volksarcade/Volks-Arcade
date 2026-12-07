@@ -1214,3 +1214,10 @@ body{font-size:15px}
 .merch-full-collection>.button b{margin-left:8px}
 .merch-shop-note{color:#989ca7;font-size:12px;line-height:1.6}
 @media(max-width:650px){.merch-full-collection{grid-template-columns:42px minmax(0,1fr);gap:12px;margin:16px 0 12px;padding:15px}.merch-full-icon{width:40px;height:40px;border-radius:12px}.merch-full-copy h3{font-size:17px}.merch-full-copy p{font-size:12px}.merch-full-collection>.button{grid-column:1/-1;width:100%;justify-content:center;min-height:46px}}
+
+/* Verified donation badge */
+.badge-item.donator-badge-item{border-color:rgba(244,196,104,.42);background:linear-gradient(140deg,rgba(201,145,55,.13),rgba(255,255,255,.025))}
+.badge-item.donator-badge-item>b{color:#f4d18d}
+.badge-item .badge-art.donator-badge-art{border-color:rgba(244,196,104,.4);background:rgba(200,144,53,.15);color:#f4d18d;box-shadow:0 0 18px rgba(230,176,79,.12)}
+.profile-v2 .donor-achievement-chip{border-color:rgba(244,196,104,.42);background:linear-gradient(135deg,rgba(201,145,55,.16),rgba(255,255,255,.035));color:#f4d18d}
+.donator-member-badge{border-color:rgba(244,196,104,.38)!important;background:rgba(201,145,55,.13)!important;color:#f4d18d!important}
