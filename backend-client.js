@@ -157,7 +157,8 @@
         const extensions = { 'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp' };
         const extension = extensions[file?.type];
         if (!['logo','avatar','banner'].includes(slot) || !extension) throw new Error('Choose a PNG, JPG or WebP image.');
-        if (file.size > 2800000) throw new Error('Images must be 2.8 MB or smaller.');
+        const maxBytes = slot === 'banner' ? 5000000 : 2800000;
+        if (file.size > maxBytes) throw new Error(slot === 'banner' ? 'Profile banners must be 5 MB or smaller.' : 'Profile logos must be 2.8 MB or smaller.');
         const auth = await client.auth.getUser();
         if (auth.error) throw auth.error;
         if (!auth.data.user || auth.data.user.id !== userId) throw new Error('Sign in to the account that owns this profile.');
