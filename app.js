@@ -1171,7 +1171,7 @@
     if(databaseMode&&liveMemberDirectoryState==='loading')grid.innerHTML='<div class="empty-state">Loading player accounts…</div>';
     else if(databaseMode&&liveMemberDirectoryState==='error')grid.innerHTML='<div class="empty-state">Player accounts could not load. Please refresh and try again.</div>';
     else grid.innerHTML=list.length?list.map(m=>{
-      const staff=staffRecord(m.name),badge=staff?`<span class="member-staff-badge">⬟ ${esc(staffBadgeName(staff.role))}</span>`:moderatorBadgeFor(m.name)?'<span class="member-staff-badge">⬟ COMMUNITY MOD</span>':'';
+      const staff=staffRecord(m.name),badge=staff?`<span class="member-staff-badge">⬟ ${esc(staffBadgeName(staff.role))}</span>`:moderatorBadgesFor(m.name).length?'<span class="member-staff-badge">⬟ COMMUNITY MOD</span>':'';
       const supportBadge=m.isDonator?'<span class="member-staff-badge supporter-badge donator-member-badge">✦ Donator</span>':'';
       const memberships=(m.factionMemberships||[]).filter(row=>row.faction&&row.faction!=='Independent');
       const orgMarkup=memberships.length?memberships.map(row=>`<span class="member-org-chip"><small>${esc(row.faction)}</small><b>${esc(row.rank||'Member')}${row.isLeader?' · LEADER':''}</b></span>`).join(''):`<span class="member-org-empty">${esc(m.faction||'Independent')}</span>`;
