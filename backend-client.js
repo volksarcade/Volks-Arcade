@@ -66,6 +66,9 @@
       async memberDirectory() {
         return unwrap(await client.rpc('public_member_directory_v2'));
       },
+      async memberDonatorIds() {
+        return unwrap(await client.rpc('public_member_donator_ids'));
+      },
       async publicMemberProfile(userId) {
         const rows=unwrap(await client.rpc('public_member_profile_v2', { p_user_id:userId }));
         return Array.isArray(rows)?(rows[0]||null):rows;
