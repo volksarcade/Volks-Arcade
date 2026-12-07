@@ -48,7 +48,7 @@
         return unwrap(await client.auth.updateUser({ data: { display_name: displayName, profile_complete: true } }));
       },
       async profile(userId) {
-        const result = await client.from('profiles').select('id,username,bio,favorite_games,social_links,avatar_url,banner_url,is_public,show_online,equipped_cosmetics').eq('id', userId).single();
+        const result = await client.from('profiles').select('id,username,bio,favorite_games,social_links,avatar_url,banner_url,banner_position,is_public,show_online,equipped_cosmetics').eq('id', userId).single();
         return unwrap(result);
       },
       async weeklyXpLeaderboard(limit = 10) {
