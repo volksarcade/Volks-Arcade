@@ -1202,3 +1202,15 @@ body{font-size:15px}
 @media(max-width:900px){#page-arcade .arcade-toolbar-v2{top:64px}}
 @media(max-width:700px){#page-arcade .arcade-toolbar-v2{position:relative;top:auto;align-items:stretch;flex-direction:column;padding:12px;border-radius:14px}#page-arcade .arcade-discover{align-items:stretch;flex-direction:column;gap:10px}#page-arcade .arcade-search-wrap{width:100%;height:44px}#page-arcade .arcade-toolbar-v2 .filter-tabs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#page-arcade .filter-chip{width:100%;height:40px}#page-arcade .arcade-live-count{justify-content:flex-end}#page-arcade .games-grid{gap:12px}#page-arcade .game-card-art{height:140px}}
 @media(max-width:520px){#page-arcade .game-card-info{padding:13px}#page-arcade .game-card-info h3{font-size:17px}#page-arcade .game-card-info p{min-height:0;font-size:12px}#page-arcade .game-card-foot{align-items:flex-start;flex-direction:column}#page-arcade .game-card-foot .button{width:100%;justify-content:center}}
+
+/* Clear path from featured merch to the complete collection. */
+.merch-full-collection{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:16px;margin:22px 0 14px;padding:20px 22px;border:1px solid rgba(255,91,102,.34);border-radius:16px;background:radial-gradient(ellipse at 0 50%,rgba(243,68,81,.15),transparent 45%),linear-gradient(110deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.merch-full-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,103,112,.3);border-radius:14px;background:rgba(240,67,80,.12);color:#ff777e;font-size:24px}
+.merch-full-copy{min-width:0}
+.merch-full-copy .eyebrow{color:#ff777e}
+.merch-full-copy h3{margin:4px 0;color:#f5f5f7;font-size:clamp(17px,2vw,21px);letter-spacing:-.035em}
+.merch-full-copy p{margin:0;color:#b1b4bd;font-size:13px;line-height:1.5}
+.merch-full-collection>.button{min-height:44px;white-space:nowrap}
+.merch-full-collection>.button b{margin-left:8px}
+.merch-shop-note{color:#989ca7;font-size:12px;line-height:1.6}
+@media(max-width:650px){.merch-full-collection{grid-template-columns:42px minmax(0,1fr);gap:12px;margin:16px 0 12px;padding:15px}.merch-full-icon{width:40px;height:40px;border-radius:12px}.merch-full-copy h3{font-size:17px}.merch-full-copy p{font-size:12px}.merch-full-collection>.button{grid-column:1/-1;width:100%;justify-content:center;min-height:46px}}
