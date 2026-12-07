@@ -1293,3 +1293,15 @@ body{font-size:15px}
 @keyframes neon-signal-sweep{from{background-position:0 50%}to{background-position:220% 50%}}
 @keyframes legendary-aura-wash{from{opacity:.4;filter:brightness(.9)}to{opacity:1;filter:brightness(1.3)}}
 @media(prefers-reduced-motion:reduce){#page-profile .profile-cover.has-neon-banner:after,.profile-v2 .public-profile-hero.has-neon-banner:not(.has-legendary-effect):after{animation:none;background-position:center}.#page-profile .profile-cover.has-legendary-effect:before{animation:none;opacity:.8}}
+
+/* Members cards show the actual equipped profile effects. */
+#page-members .member-card.has-crimson-frame .profile-avatar-link{border:2px solid #ff3d50;outline:3px solid rgba(255,49,72,.36);outline-offset:3px;box-shadow:0 0 0 7px rgba(255,49,72,.18),0 0 25px rgba(255,36,62,.78)}
+#page-members .member-card.has-neon-banner{border-color:rgba(75,232,255,.76);box-shadow:inset 0 0 0 1px rgba(72,227,255,.22),0 0 24px rgba(62,219,255,.16)}
+#page-members .member-card.has-neon-banner:before{position:absolute;top:0;left:0;right:0;height:4px;border-radius:inherit;content:"";background:linear-gradient(90deg,#49e5ff,#d1fbff,#49e5ff,#fa527d,#49e5ff);background-size:220% 100%;box-shadow:0 0 14px rgba(73,224,255,.78);animation:neon-signal-sweep 2.4s linear infinite;pointer-events:none}
+#page-members .member-card.has-legendary-effect{border-color:rgba(255,55,79,.92);animation:member-legendary-pulse 2.2s ease-in-out infinite alternate}
+#page-members .member-card.has-legendary-effect .profile-avatar-link{filter:drop-shadow(0 0 8px rgba(255,44,68,.96)) drop-shadow(0 0 20px rgba(255,45,89,.78))}
+#page-members .member-cosmetic-crimson-frame{border-color:rgba(255,61,80,.55);background:rgba(255,49,72,.12);color:#ffb6bf}
+#page-members .member-cosmetic-neon-banner{border-color:rgba(75,232,255,.55);background:rgba(35,198,223,.1);color:#baf7ff;box-shadow:0 0 12px rgba(62,219,255,.16)}
+#page-members .member-cosmetic-legendary-effect{border-color:rgba(255,55,79,.62);background:rgba(255,43,73,.12);color:#ffb2bf;box-shadow:0 0 14px rgba(255,42,73,.2)}
+@keyframes member-legendary-pulse{from{box-shadow:inset 0 0 0 1px rgba(255,57,80,.18),0 0 12px rgba(255,42,73,.18)}to{box-shadow:inset 0 0 0 1px rgba(255,89,109,.6),0 0 28px rgba(255,42,73,.42)}}
+@media(prefers-reduced-motion:reduce){#page-members .member-card.has-neon-banner:before{animation:none;background-position:center}#page-members .member-card.has-legendary-effect{animation:none;box-shadow:inset 0 0 0 1px rgba(255,89,109,.54),0 0 22px rgba(255,42,73,.35)}}
