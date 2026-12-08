@@ -98,6 +98,12 @@
       async captureCoinOrder(orderId) {
         return unwrap(await client.functions.invoke('va-coin-checkout', { body: { action: 'capture', orderId } }));
       },
+      async createVaPlusOrder(targetTier) {
+        return unwrap(await client.functions.invoke('va-coin-checkout', { body: { action:'create-va-plus', targetTier } }));
+      },
+      async captureVaPlusOrder(orderId) {
+        return unwrap(await client.functions.invoke('va-coin-checkout', { body: { action:'capture-va-plus', orderId } }));
+      },
       async coinLedger(userId) {
         return unwrap(await client.from('store_coin_ledger').select('amount,source,created_at').eq('user_id', userId).order('created_at', { ascending: false }).limit(12));
       },
