@@ -183,16 +183,16 @@
         return unwrap(await client.from('faction_applications').select('id,user_id,faction_id,character_name,rank_key,status,created_at').eq('status', 'pending').order('created_at'));
       },
       async pendingSupportApplications() {
-        return unwrap(await client.from('support_applications').select('id,user_id,category,provider,plan_key,external_reference,access_code,status,created_at').eq('status', 'pending').order('created_at'));
+        return unwrap(await client.from('support_applications').select('id,user_id,category,provider,plan_key,external_reference,donation_amount_gbp,access_code,status,created_at').eq('status', 'pending').order('created_at'));
       },
       async supportApplications(userId) {
-        return unwrap(await client.from('support_applications').select('id,category,provider,plan_key,external_reference,access_code,status,created_at').eq('user_id', userId).order('created_at'));
+        return unwrap(await client.from('support_applications').select('id,category,provider,plan_key,external_reference,donation_amount_gbp,access_code,status,created_at').eq('user_id', userId).order('created_at'));
       },
       async premiumEntitlements(userId) {
         return unwrap(await client.from('entitlements').select('entitlement_key,source,starts_at,ends_at,external_reference').eq('user_id', userId).eq('entitlement_key', 'premium').order('starts_at', { ascending: false }));
       },
-      async reviewSupportApplication(id, approve, durationMonths) {
-        return unwrap(await client.rpc('review_support_application', { p_application_id:id, p_approve:approve, p_duration_months:durationMonths }));
+      async reviewSupportApplication(id, approve, durationMonths, donationAmountGbp = null) {
+        return unwrap(await client.rpc('review_support_application', { p_application_id:id, p_approve:approve, p_duration_months:durationMonths, p_donation_amount_gbp:donationAmountGbp }));
       },
       async pendingModeratorApplications() {
         return unwrap(await client.from('moderator_applications').select('id,user_id,requested_scopes,decisions,status,created_at').in('status', ['pending','partial']).order('created_at'));
