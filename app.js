@@ -1319,7 +1319,7 @@
         },
         onCancel:()=>{status.textContent='Checkout cancelled. No tier was unlocked.';},
         onError:error=>{status.textContent=error?.message||'PayPal could not complete checkout. No tier was unlocked.';}
-      }).render(mount);
+      }).render('#va-plus-checkout-mount');
       mount.dataset.renderedTier=String(targetTier);
     }catch(error){
       mount.innerHTML='<button type="button" class="button button-secondary" disabled>CHECKOUT UNAVAILABLE</button>';
