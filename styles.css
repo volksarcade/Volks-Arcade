@@ -1376,3 +1376,47 @@ body{font-size:15px}
  .premium-copy h2{font-size:clamp(30px,8vw,42px)}
  .premium-status{width:100%;padding:14px}
 }
+
+/* VA Plus: clean tier progress and readable reward path */
+#page-premium .va-plus-dashboard{display:grid;gap:22px;margin:22px 0 16px;padding:clamp(20px,3.4vw,38px);overflow:hidden;border:1px solid #34313a;border-radius:18px;background:radial-gradient(ellipse at 100% 0,rgba(239,76,93,.13),transparent 42%),linear-gradient(145deg,#19181f,#111319 72%);box-shadow:0 20px 55px rgba(0,0,0,.2)}
+#page-premium .va-plus-dashboard-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+#page-premium .va-plus-dashboard-heading h2{margin:8px 0;font-size:clamp(27px,3vw,42px);line-height:1.06;letter-spacing:-.045em}
+#page-premium .va-plus-dashboard-heading h2 em{font-style:normal;color:#ff6674}
+#page-premium .va-plus-dashboard-heading p{max-width:650px;margin:0;color:#aaa9b3;font-size:14px;line-height:1.6}
+#page-premium .va-plus-current{display:grid;gap:7px;min-width:185px;padding:14px 16px;border:1px solid #403842;border-radius:12px;background:rgba(10,11,15,.5)}
+#page-premium .va-plus-current span,#page-premium .va-plus-tier-state{font:9px var(--mono);letter-spacing:.12em;color:#a5a3ad}
+#page-premium .va-plus-current b{font-size:15px;color:#ffb4bb}
+#page-premium .va-plus-progress-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 22px;align-items:center;padding:20px;border:1px solid #363640;border-radius:14px;background:linear-gradient(110deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+#page-premium .va-plus-progress-copy h3{margin:6px 0;font-size:clamp(19px,2.4vw,27px);letter-spacing:-.03em}
+#page-premium .va-plus-progress-copy p{margin:0;color:#b3b2bc;font-size:13px;line-height:1.55}
+#page-premium .va-plus-progress-reward{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:3px 8px;padding:12px 15px;border:1px solid rgba(243,91,108,.24);border-radius:12px;background:rgba(219,61,80,.07)}
+#page-premium .va-plus-progress-reward b{font-size:21px;color:#fff}
+#page-premium .va-plus-progress-reward span{font:8px var(--mono);letter-spacing:.08em;color:#aaa7b2}
+#page-premium .va-plus-progress-meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;color:#bbb9c3;font:10px var(--mono);letter-spacing:.035em}
+#page-premium .va-plus-progress-meta span:last-child{color:#ff8791}
+#page-premium .va-plus-progress-track{grid-column:1/-1;height:12px;padding:2px;overflow:hidden;border:1px solid #393740;border-radius:999px;background:#0c0d12}
+#page-premium .va-plus-progress-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d9334f,#ff6976 70%,#ffc2a0);box-shadow:0 0 18px rgba(255,80,103,.44);transition:width .45s ease}
+#page-premium .va-plus-progress-card>small{grid-column:1/-1;color:#888995;font-size:11px;line-height:1.5}
+#page-premium .va-plus-ladder.va-plus-tier-list{margin:16px 0;padding:clamp(18px,3vw,30px);border:1px solid #302f38;border-radius:18px;background:linear-gradient(145deg,#15161c,#101116)}
+#page-premium .va-plus-tier-list .va-plus-ladder-heading{align-items:flex-end;margin-bottom:18px}
+#page-premium .va-plus-tier-list .va-plus-ladder-heading p{max-width:460px;font-size:12px}
+#page-premium .va-plus-tier-rows{display:grid;gap:9px}
+#page-premium .va-plus-tier-row{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) minmax(145px,auto) minmax(90px,auto);align-items:center;gap:16px;min-width:0;padding:15px 17px;border:1px solid #32333c;border-radius:12px;background:linear-gradient(110deg,#1a1b22,#14151b);transition:border-color .18s,background .18s,transform .18s}
+#page-premium .va-plus-tier-index{display:grid;width:36px;height:36px;place-items:center;border:1px solid #41414b;border-radius:10px;background:#111217;color:#aaaab4;font:11px var(--mono)}
+#page-premium .va-plus-tier-main{min-width:0}
+#page-premium .va-plus-tier-main h3{margin:4px 0;font-size:16px;line-height:1.2}
+#page-premium .va-plus-tier-main p{margin:0;color:#a3a3ad;font-size:12px;line-height:1.5}
+#page-premium .va-plus-tier-bonus{display:flex;justify-content:flex-end;gap:14px;white-space:nowrap}
+#page-premium .va-plus-tier-bonus>b{font-size:15px;color:#f1d19a}
+#page-premium .va-plus-tier-bonus small{display:block;margin-top:2px;color:#9999a4;font:8px var(--mono);letter-spacing:.06em}
+#page-premium .va-plus-tier-gate{justify-self:end;color:#bab9c3;font:9px var(--mono);letter-spacing:.08em;white-space:nowrap}
+#page-premium .va-plus-tier-row.is-unlocked{border-color:rgba(255,92,111,.47);background:linear-gradient(100deg,rgba(198,46,67,.12),#17171e 62%)}
+#page-premium .va-plus-tier-row.is-unlocked .va-plus-tier-index{border-color:#aa4656;background:#3a1c24;color:#fff}
+#page-premium .va-plus-tier-row.is-next{border-color:#e08a67;background:linear-gradient(100deg,rgba(238,111,88,.12),#1d191c 65%);transform:translateX(3px)}
+#page-premium .va-plus-tier-row.is-next .va-plus-tier-state{color:#ff9c8c}
+#page-premium .va-plus-tier-row.va-plus-tier-legendary{background:radial-gradient(ellipse at 100% 0,rgba(234,181,89,.08),transparent 48%),linear-gradient(110deg,#1d1b1a,#14151b)}
+#page-premium .va-plus-tier-row.va-plus-tier-legendary .va-plus-tier-main h3{color:#f1cf8d}
+#page-premium .va-plus-reward-note{margin:13px 0 0;color:#898a95;font-size:11px;line-height:1.5}
+@media(max-width:760px){#page-premium .va-plus-dashboard-heading{display:grid}#page-premium .va-plus-current{min-width:0;width:max-content;max-width:100%}#page-premium .va-plus-tier-row{grid-template-columns:36px minmax(0,1fr) auto;gap:11px;padding:13px}#page-premium .va-plus-tier-bonus{grid-column:2;justify-content:flex-start;gap:15px}#page-premium .va-plus-tier-gate{grid-column:3;grid-row:1/3;align-self:center}}
+@media(max-width:480px){#page-premium .va-plus-progress-card{padding:15px;grid-template-columns:minmax(0,1fr) auto;gap:11px}#page-premium .va-plus-progress-reward{padding:9px;gap:2px 5px}#page-premium .va-plus-progress-reward b{font-size:17px}#page-premium .va-plus-progress-meta{font-size:9px}#page-premium .va-plus-tier-row{grid-template-columns:30px minmax(0,1fr);gap:9px;padding:12px}#page-premium .va-plus-tier-index{width:28px;height:30px;border-radius:8px;font-size:9px}#page-premium .va-plus-tier-main h3{font-size:14px}#page-premium .va-plus-tier-main p{font-size:11px}#page-premium .va-plus-tier-bonus{grid-column:2;grid-row:2}#page-premium .va-plus-tier-gate{grid-column:2;grid-row:3;justify-self:start;font-size:8px}#page-premium .va-plus-tier-list .va-plus-ladder-heading p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#page-premium .va-plus-progress-track i,#page-premium .va-plus-tier-row{transition:none}}
