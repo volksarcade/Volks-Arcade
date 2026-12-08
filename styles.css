@@ -1420,3 +1420,11 @@ body{font-size:15px}
 @media(max-width:760px){#page-premium .va-plus-dashboard-heading{display:grid}#page-premium .va-plus-current{min-width:0;width:max-content;max-width:100%}#page-premium .va-plus-tier-row{grid-template-columns:36px minmax(0,1fr) auto;gap:11px;padding:13px}#page-premium .va-plus-tier-bonus{grid-column:2;justify-content:flex-start;gap:15px}#page-premium .va-plus-tier-gate{grid-column:3;grid-row:1/3;align-self:center}}
 @media(max-width:480px){#page-premium .va-plus-progress-card{padding:15px;grid-template-columns:minmax(0,1fr) auto;gap:11px}#page-premium .va-plus-progress-reward{padding:9px;gap:2px 5px}#page-premium .va-plus-progress-reward b{font-size:17px}#page-premium .va-plus-progress-meta{font-size:9px}#page-premium .va-plus-tier-row{grid-template-columns:30px minmax(0,1fr);gap:9px;padding:12px}#page-premium .va-plus-tier-index{width:28px;height:30px;border-radius:8px;font-size:9px}#page-premium .va-plus-tier-main h3{font-size:14px}#page-premium .va-plus-tier-main p{font-size:11px}#page-premium .va-plus-tier-bonus{grid-column:2;grid-row:2}#page-premium .va-plus-tier-gate{grid-column:2;grid-row:3;justify-self:start;font-size:8px}#page-premium .va-plus-tier-list .va-plus-ladder-heading p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#page-premium .va-plus-progress-track i,#page-premium .va-plus-tier-row{transition:none}}
+
+/* Secure one-time VA Plus checkout */
+#page-premium .va-plus-checkout-row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px;margin-top:2px}
+#page-premium #va-plus-checkout-mount{min-width:220px;max-width:340px;min-height:42px}
+#page-premium #va-plus-checkout-mount .button{min-height:42px;padding:0 18px;font-size:11px;letter-spacing:.06em}
+#page-premium .va-plus-checkout-row>span,#page-premium #va-plus-checkout-status{color:#a8a7b1;font-size:11px;line-height:1.5}
+#page-premium .va-plus-checkout-complete{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border:1px solid #765f39;border-radius:999px;background:#2a241b;color:#f2d59b;font:10px var(--mono);letter-spacing:.08em}
+@media(max-width:600px){#page-premium .va-plus-checkout-row{align-items:stretch;display:grid}#page-premium #va-plus-checkout-mount{width:100%;max-width:none}#page-premium #va-plus-checkout-status{font-size:10px}}
