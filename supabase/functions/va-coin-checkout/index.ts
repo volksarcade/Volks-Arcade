@@ -107,6 +107,15 @@ async function getOrder(cfg: ReturnType<typeof settings>, orderId: string, userI
   return Array.isArray(rows) ? rows[0] || null : null;
 }
 
+async function getVaPlusOrder(cfg: ReturnType<typeof settings>, orderId: string, userId: string) {
+  const rows = await databaseRequest(cfg, "va_plus_orders?select=paypal_order_id,user_id,target_tier,amount_pence,currency,status,capture_id&paypal_order_id=eq." + encodeURIComponent(orderId) + "&user_id=eq." + encodeURIComponent(userId) + "&limit=1");
+  return Array.isArray(rows) ? rows[0] || null : null;
+}
+async function approvedSupport(cfg: ReturnType<typeof settings>, userId: string) {
+  const rows = await databaseRequest(cfg, "support_applications?select=category,donation_amount_gbp&user_id=eq." + encodeURIComponent(userId) + "&status=eq.approved");
+  return Array.isArray(rows) ? rows : [];
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req) });
   if (req.method !== "POST") return json(req, { error: "Method not allowed" }, 405);
@@ -133,6 +142,101 @@ Deno.serve(async (req: Request) => {
 
   try {
     const token = await paypalToken(cfg);
+
+    if (action === "create-va-plus") {
+      if (cfg.mode !== "live" || !cfg.merchantIdValid) return json(req, { error: "VA Plus checkout is available only after PayPal Live merchant verification." }, 503);
+      const targetTier = Number(body?.targetTier);
+      if (!Number.isInteger(targetTier) || targetTier < 1 || targetTier > 5) return json(req, { error: "Choose a valid VA Plus tier." }, 400);
+      const supportRows = await approvedSupport(cfg, user.id);
+      const donationPence = supportRows.filter((row: any) => row.category === "donation")
+        .reduce((sum: number, row: any) => sum + Math.max(0, Math.round(Number(row.donation_amount_gbp || 0) * 100)), 0);
+      const hasTierOne = supportRows.some((row: any) => row.category === "subscription" || row.category === "donation");
+      const currentTier = donationPence >= 25000 ? 5 : donationPence >= 10000 ? 4 : donationPence >= 5000 ? 3 : donationPence >= 2500 ? 2 : hasTierOne ? 1 : 0;
+      if (targetTier !== currentTier + 1) return json(req, { error: currentTier >= 5 ? "All VA Plus tiers are already unlocked." : "Your tier progress changed. Refresh the page and try again." }, 409);
+      const thresholds = [0, 100, 2500, 5000, 10000, 25000];
+      const amountPence = targetTier === 1 ? 100 : Math.max(1, thresholds[targetTier] - donationPence);
+      const tierNames = ["", "Arcade Supporter", "Crew Supporter", "Arcade Insider", "Founders Circle", "Arcade Legend"];
+      const amount = (amountPence / 100).toFixed(2);
+      const paypalOrder = await paypalRequest(cfg, token, "/v2/checkout/orders", {
+        method: "POST",
+        headers: { "PayPal-Request-Id": crypto.randomUUID() },
+        body: JSON.stringify({
+          intent: "CAPTURE",
+          purchase_units: [{
+            reference_id: "va-plus-tier-" + targetTier,
+            payee: { merchant_id: cfg.merchantId },
+            custom_id: user.id,
+            description: "VOLKS ARCADE · VA Plus " + tierNames[targetTier],
+            amount: { currency_code: "GBP", value: amount, breakdown: { item_total: { currency_code: "GBP", value: amount } } },
+            items: [{ name: "VA Plus · " + tierNames[targetTier], quantity: "1", unit_amount: { currency_code: "GBP", value: amount }, category: "DIGITAL_GOODS" }],
+          }],
+          application_context: {
+            brand_name: "VOLKS ARCADE",
+            user_action: "PAY_NOW",
+            shipping_preference: "NO_SHIPPING",
+            return_url: siteOrigin + "/Volks-Arcade/#premium",
+            cancel_url: siteOrigin + "/Volks-Arcade/#premium",
+          },
+        }),
+      });
+      if (typeof paypalOrder.id !== "string") throw new Error("PayPal did not return an order ID.");
+      const checked = await paypalRequest(cfg, token, "/v2/checkout/orders/" + encodeURIComponent(paypalOrder.id));
+      const checkedUnit = checked?.purchase_units?.length === 1 ? checked.purchase_units[0] : null;
+      if (checkedUnit?.payee?.merchant_id !== cfg.merchantId || checkedUnit?.custom_id !== user.id
+          || checkedUnit?.reference_id !== "va-plus-tier-" + targetTier || checkedUnit?.amount?.currency_code !== "GBP"
+          || checkedUnit?.amount?.value !== amount) {
+        console.error("PayPal VA Plus order verification failed before checkout.");
+        return json(req, { error: "Live PayPal seller or tier verification failed. No payment was accepted." }, 409);
+      }
+      await databaseRequest(cfg, "va_plus_orders", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ paypal_order_id: paypalOrder.id, user_id: user.id, target_tier: targetTier, amount_pence: amountPence, currency: "GBP", status: "created" }),
+      });
+      return json(req, { orderId: paypalOrder.id, targetTier, amountPence, currency: "GBP" });
+    }
+
+    if (action === "capture-va-plus") {
+      if (cfg.mode !== "live" || !cfg.merchantIdValid) return json(req, { error: "VA Plus checkout is not enabled for PayPal Sandbox." }, 503);
+      const orderId = String(body?.orderId || "");
+      if (!orderId || orderId.length > 128) return json(req, { error: "Invalid PayPal order." }, 400);
+      const savedOrder = await getVaPlusOrder(cfg, orderId, user.id);
+      if (!savedOrder) return json(req, { error: "This VA Plus order does not belong to your account." }, 404);
+      if (savedOrder.status === "completed") return json(req, { alreadyFulfilled: true, tier: Number(savedOrder.target_tier), coinsAwarded: 0, xpAwarded: 0 });
+      const expectedAmount = (Number(savedOrder.amount_pence) / 100).toFixed(2);
+      let order = await paypalRequest(cfg, token, "/v2/checkout/orders/" + encodeURIComponent(orderId));
+      const verifyTierOrder = (value: any) => {
+        const unit = value?.purchase_units?.length === 1 ? value.purchase_units[0] : null;
+        return Boolean(unit && unit.reference_id === "va-plus-tier-" + savedOrder.target_tier && unit.custom_id === user.id
+          && unit.payee?.merchant_id === cfg.merchantId && unit.amount?.currency_code === "GBP" && unit.amount?.value === expectedAmount);
+      };
+      if (!verifyTierOrder(order)) return json(req, { error: "The PayPal order does not match this VA Plus tier." }, 400);
+      if (order.status === "APPROVED") {
+        order = await paypalRequest(cfg, token, "/v2/checkout/orders/" + encodeURIComponent(orderId) + "/capture", {
+          method: "POST", headers: { "PayPal-Request-Id": crypto.randomUUID() }, body: "{}",
+        });
+      }
+      const unit = order?.purchase_units?.[0];
+      const captures = unit?.payments?.captures || [];
+      const capture = captures.find((entry: any) => entry?.status === "COMPLETED");
+      if (order?.status !== "COMPLETED" || captures.length !== 1 || !capture?.id
+          || capture.amount?.currency_code !== "GBP" || capture.amount?.value !== expectedAmount
+          || unit?.payee?.merchant_id !== cfg.merchantId) {
+        return json(req, { error: "PayPal has not confirmed a completed payment. No tier was unlocked." }, 409);
+      }
+      const fulfilled = await databaseRequest(cfg, "rpc/fulfill_va_plus_tier_order", {
+        method: "POST",
+        body: JSON.stringify({
+          p_order_id: orderId, p_capture_id: capture.id, p_user_id: user.id,
+          p_target_tier: Number(savedOrder.target_tier), p_amount_pence: Number(savedOrder.amount_pence),
+          p_currency: "GBP", p_custom_id: user.id,
+        }),
+      });
+      return json(req, {
+        ok: true, tier: Number(fulfilled.tier), coinsAwarded: Number(fulfilled.coins_awarded || 0),
+        xpAwarded: Number(fulfilled.xp_awarded || 0), alreadyFulfilled: Boolean(fulfilled.already_fulfilled),
+      });
+    }
 
     if (action === "create") {
       const packageKey = String(body?.packageKey || "") as keyof typeof packages;
