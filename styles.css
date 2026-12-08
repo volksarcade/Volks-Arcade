@@ -1352,3 +1352,27 @@ body{font-size:15px}
 #support-volks-panel{margin-top:18px}
 @media(max-width:1100px){.premium-hero{grid-template-columns:280px minmax(0,1fr);gap:24px}.premium-orb-wrap{width:270px;height:280px}#va-plus-tier-orb{width:200px;height:200px}.premium-status{grid-column:2;justify-self:start;width:100%}.va-plus-orbit-tier-1{left:81%;top:29%}.va-plus-orbit-tier-2{left:68%;top:76%}.va-plus-orbit-tier-3{left:15%;top:76%}.va-plus-orbit-tier-4{left:1%;top:29%}.va-plus-orbit-tier-5{left:44%;top:1%}}
 @media(max-width:700px){.premium-hero{grid-template-columns:1fr;gap:12px}.premium-orb-wrap{width:280px;height:280px}#va-plus-tier-orb{width:190px;height:190px}.premium-copy{text-align:center}.premium-copy p{margin-left:auto;margin-right:auto}.premium-badges{justify-content:center}.premium-status{grid-column:1;justify-self:stretch;justify-items:center}.va-plus-orbit-tier-1{left:78%;top:30%}.va-plus-orbit-tier-2{left:69%;top:75%}.va-plus-orbit-tier-3{left:17%;top:75%}.va-plus-orbit-tier-4{left:8%;top:30%}.va-plus-orbit-tier-5{left:44%;top:3%}.support-path-grid-compact{grid-template-columns:1fr}}
+
+/* Keep the VA Plus ring and copy in separate responsive areas. */
+.premium-hero{grid-template-columns:400px minmax(0,1fr) 205px;gap:32px;align-items:center;min-height:350px}
+.premium-orb-wrap{width:300px;height:300px;flex:none}
+.premium-copy{min-width:0;max-width:760px}
+.premium-copy h2{max-width:100%;text-wrap:balance}
+.premium-copy p{max-width:620px}
+@media(max-width:1100px){
+ .premium-hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;text-align:center;padding:28px 20px}
+ .premium-orb-wrap{grid-row:1;width:300px;height:300px;margin:0 auto}
+ #va-plus-tier-orb{width:210px;height:210px}
+ .premium-copy{grid-row:2;width:min(100%,720px);text-align:center}
+ .premium-copy p{margin-left:auto;margin-right:auto}
+ .premium-badges{justify-content:center}
+ .premium-status{grid-row:3;grid-column:1;justify-self:center;align-self:auto;width:min(100%,430px);justify-items:center;text-align:center}
+}
+@media(max-width:700px){
+ .premium-hero{padding:22px 14px;gap:13px}
+ .premium-orb-wrap{width:280px;height:280px}
+ #va-plus-tier-orb{width:190px;height:190px}
+ .va-plus-orbit-tier-1{left:78%;top:30%}.va-plus-orbit-tier-2{left:69%;top:75%}.va-plus-orbit-tier-3{left:17%;top:75%}.va-plus-orbit-tier-4{left:8%;top:30%}.va-plus-orbit-tier-5{left:44%;top:3%}
+ .premium-copy h2{font-size:clamp(30px,8vw,42px)}
+ .premium-status{width:100%;padding:14px}
+}
