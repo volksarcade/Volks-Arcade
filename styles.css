@@ -1332,3 +1332,23 @@ body{font-size:15px}
 .va-plus-orbit-tier.is-current{border-color:#ffd27b;background:#382e1b;color:#ffe4a8;box-shadow:0 0 19px rgba(255,193,83,.4)}
 @media(max-width:900px){.premium-hero{grid-template-columns:220px minmax(0,1fr)}.premium-orb-wrap{width:220px;height:240px}#va-plus-tier-orb{width:164px;height:164px}.va-plus-orbit-tier-1{left:84%;top:33%}.va-plus-orbit-tier-2{left:69%;top:78%}.va-plus-orbit-tier-3{left:16%;top:78%}.va-plus-orbit-tier-4{left:0%;top:33%}.va-plus-orbit-tier-5{left:42%;top:4%}}
 @media(max-width:600px){.premium-hero{grid-template-columns:1fr}.premium-orb-wrap{width:260px;height:260px}#va-plus-tier-orb{width:170px;height:170px}.va-plus-orbit-tier-1{left:78%;top:35%}.va-plus-orbit-tier-2{left:59%;top:81%}.va-plus-orbit-tier-3{left:21%;top:81%}.va-plus-orbit-tier-4{left:9%;top:35%}.va-plus-orbit-tier-5{left:43%;top:5%}.premium-status{grid-column:1}}
+
+/* Refined VA Plus hero: ring has its own column, with stage markers on the orbit */
+.premium-hero{grid-template-columns:320px minmax(0,1fr) 205px;gap:28px;min-height:330px}
+.premium-orb-wrap{width:300px;height:300px}
+#va-plus-tier-orb{width:220px;height:220px;background:conic-gradient(from -90deg,#ff5365 var(--tier-progress,0%),rgba(255,255,255,.1) var(--tier-progress,0%) 100%);box-shadow:0 0 58px rgba(230,49,74,.28)}
+#va-plus-tier-orb:after{inset:11px;background:radial-gradient(circle at 50% 35%,#24212a,#141419 78%);border-color:rgba(255,255,255,.12)}
+#va-plus-tier-orb span{font-size:10px;letter-spacing:.2em}
+#va-plus-tier-orb b{font-size:39px}
+#va-plus-tier-orb small{font-size:9px}
+.va-plus-orbit-tier{width:34px;height:34px;border-radius:50%;font-size:9px;font-weight:700;letter-spacing:0;background:linear-gradient(145deg,#24212a,#111217);border-color:#51434b;box-shadow:0 4px 12px #0009,inset 0 1px 0 #ffffff12}
+.va-plus-orbit-tier.is-unlocked{background:linear-gradient(145deg,#65303b,#2c171e);border-color:#ff6374;color:#fff;box-shadow:0 0 18px rgba(255,67,88,.36)}
+.va-plus-orbit-tier.is-current{background:linear-gradient(145deg,#72522b,#362616);border-color:#ffd27b;color:#ffe4a8;box-shadow:0 0 22px rgba(255,193,83,.46)}
+.va-plus-orbit-tier-1{left:80%;top:30%}.va-plus-orbit-tier-2{left:68%;top:76%}.va-plus-orbit-tier-3{left:15%;top:76%}.va-plus-orbit-tier-4{left:1%;top:30%}.va-plus-orbit-tier-5{left:44%;top:1%}
+.premium-copy h2{font-size:clamp(32px,3vw,48px);max-width:680px}
+.support-path-grid-compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.support-base-tier{border-color:#564534;background:radial-gradient(ellipse at 100% 0,rgba(233,185,102,.1),transparent 60%),linear-gradient(155deg,#1e1c1b,#141419)}
+.support-base-tier .support-plan-state{color:#f2cf91}
+#support-volks-panel{margin-top:18px}
+@media(max-width:1100px){.premium-hero{grid-template-columns:280px minmax(0,1fr);gap:24px}.premium-orb-wrap{width:270px;height:280px}#va-plus-tier-orb{width:200px;height:200px}.premium-status{grid-column:2;justify-self:start;width:100%}.va-plus-orbit-tier-1{left:81%;top:29%}.va-plus-orbit-tier-2{left:68%;top:76%}.va-plus-orbit-tier-3{left:15%;top:76%}.va-plus-orbit-tier-4{left:1%;top:29%}.va-plus-orbit-tier-5{left:44%;top:1%}}
+@media(max-width:700px){.premium-hero{grid-template-columns:1fr;gap:12px}.premium-orb-wrap{width:280px;height:280px}.#va-plus-tier-orb{width:190px;height:190px}.premium-copy{text-align:center}.premium-copy p{margin-left:auto;margin-right:auto}.premium-badges{justify-content:center}.premium-status{grid-column:1;justify-self:stretch;justify-items:center}.va-plus-orbit-tier-1{left:78%;top:30%}.va-plus-orbit-tier-2{left:69%;top:75%}.va-plus-orbit-tier-3{left:17%;top:75%}.va-plus-orbit-tier-4{left:8%;top:30%}.va-plus-orbit-tier-5{left:44%;top:3%}.support-path-grid-compact{grid-template-columns:1fr}}
