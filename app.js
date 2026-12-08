@@ -334,7 +334,7 @@
     if (name === 'profile') updateProfilePage();
     if (name === 'home' || name === 'arcade') { refreshWeeklyLeaderboard(); if(name==='arcade'){refreshMonthlyArcadeBoards();refreshWeeklyArcadeGameLeaderboard();} if(databaseMode&&data.currentUserId)refreshMemberDirectory(); }
     if (name === 'admin') { if(databaseMode&&can(currentStaffRole(),'manageMembers'))refreshMemberDirectory(); renderAdminFactions(); renderAdminClaims(); renderPremiumClaims(); renderCommunityXpClaims(); renderAdminStaff(); renderAdminModerators(); renderAdminNotes(); renderAdminMembers(); applyAdminPermissions(); if(databaseMode&&data.currentUserId){refreshBackendAdminData();refreshAdminChatData();} }
-    if (name === 'premium') { renderPremiumAccess(); renderSupportOptions(); renderPaypalSubscription(); }
+    if (name === 'premium') { renderPremiumAccess(); renderSupportOptions(); renderPaypalSubscription(); void renderPremiumTierCheckout(); }
     if (name === 'store') { renderRewardShop(); void renderCoinCheckout(); if(databaseMode&&data.currentUserId)void renderCoinLedger(); }
   }
   function updateNotificationBadge() {
@@ -1260,6 +1260,74 @@
     panel.innerHTML='<div class="support-panel-heading"><div><span class="eyebrow">BACK VA PLUS</span><h2>Choose your<br><em>starting point.</em></h2></div><p>Everything in the arcade stays open. Choose the permanent Tier 1 membership or give once to grow your lifetime tier.</p></div><div class="support-checkout-state '+(subscriptionsEnabled?'available':'')+'"><span>'+(subscriptionsEnabled?'✓':'◇')+'</span><div><b>'+(subscriptionsEnabled?'VA Plus membership available':'Membership checkout is being prepared')+'</b><small>'+esc(checkoutMessage)+'</small></div></div><div class="support-path-grid support-path-grid-compact"><article class="support-donation-card"><span class="support-path-icon">✦</span><span class="eyebrow">ONE-TIME · LIFETIME PROGRESS</span><h3>Donate once</h3><p>Every verified gift adds to your cumulative GBP total and can unlock a higher tier.</p><a class="button '+(donation?'button-primary':'button-secondary support-disabled')+'" '+(donation?'href="'+esc(donation)+'" target="_blank" rel="noopener noreferrer"':'aria-disabled="true"')+'>'+(donation?'Make a donation':'PayPal link needed')+' ↗</a></article><article class="support-plan-card support-base-tier '+(subscriptionsEnabled?'available':'')+'"><span class="eyebrow">SUBSCRIBE · PERMANENT TIER 1</span><h3><strong>£3.99</strong><small>/ month</small></h3><p>Basic Member subscription · Tier 1 is yours permanently after verification.</p><span class="support-plan-state">'+(subscriptionsEnabled?'AVAILABLE':'COMING SOON')+'</span><div id="paypal-button-container-P-3SK543881R4736947NK4ZVWA"></div></article></div>'+(isStaff?'<details class="support-link-editor"><summary>Set PayPal donation link</summary><form id="support-links-form"><label>PayPal donation link<input class="field-input" type="url" name="paypal" placeholder="https://paypal.me/…" value="'+esc(links.paypal||'')+'"></label><button class="button button-primary" type="submit">Save support links</button></form></details>':'');
     const linkForm=document.getElementById('support-links-form');if(linkForm&&!linkForm.dataset.bound){linkForm.dataset.bound='true';linkForm.addEventListener('submit',e=>{e.preventDefault();if(!can(staffRecord(data.profile.display)?.role,'editContent'))return;const fd=new FormData(linkForm);data.supportLinks={...data.supportLinks,paypal:String(fd.get('paypal')||'').trim()};persist();renderSupportOptions();showToast('PayPal donation link saved.');});}
   }
+  let vaPlusCheckoutLoading=false;
+  async function renderPremiumTierCheckout(){
+    const mount=document.getElementById('va-plus-checkout-mount'),status=document.getElementById('va-plus-checkout-status');
+    if(!mount||!status||vaPlusCheckoutLoading)return;
+    if(!databaseMode||!data.currentUserId){mount.innerHTML='<button type="button" class="button button-secondary" disabled>SIGN IN TO UNLOCK TIERS</button>';status.textContent='Sign in first so the verified payment is credited to your player account.';return;}
+    const progress=supporterProgress(data.profile.display),targetTier=progress.level+1;
+    if(targetTier>5){mount.innerHTML='<span class="va-plus-checkout-complete">ALL TIERS UNLOCKED ✓</span>';status.textContent='You have reached the top VA Plus tier.';return;}
+    const target=vaPlusTiers[targetTier-1],amountPence=targetTier===1?100:Math.max(1,Math.round((target.threshold-progress.total)*100));
+    try{
+      const backend=await window.VABackendReady,setup=await backend.coinCheckoutStatus();
+      if(!setup?.ready||!setup.clientId){
+        mount.innerHTML='<button type="button" class="button button-secondary" disabled>PAYPAL SETUP REQUIRED</button>';
+        status.textContent='Automatic tier upgrades need verified PayPal Live credentials and the matching merchant ID.';
+        return;
+      }
+      if(String(setup.mode||'').toLowerCase()!=='live'){
+        mount.innerHTML='<button type="button" class="button button-secondary" disabled>LIVE CHECKOUT NOT READY</button>';
+        status.textContent='PayPal is in Sandbox mode. Test payments cannot unlock production VA Plus tiers.';
+        return;
+      }
+      const amount='£'+(amountPence/100).toFixed(2);
+      status.textContent='Pay '+amount+' once through secure PayPal checkout. Tier '+targetTier+' and its rewards unlock after payment is confirmed.';
+      if(mount.dataset.renderedTier===String(targetTier))return;
+      vaPlusCheckoutLoading=true;
+      const paypal=await loadPaypalCoinSdk(setup.clientId,setup.mode);
+      mount.innerHTML='';
+      await paypal.Buttons({
+        style:{shape:'pill',color:targetTier===5?'gold':'silver',layout:'horizontal',label:'pay'},
+        createOrder:async()=>{const order=await backend.createVaPlusOrder(targetTier);return order.orderId;},
+        onApprove:async details=>{
+          status.textContent='Payment approved. Confirming it securely with PayPal…';
+          try{
+            const result=await backend.captureVaPlusOrder(details.orderID);
+            const auth=await backend.currentUser();
+            if(auth?.user)await hydrateBackendUser(backend,auth.user);
+            update();renderPremiumAccess();renderSupportOptions();
+            status.textContent='Tier '+result.tier+' unlocked · +'+Number(result.coinsAwarded||0).toLocaleString('en-GB')+' VA Coins · +'+Number(result.xpAwarded||0).toLocaleString('en-GB')+' XP.';
+            showToast('VA Plus Tier '+result.tier+' unlocked. Your Coins and XP have been added.');
+            mount.dataset.renderedTier='';
+            mount.innerHTML='<button type="button" class="button button-secondary" disabled>LOADING NEXT TIER…</button>';
+            setTimeout(()=>void renderPremiumTierCheckout(),250);
+          }catch(error){
+            status.textContent='PayPal approved the payment, but account crediting needs a retry. Use the button again or contact support with order '+details.orderID+'.';
+            mount.innerHTML='<button type="button" class="button button-secondary" id="va-plus-retry-credit">RETRY SECURE CREDITING</button>';
+            mount.querySelector('#va-plus-retry-credit')?.addEventListener('click',async()=>{
+              const retry=mount.querySelector('button');retry.disabled=true;retry.textContent='VERIFYING…';
+              try{
+                const result=await backend.captureVaPlusOrder(details.orderID);
+                const auth=await backend.currentUser();if(auth?.user)await hydrateBackendUser(backend,auth.user);
+                update();renderPremiumAccess();renderSupportOptions();
+                status.textContent='Tier '+result.tier+' unlocked · +'+Number(result.coinsAwarded||0).toLocaleString('en-GB')+' VA Coins · +'+Number(result.xpAwarded||0).toLocaleString('en-GB')+' XP.';
+                showToast('VA Plus payment verified and rewards credited.');
+                mount.dataset.renderedTier='';setTimeout(()=>void renderPremiumTierCheckout(),250);
+              }catch(retryError){status.textContent=retryError.message||'Payment confirmation is still pending. Please try again shortly.';retry.disabled=false;retry.textContent='RETRY SECURE CREDITING';}
+            });
+          }
+        },
+        onCancel:()=>{status.textContent='Checkout cancelled. No tier was unlocked.';},
+        onError:error=>{status.textContent=error?.message||'PayPal could not complete checkout. No tier was unlocked.';}
+      }).render(mount);
+      mount.dataset.renderedTier=String(targetTier);
+    }catch(error){
+      mount.innerHTML='<button type="button" class="button button-secondary" disabled>CHECKOUT UNAVAILABLE</button>';
+      status.textContent=error?.message||'PayPal checkout is unavailable. No payment was taken.';
+      console.warn('VA Plus checkout setup unavailable:',error?.message||'unknown');
+    }finally{vaPlusCheckoutLoading=false;}
+  }
+
   function renderPaypalSubscription(){
     const subscriptionMounts=['paypal-button-container-P-3SK543881R4736947NK4ZVWA','paypal-button-container-P-4XD99908TS269545ANK42DQY','paypal-button-container-P-79H73289EJ385590PNK42FYY','paypal-button-container-P-7FH90619U5015135RNK42IPA'];
     if(!window.VOLKS_ARCADE_BACKEND?.subscriptionsEnabled)return;
