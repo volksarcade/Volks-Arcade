@@ -1428,3 +1428,9 @@ body{font-size:15px}
 #page-premium .va-plus-checkout-row>span,#page-premium #va-plus-checkout-status{color:#a8a7b1;font-size:11px;line-height:1.5}
 #page-premium .va-plus-checkout-complete{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border:1px solid #765f39;border-radius:999px;background:#2a241b;color:#f2d59b;font:10px var(--mono);letter-spacing:.08em}
 @media(max-width:600px){#page-premium .va-plus-checkout-row{align-items:stretch;display:grid}#page-premium #va-plus-checkout-mount{width:100%;max-width:none}#page-premium #va-plus-checkout-status{font-size:10px}}
+
+/* VA Plus supporter badge */
+.badge-item.va-plus-badge-item{border-color:rgba(244,196,104,.48);background:linear-gradient(140deg,rgba(201,145,55,.18),rgba(255,255,255,.035))}
+.badge-item.va-plus-badge-item>b{color:#f4d18d}
+.badge-item .badge-art.va-plus-badge-art{border-color:rgba(244,196,104,.48);background:rgba(200,144,53,.2);color:#f4d18d;box-shadow:0 0 22px rgba(230,176,79,.18)}
+.va-plus-achievement-chip,.member-achievement-chip.va-plus{border-color:rgba(244,196,104,.46)!important;background:linear-gradient(135deg,rgba(201,145,55,.18),rgba(255,255,255,.04))!important;color:#f4d18d!important}
