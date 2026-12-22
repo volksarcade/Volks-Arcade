@@ -23,6 +23,7 @@
   let recentSignupsState = 'loading';
   let liveMemberDirectory = [];
   let liveDonatorUserIds = new Set();
+  let liveVaPlusUserIds = new Set();
   let liveMemberDirectoryState = 'idle';
   let googleProfileSetupRequired = false;
   // When the live backend is enabled, never render a cached/demo player as a guest.
@@ -31,6 +32,7 @@
     weeklyGameAchievements = [];
     weeklyGameLeaderboardRows = [];
     liveDonatorUserIds = new Set();
+    liveVaPlusUserIds = new Set();
     googleProfileSetupRequired = false;
     data.currentUserId = null;
     data.accountCreated = false;
@@ -231,8 +233,9 @@
     liveMemberDirectoryState = 'loading';
     try {
       const backend = await window.VABackendReady;
-      const [profiles,donatorIds] = await Promise.all([backend.memberDirectory(),backend.memberDonatorIds()]);
+      const [profiles,donatorIds,vaPlusIds] = await Promise.all([backend.memberDirectory(),backend.memberDonatorIds(),backend.memberVaPlusIds()]);
       liveDonatorUserIds = new Set((donatorIds||[]).map(id=>String(id)));
+      liveVaPlusUserIds = new Set((vaPlusIds||[]).map(id=>String(id)));
       const colors = ['avatar-cyan','avatar-purple','avatar-amber'];
       const rankKeys = {
         'house-volkah':['bekk','la-commander','boq-colonel','sa-general','aj-admiral','council','joh'],
@@ -248,7 +251,7 @@
           return { faction:faction?.name || row.faction_id, factionId:row.faction_id, game:faction?.game || '', rank:faction?.ranks[rankIndex] || row.rank_key, isLeader:Boolean(row.is_leader) };
         });
         return {
-          id:profile.user_id, name:profile.username, initial:(profile.username[0] || 'P').toUpperCase(), color:colors[index % colors.length], isDonator:liveDonatorUserIds.has(String(profile.user_id)),
+          id:profile.user_id, name:profile.username, initial:(profile.username[0] || 'P').toUpperCase(), color:colors[index % colors.length], isDonator:liveDonatorUserIds.has(String(profile.user_id)), isVaPlus:liveVaPlusUserIds.has(String(profile.user_id)),
           avatar:profile.avatar_url || '', rank:levelTitle(playerLevel), level:playerLevel, xp,
           faction:affiliations.map(row => row.faction).join(' · ') || 'Independent', factionMemberships:affiliations,
           game:[...new Set(affiliations.map(row => row.game).filter(Boolean))].join(' · ') || (profile.favorite_games || []).join(' · ') || 'Multi-game', favoriteGames:Array.isArray(profile.favorite_games)?profile.favorite_games:[],
@@ -307,7 +310,7 @@
   function supporterTier(username){const p=supporterProgress(username);return p.level?'VA Plus Tier '+p.level:'';}
   const arcadeGameNames={snake:'Snake',ladders:'Snakes & Ladders',tetris:'Tetris',checkers:'Checkers','connect-four':'Connect 4',noughts:'Noughts & Crosses',chess:'Chess',dino:'Dino Run','flappy-bird':'Flappy Bird',pong:'Pong',breakout:'Breakout',pacman:'Pac-Man'};
   function weeklyGameAchievementLabels(rows){return (Array.isArray(rows)?rows:[]).filter(row=>Number(row.streak_weeks)>0).map(row=>Number(row.streak_weeks)+' Week'+(Number(row.streak_weeks)===1?'':'s')+' Streak · '+(arcadeGameNames[row.game_key]||String(row.game_key||'Arcade').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())));}
-  function profileBadgeList() { const assigned = staffRecord(data.profile.display), extra = assigned ? staffBadgeName(assigned.role) : '', tier=supporterTier(data.profile.display),shopBadges=rewardCatalog.filter(item=>item.kind==='badge'&&ownsReward(item)&&data.equipped.badge===item.id).map(item=>item.name); return [...new Set([...data.badges,...weeklyGameAchievementLabels(weeklyGameAchievements),...[extra,tier].filter(Boolean),...(hasApprovedDonation(data.profile.display)?['Donator']:[]),...moderatorBadgesFor(data.profile.display),...shopBadges])]; }
+  function profileBadgeList() { const assigned = staffRecord(data.profile.display), extra = assigned ? staffBadgeName(assigned.role) : '', tier=supporterTier(data.profile.display),shopBadges=rewardCatalog.filter(item=>item.kind==='badge'&&ownsReward(item)&&data.equipped.badge===item.id).map(item=>item.name); return [...new Set([...data.badges,...weeklyGameAchievementLabels(weeklyGameAchievements),...[extra,tier&&'VA Plus',tier].filter(Boolean),...(hasApprovedDonation(data.profile.display)?['Donator']:[]),...moderatorBadgesFor(data.profile.display),...shopBadges])]; }
   function showToast(message) {
     const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 6000);
   }
@@ -581,7 +584,7 @@
     const colors = ['gold','blue','','purple','gold','','blue','purple'];
     const staffBadge = staffRecord(data.profile.display) ? staffBadgeName(staffRecord(data.profile.display).role) : '', currentPremium=premiumApplicationFor(data.profile.display), supporterBadge=currentPremium?.status==='approved'?currentPremium.type:'', platformBadges=moderatorBadgesFor(data.profile.display);
     const badges = profileBadgeList();
-    document.getElementById('badge-grid').innerHTML = badges.map((badge, i) => {const isDonator=badge==='Donator',official=isDonator||badge===staffBadge||badge===supporterBadge||platformBadges.includes(badge),label=isDonator?'VERIFIED DONATION':badge===supporterBadge?'SUPPORTER BADGE':platformBadges.includes(badge)?'PLATFORM MODERATOR':badge===staffBadge?'STAFF BADGE':'UNLOCKED',classes=['badge-item',official?'staff-badge-item':'',isDonator?'donator-badge-item':''].filter(Boolean).join(' '),artClasses=['badge-art',colors[i % colors.length],isDonator?'donator-badge-art':''].filter(Boolean).join(' '),icon=isDonator?'✦':official?'⬟':visual[i % visual.length];return `<div class="${classes}"><span class="${artClasses}">${icon}</span><b>${esc(badge)}</b><small>${label}</small></div>`;}).join('');
+    document.getElementById('badge-grid').innerHTML = badges.map((badge, i) => {const isDonator=badge==='Donator',isVaPlus=badge==='VA Plus',official=isDonator||isVaPlus||badge===staffBadge||badge===supporterBadge||platformBadges.includes(badge),label=isDonator?'VERIFIED DONATION':isVaPlus?'PREMIUM SUPPORTER':badge===supporterBadge?'SUPPORTER BADGE':platformBadges.includes(badge)?'PLATFORM MODERATOR':badge===staffBadge?'STAFF BADGE':'UNLOCKED',classes=['badge-item',official?'staff-badge-item':'',isDonator?'donator-badge-item':'',isVaPlus?'va-plus-badge-item':''].filter(Boolean).join(' '),artClasses=['badge-art',colors[i % colors.length],isDonator?'donator-badge-art':'',isVaPlus?'va-plus-badge-art':''].filter(Boolean).join(' '),icon=isDonator||isVaPlus?'✦':official?'⬟':visual[i % visual.length];return `<div class="${classes}"><span class="${artClasses}">${icon}</span><b>${esc(badge)}</b><small>${label}</small></div>`;}).join('');
   }
   function renderFaves() {
     const faves = (data.profile.favoriteGames || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 5);
@@ -1104,10 +1107,10 @@
         const backend=await window.VABackendReady;
         const profile=await backend.publicMemberProfile(id);
         if(profile?.user_id){
-          const xp=Number(profile.lifetime_xp)||0,level=levelFor(xp).level;liveDonatorUserIds=new Set((await backend.memberDonatorIds()||[]).map(donorId=>String(donorId)));
+          const xp=Number(profile.lifetime_xp)||0,level=levelFor(xp).level;liveDonatorUserIds=new Set((await backend.memberDonatorIds()||[]).map(donorId=>String(donorId)));liveVaPlusUserIds=new Set((await backend.memberVaPlusIds()||[]).map(supporterId=>String(supporterId)));
           const ranks={ 'house-volkah':['bekk','la-commander','boq-colonel','sa-general','aj-admiral','council','joh'], ueeif:['colonel','major','warrant-officer','sergeant','private','recruit'], 'vampiric-hierarchy':['vampire-overlord','vampire-council','royal-vampire','vampire-lord','vampire-general','vampire','purebloods'], 'volkori-family':['mob-boss','underboss','capo','lieutenant','soldier','associate','prospective-member'] };
           const affiliations=(profile.faction_memberships||[]).map(row=>{const faction=factionCatalog().find(item=>item.id===row.faction_id),rankIndex=ranks[row.faction_id]?.indexOf(row.rank_key)??-1;return {faction:faction?.name||row.faction_id,factionId:row.faction_id,game:faction?.game||'',rank:faction?.ranks[rankIndex]||row.rank_key,isLeader:Boolean(row.is_leader)};});
-          member={...(member||{}),id:profile.user_id,name:profile.username,initial:(profile.username?.[0]||'P').toUpperCase(),color:member?.color||'avatar-cyan',avatar:profile.avatar_url||'',banner:profile.equipped_cosmetics?._banner_url||'',bannerPosition:profile.equipped_cosmetics?._banner_position||{x:50,y:50},equippedCosmetics:profile.equipped_cosmetics||{},level,xp,faction:affiliations.map(row=>row.faction).join(' · ')||'Independent',factionMemberships:affiliations,game:(profile.favorite_games||[]).join(' · ')||'Multi-game',favoriteGames:Array.isArray(profile.favorite_games)?profile.favorite_games:[],bio:profile.bio||'Arcade player.',online:Boolean(profile.show_online),isDonator:liveDonatorUserIds.has(String(profile.user_id))};
+          member={...(member||{}),id:profile.user_id,name:profile.username,initial:(profile.username?.[0]||'P').toUpperCase(),color:member?.color||'avatar-cyan',avatar:profile.avatar_url||'',banner:profile.equipped_cosmetics?._banner_url||'',bannerPosition:profile.equipped_cosmetics?._banner_position||{x:50,y:50},equippedCosmetics:profile.equipped_cosmetics||{},level,xp,faction:affiliations.map(row=>row.faction).join(' · ')||'Independent',factionMemberships:affiliations,game:(profile.favorite_games||[]).join(' · ')||'Multi-game',favoriteGames:Array.isArray(profile.favorite_games)?profile.favorite_games:[],bio:profile.bio||'Arcade player.',online:Boolean(profile.show_online),isDonator:liveDonatorUserIds.has(String(profile.user_id)),isVaPlus:liveVaPlusUserIds.has(String(profile.user_id))};
         }
       }catch(error){console.warn('Public player profile could not load:',error.message);}
     }
@@ -1117,12 +1120,12 @@
     const back=document.getElementById('modal-backdrop'),title=document.getElementById('modal-title'),eye=document.getElementById('modal-eyebrow'),body=document.getElementById('modal-body');
     const level=levelFor(Number(member.xp)||0),percent=Math.max(0,Math.min(100,Math.round(((Number(member.xp)||0)-level.floor)/Math.max(1,level.ceiling-level.floor)*100)));
     const factions=(member.factionMemberships||[]).map((item,index)=>'<article class="profile-org-card"><span class="profile-org-index">'+String(index+1).padStart(2,'0')+'</span><span class="profile-org-crest">'+esc((item.faction||'F').slice(0,1))+'</span><span class="profile-org-copy"><b>'+esc(item.faction)+'</b><small>'+esc(item.game||'COMMUNITY ORGANIZATION')+'</small></span><span class="profile-org-rank"><b>'+esc(item.rank||'Member')+'</b><small>'+(item.isLeader?'ORG LEADER':'MEMBER')+'</small></span></article>').join('');
-    const memberStaffRole=staffRecord(member.name)?.role;const badges=[levelTitle(Number(member.level)||1),...((member.factionMemberships||[]).length?['Faction Member']:[]),...weeklyGameAchievementLabels(memberWeeklyAwards),...(memberStaffRole?[staffBadgeName(memberStaffRole)].filter(Boolean):[]),...(member.isDonator?['Donator']:[]),...moderatorBadgesFor(member.name)];
+    const memberStaffRole=staffRecord(member.name)?.role;const badges=[levelTitle(Number(member.level)||1),...((member.factionMemberships||[]).length?['Faction Member']:[]),...weeklyGameAchievementLabels(memberWeeklyAwards),...(memberStaffRole?[staffBadgeName(memberStaffRole)].filter(Boolean):[]),...(member.isDonator?['Donator']:[]),...(member.isVaPlus?['VA Plus']:[]),...moderatorBadgesFor(member.name)];
     const games=(member.favoriteGames||[]).map(game=>'<span>'+esc(game)+'</span>').join('')||'<span>'+esc(member.game||'Multi-game')+'</span>';
     title.textContent=member.name;eye.textContent='PUBLIC PLAYER PROFILE';
     const avatarMarkup=member.avatar?'<img class="public-profile-avatar '+(member.equippedCosmetics?.frame==='crimson-frame'?'has-crimson-frame ':'')+(member.equippedCosmetics?.effect==='legendary-effect'?'has-legendary-effect':'')+'" src="'+esc(member.avatar)+'" alt="">':'<div class="avatar-xxl '+esc(member.color||'avatar-cyan')+(member.equippedCosmetics?.frame==='crimson-frame'?' has-crimson-frame':'')+(member.equippedCosmetics?.effect==='legendary-effect'?' has-legendary-effect':'')+'">'+esc(member.initial||member.name[0]||'P')+'</div>';
     const statusMarkup=member.online?'<i class="live-dot"></i> ONLINE NOW':'<i class="offline-dot"></i> OFFLINE';
-    const badgeMarkup=badges.map((badge,index)=>'<span class="profile-achievement-chip badge-tone-'+(index%4)+(badge==='Donator'?' donor-achievement-chip':'')+'"><span>'+(badge==='Donator'?'✦':'✦')+'</span>'+esc(badge)+'</span>').join('')||'<p class="profile-empty-note">Player milestones will appear here.</p>';
+    const badgeMarkup=badges.map((badge,index)=>'<span class="profile-achievement-chip badge-tone-'+(index%4)+(badge==='Donator'?' donor-achievement-chip':badge==='VA Plus'?' va-plus-achievement-chip':'')+'"><span>'+(badge==='Donator'?'✦':'✦')+'</span>'+esc(badge)+'</span>').join('')||'<p class="profile-empty-note">Player milestones will appear here.</p>';
     const orgCount=(member.factionMemberships||[]).length;
     const equippedCosmetics=rewardCatalog.filter(item=>!item.unlockOnly&&member.equippedCosmetics?.[item.kind]===item.id);
     const cosmeticTags=equippedCosmetics.map(item=>'<span>'+esc(item.icon)+' '+esc(item.name)+'</span>').join('');
@@ -1190,8 +1193,8 @@
     else grid.innerHTML=list.length?list.map(m=>{
       const staff=staffRecord(m.name);
       const memberships=(m.factionMemberships||[]).filter(row=>row.faction&&row.faction!=='Independent');
-      const earnedBadges=[...new Set([String(m.rank||levelTitle(Number(m.level)||1)),...(memberships.length?['Faction Member']:[]),...(memberships.some(row=>row.isLeader)?['Org Leader']:[]),...(staff?[staffBadgeName(staff.role)]:[]),...moderatorBadgesFor(m.name),...(m.isDonator?['Donator']:[])].filter(Boolean))];
-      const achievementChips=earnedBadges.slice(0,5).map(name=>`<span class="member-achievement-chip${name==='Donator'?' donor':''}"><i>✦</i>${esc(name)}</span>`).join('')+(earnedBadges.length>5?`<span class="member-achievement-chip more">+${earnedBadges.length-5}</span>`:'');
+      const earnedBadges=[...new Set([String(m.rank||levelTitle(Number(m.level)||1)),...(memberships.length?['Faction Member']:[]),...(memberships.some(row=>row.isLeader)?['Org Leader']:[]),...(staff?[staffBadgeName(staff.role)]:[]),...moderatorBadgesFor(m.name),...(m.isDonator?['Donator']:[]),...(m.isVaPlus?['VA Plus']:[])].filter(Boolean))];
+      const achievementChips=earnedBadges.slice(0,5).map(name=>`<span class="member-achievement-chip${name==='Donator'?' donor':name==='VA Plus'?' va-plus':''}"><i>✦</i>${esc(name)}</span>`).join('')+(earnedBadges.length>5?`<span class="member-achievement-chip more">+${earnedBadges.length-5}</span>`:'');
       const achievementMarkup=`<div class="member-achievement-preview"><div class="member-achievement-heading"><span class="eyebrow">ACHIEVEMENTS &amp; BADGES</span><small>${String(earnedBadges.length).padStart(2,'0')} UNLOCKED</small></div><div class="member-achievement-chips">${achievementChips||'<span class="member-achievement-chip">No badges yet</span>'}</div><small class="member-achievement-hint">Open profile for the full achievement list.</small></div>`;
       const orgMarkup=memberships.length?memberships.map(row=>`<span class="member-org-chip"><small>${esc(row.faction)}</small><b>${esc(row.rank||'Member')}${row.isLeader?' · LEADER':''}</b></span>`).join(''):`<span class="member-org-empty">${esc(m.faction||'Independent')}</span>`;
       const games=String(m.game||'Multi-game').split(' · ').filter(Boolean);
