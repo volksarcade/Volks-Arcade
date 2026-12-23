@@ -1434,3 +1434,5 @@ body{font-size:15px}
 .badge-item.va-plus-badge-item>b{color:#f4d18d}
 .badge-item .badge-art.va-plus-badge-art{border-color:rgba(244,196,104,.48);background:rgba(200,144,53,.2);color:#f4d18d;box-shadow:0 0 22px rgba(230,176,79,.18)}
 .va-plus-achievement-chip,.member-achievement-chip.va-plus{border-color:rgba(244,196,104,.46)!important;background:linear-gradient(135deg,rgba(201,145,55,.18),rgba(255,255,255,.04))!important;color:#f4d18d!important}
+
+.social-connect-profile h3{margin:8px 0 6px}.social-connect-profile p{color:var(--muted,#a6acb8);font-size:13px;line-height:1.55;margin:0 0 14px}.social-connect-actions{display:grid;gap:8px}.social-connect-actions .button{font-size:11px;min-height:42px}.social-connect-profile>small{display:block;color:var(--muted,#9298a4);font-size:11px;line-height:1.5;margin-top:12px}.social-supporter-achievement-chip{border-color:rgba(128,190,255,.42)!important;background:linear-gradient(135deg,rgba(62,137,206,.16),rgba(255,255,255,.035))!important;color:#b8dcff!important}
