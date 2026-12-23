@@ -24,6 +24,8 @@
   let liveMemberDirectory = [];
   let liveDonatorUserIds = new Set();
   let liveVaPlusUserIds = new Set();
+  let liveSocialBadges = [];
+  let liveMemberSocialBadges = new Map();
   let liveMemberDirectoryState = 'idle';
   let googleProfileSetupRequired = false;
   // When the live backend is enabled, never render a cached/demo player as a guest.
@@ -33,6 +35,8 @@
     weeklyGameLeaderboardRows = [];
     liveDonatorUserIds = new Set();
     liveVaPlusUserIds = new Set();
+    liveSocialBadges = [];
+    liveMemberSocialBadges = new Map();
     googleProfileSetupRequired = false;
     data.currentUserId = null;
     data.accountCreated = false;
@@ -91,7 +95,8 @@
   }
   function persist() { data.economyVersion=2;const saved=isNewPlayerPreview()?{...data,profile:previewOriginalProfile,xp:previewOriginalXp.xp,spendableXp:previewOriginalXp.spendableXp,wallet:previewOriginalXp.wallet,level:previewOriginalXp.level,badges:previewOriginalXp.badges,accountCreated:true}:data; localStorage.setItem(KEY, JSON.stringify(saved)); }
   async function hydrateBackendUser(backend, user) {
-    const [profile, wallet, staff, claims, support, entitlements, communityRows, moderationRows, weeklyAwards] = await Promise.all([backend.profile(user.id), backend.wallet(user.id), backend.staffAssignment(user.id), backend.factionApplications(user.id), backend.supportApplications(user.id), backend.premiumEntitlements(user.id), backend.communityXpClaims(user.id), backend.moderationActions(), backend.weeklyGameWinnerAchievements(user.id)]);
+    const [profile, wallet, staff, claims, support, entitlements, communityRows, moderationRows, weeklyAwards, socialBadges] = await Promise.all([backend.profile(user.id), backend.wallet(user.id), backend.staffAssignment(user.id), backend.factionApplications(user.id), backend.supportApplications(user.id), backend.premiumEntitlements(user.id), backend.communityXpClaims(user.id), backend.moderationActions(), backend.weeklyGameWinnerAchievements(user.id), backend.mySocialFollowBadges(user.id)]);
+    liveSocialBadges = socialBadges || [];
     weeklyGameAchievements = weeklyAwards || [];
     const authProvider = user.app_metadata?.provider || user.identities?.[0]?.provider;
     googleProfileSetupRequired = authProvider === 'google' && user.user_metadata?.profile_complete !== true;
@@ -233,9 +238,10 @@
     liveMemberDirectoryState = 'loading';
     try {
       const backend = await window.VABackendReady;
-      const [profiles,donatorIds,vaPlusIds] = await Promise.all([backend.memberDirectory(),backend.memberDonatorIds(),backend.memberVaPlusIds()]);
+      const [profiles,donatorIds,vaPlusIds,socialRows] = await Promise.all([backend.memberDirectory(),backend.memberDonatorIds(),backend.memberVaPlusIds(),backend.publicMemberSocialBadges()]);
       liveDonatorUserIds = new Set((donatorIds||[]).map(id=>String(id)));
       liveVaPlusUserIds = new Set((vaPlusIds||[]).map(id=>String(id)));
+      liveMemberSocialBadges = new Map(); for(const row of socialRows||[]){const key=String(row.user_id);liveMemberSocialBadges.set(key,[...(liveMemberSocialBadges.get(key)||[]),row.provider]);}
       const colors = ['avatar-cyan','avatar-purple','avatar-amber'];
       const rankKeys = {
         'house-volkah':['bekk','la-commander','boq-colonel','sa-general','aj-admiral','council','joh'],
@@ -251,7 +257,7 @@
           return { faction:faction?.name || row.faction_id, factionId:row.faction_id, game:faction?.game || '', rank:faction?.ranks[rankIndex] || row.rank_key, isLeader:Boolean(row.is_leader) };
         });
         return {
-          id:profile.user_id, name:profile.username, initial:(profile.username[0] || 'P').toUpperCase(), color:colors[index % colors.length], isDonator:liveDonatorUserIds.has(String(profile.user_id)), isVaPlus:liveVaPlusUserIds.has(String(profile.user_id)),
+          id:profile.user_id, name:profile.username, initial:(profile.username[0] || 'P').toUpperCase(), color:colors[index % colors.length], isDonator:liveDonatorUserIds.has(String(profile.user_id)), isVaPlus:liveVaPlusUserIds.has(String(profile.user_id)), socialBadges:(liveMemberSocialBadges.get(String(profile.user_id))||[]).map(provider=>provider==='twitch'?'Twitch Supporter':'YouTube Supporter'),
           avatar:profile.avatar_url || '', rank:levelTitle(playerLevel), level:playerLevel, xp,
           faction:affiliations.map(row => row.faction).join(' · ') || 'Independent', factionMemberships:affiliations,
           game:[...new Set(affiliations.map(row => row.game).filter(Boolean))].join(' · ') || (profile.favorite_games || []).join(' · ') || 'Multi-game', favoriteGames:Array.isArray(profile.favorite_games)?profile.favorite_games:[],
@@ -310,7 +316,7 @@
   function supporterTier(username){const p=supporterProgress(username);return p.level?'VA Plus Tier '+p.level:'';}
   const arcadeGameNames={snake:'Snake',ladders:'Snakes & Ladders',tetris:'Tetris',checkers:'Checkers','connect-four':'Connect 4',noughts:'Noughts & Crosses',chess:'Chess',dino:'Dino Run','flappy-bird':'Flappy Bird',pong:'Pong',breakout:'Breakout',pacman:'Pac-Man'};
   function weeklyGameAchievementLabels(rows){return (Array.isArray(rows)?rows:[]).filter(row=>Number(row.streak_weeks)>0).map(row=>Number(row.streak_weeks)+' Week'+(Number(row.streak_weeks)===1?'':'s')+' Streak · '+(arcadeGameNames[row.game_key]||String(row.game_key||'Arcade').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())));}
-  function profileBadgeList() { const assigned = staffRecord(data.profile.display), extra = assigned ? staffBadgeName(assigned.role) : '', tier=supporterTier(data.profile.display),shopBadges=rewardCatalog.filter(item=>item.kind==='badge'&&ownsReward(item)&&data.equipped.badge===item.id).map(item=>item.name); return [...new Set([...data.badges,...weeklyGameAchievementLabels(weeklyGameAchievements),...[extra,tier&&'VA Plus',tier].filter(Boolean),...(hasApprovedDonation(data.profile.display)?['Donator']:[]),...moderatorBadgesFor(data.profile.display),...shopBadges])]; }
+  function profileBadgeList() { const assigned = staffRecord(data.profile.display), extra = assigned ? staffBadgeName(assigned.role) : '', tier=supporterTier(data.profile.display),shopBadges=rewardCatalog.filter(item=>item.kind==='badge'&&ownsReward(item)&&data.equipped.badge===item.id).map(item=>item.name); return [...new Set([...data.badges,...weeklyGameAchievementLabels(weeklyGameAchievements),...[extra,tier&&'VA Plus',tier].filter(Boolean),...liveSocialBadges.map(row=>row.provider==='twitch'?'Twitch Supporter':'YouTube Supporter'),...(hasApprovedDonation(data.profile.display)?['Donator']:[]),...moderatorBadgesFor(data.profile.display),...shopBadges])]; }
   function showToast(message) {
     const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 6000);
   }
@@ -354,6 +360,7 @@
   function update() {
     const p = data.profile, lv = progress(), title = levelTitle(lv.level);
     const authenticated=hasAccount(), staffRole=currentStaffRole(), staffVisible=authenticated&&(['Owner','Administrator','Moderator'].includes(staffRole)||moderatorAssignmentsFor(p.display).length>0), memberVisible=authenticated&&can(staffRole,'manageMembers');
+    const socialConnectPanel=document.getElementById('social-connect-profile');if(socialConnectPanel)socialConnectPanel.hidden=!authenticated;
     document.querySelectorAll('[data-store-account-only]').forEach(section=>section.hidden=!authenticated);
     const storeGate=document.getElementById('store-account-gate');if(storeGate)storeGate.hidden=authenticated;
     document.querySelectorAll('.auth-button:not(#signout-button):not(#preview-player-button)').forEach(button=>button.hidden=authenticated);
@@ -579,11 +586,32 @@
     document.querySelector('.public-badge').style.borderColor = pub ? '#3b5b4c' : '#5b4d2f';
     renderBadges();
   }
+  function renderSocialFollowPanel(){
+    const panel=document.getElementById('social-connect-profile');if(!panel)return;
+    panel.hidden=!hasAccount();
+    const names={twitch:'Twitch Supporter',youtube:'YouTube Supporter'};
+    const status=document.getElementById('social-connect-status');
+    for(const provider of ['twitch','youtube']){const button=panel.querySelector(`[data-social-connect="${provider}"]`);if(!button)continue;const connected=liveSocialBadges.some(row=>row.provider===provider);button.disabled=connected;button.textContent=connected?`${provider==='twitch'?'TWITCH':'YOUTUBE'} SUPPORTER · BADGE EARNED`:`CONNECT ${provider.toUpperCase()} · +100 XP`;}
+    if(status)status.textContent=liveSocialBadges.length?`Verified: ${liveSocialBadges.map(row=>names[row.provider]).filter(Boolean).join(' · ')}. Each platform rewards XP once.`:'Connect while signed in. A verified follow earns 100 XP and a permanent badge once per platform.';
+  }
+  async function resumeSocialFollowConnection(backend){
+    const provider=sessionStorage.getItem('va-social-follow-pending');if(!['twitch','youtube'].includes(provider))return;
+    sessionStorage.removeItem('va-social-follow-pending');
+    try{
+      const sessionData=await backend.session(),accessToken=sessionData?.session?.provider_token;
+      if(!accessToken){showToast('The platform connection returned without an access token. Please connect again and approve access.');return;}
+      const result=await backend.verifySocialFollow(provider,accessToken);
+      if(!result?.verified){showToast(result?.message||'Follow not verified. Follow VolksArcade, then connect again.');return;}
+      const auth=await backend.currentUser();if(auth.user)await hydrateBackendUser(backend,auth.user);
+      showToast(result.awarded?`Verified follow · +${result.xp||100} XP and ${provider==='twitch'?'Twitch':'YouTube'} Supporter badge earned.`:`${provider==='twitch'?'Twitch':'YouTube'} Supporter badge is already earned.`);
+    }catch(error){showToast(error.message||'Social follow could not be verified. Please reconnect and try again.');}
+  }
   function renderBadges() {
     const visual = ['✦','♜','◈','⚑','⌁','★','◉','✧','⬡','✚'];
     const colors = ['gold','blue','','purple','gold','','blue','purple'];
     const staffBadge = staffRecord(data.profile.display) ? staffBadgeName(staffRecord(data.profile.display).role) : '', currentPremium=premiumApplicationFor(data.profile.display), supporterBadge=currentPremium?.status==='approved'?currentPremium.type:'', platformBadges=moderatorBadgesFor(data.profile.display);
     const badges = profileBadgeList();
+    renderSocialFollowPanel();
     document.getElementById('badge-grid').innerHTML = badges.map((badge, i) => {const isDonator=badge==='Donator',isVaPlus=badge==='VA Plus',official=isDonator||isVaPlus||badge===staffBadge||badge===supporterBadge||platformBadges.includes(badge),label=isDonator?'VERIFIED DONATION':isVaPlus?'PREMIUM SUPPORTER':badge===supporterBadge?'SUPPORTER BADGE':platformBadges.includes(badge)?'PLATFORM MODERATOR':badge===staffBadge?'STAFF BADGE':'UNLOCKED',classes=['badge-item',official?'staff-badge-item':'',isDonator?'donator-badge-item':'',isVaPlus?'va-plus-badge-item':''].filter(Boolean).join(' '),artClasses=['badge-art',colors[i % colors.length],isDonator?'donator-badge-art':'',isVaPlus?'va-plus-badge-art':''].filter(Boolean).join(' '),icon=isDonator||isVaPlus?'✦':official?'⬟':visual[i % visual.length];return `<div class="${classes}"><span class="${artClasses}">${icon}</span><b>${esc(badge)}</b><small>${label}</small></div>`;}).join('');
   }
   function renderFaves() {
@@ -699,6 +727,8 @@
   document.addEventListener('input',event=>{if(event.target?.id==='arcade-game-search')applyArcadeFilters();});
   document.addEventListener('change',event=>{if(event.target?.id==='arcade-weekly-game-select')renderWeeklyArcadeGameLeaderboard();});
   document.addEventListener('click', async e => {
+    const socialConnect=e.target.closest('[data-social-connect]');
+    if(socialConnect){if(!databaseMode||!data.currentUserId){showToast('Sign in to connect a social account and earn XP.');return;}const provider=socialConnect.dataset.socialConnect;sessionStorage.setItem('va-social-follow-pending',provider);try{const backend=await window.VABackendReady;await backend.connectSocialAccount(provider);}catch(error){sessionStorage.removeItem('va-social-follow-pending');showToast(/manual.*link|link.*identity/i.test(error.message||'')?'Enable manual identity linking in Supabase Authentication settings, then try again.':error.message||'Could not connect that account.');}return;}
     const arcadeFilter=e.target.closest('[data-arcade-filter]');
     if(arcadeFilter){const page=document.getElementById('page-arcade');page?.querySelectorAll('[data-arcade-filter]').forEach(button=>{const active=button===arcadeFilter;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));});applyArcadeFilters();return;}
     if (!hasAccount() && e.target.closest('#page-store button, #page-store input, #page-store select, #page-store a, #page-store [role="button"]') && !e.target.closest('#page-store a[data-public-merch-link], #page-store [data-store-jump="store-merch"], #store-account-gate')) {
@@ -1107,10 +1137,10 @@
         const backend=await window.VABackendReady;
         const profile=await backend.publicMemberProfile(id);
         if(profile?.user_id){
-          const xp=Number(profile.lifetime_xp)||0,level=levelFor(xp).level;liveDonatorUserIds=new Set((await backend.memberDonatorIds()||[]).map(donorId=>String(donorId)));liveVaPlusUserIds=new Set((await backend.memberVaPlusIds()||[]).map(supporterId=>String(supporterId)));
+          const xp=Number(profile.lifetime_xp)||0,level=levelFor(xp).level;liveDonatorUserIds=new Set((await backend.memberDonatorIds()||[]).map(donorId=>String(donorId)));liveVaPlusUserIds=new Set((await backend.memberVaPlusIds()||[]).map(supporterId=>String(supporterId)));const socialRows=await backend.publicMemberSocialBadges();liveMemberSocialBadges=new Map();for(const row of socialRows||[]){const key=String(row.user_id);liveMemberSocialBadges.set(key,[...(liveMemberSocialBadges.get(key)||[]),row.provider]);}
           const ranks={ 'house-volkah':['bekk','la-commander','boq-colonel','sa-general','aj-admiral','council','joh'], ueeif:['colonel','major','warrant-officer','sergeant','private','recruit'], 'vampiric-hierarchy':['vampire-overlord','vampire-council','royal-vampire','vampire-lord','vampire-general','vampire','purebloods'], 'volkori-family':['mob-boss','underboss','capo','lieutenant','soldier','associate','prospective-member'] };
           const affiliations=(profile.faction_memberships||[]).map(row=>{const faction=factionCatalog().find(item=>item.id===row.faction_id),rankIndex=ranks[row.faction_id]?.indexOf(row.rank_key)??-1;return {faction:faction?.name||row.faction_id,factionId:row.faction_id,game:faction?.game||'',rank:faction?.ranks[rankIndex]||row.rank_key,isLeader:Boolean(row.is_leader)};});
-          member={...(member||{}),id:profile.user_id,name:profile.username,initial:(profile.username?.[0]||'P').toUpperCase(),color:member?.color||'avatar-cyan',avatar:profile.avatar_url||'',banner:profile.equipped_cosmetics?._banner_url||'',bannerPosition:profile.equipped_cosmetics?._banner_position||{x:50,y:50},equippedCosmetics:profile.equipped_cosmetics||{},level,xp,faction:affiliations.map(row=>row.faction).join(' · ')||'Independent',factionMemberships:affiliations,game:(profile.favorite_games||[]).join(' · ')||'Multi-game',favoriteGames:Array.isArray(profile.favorite_games)?profile.favorite_games:[],bio:profile.bio||'Arcade player.',online:Boolean(profile.show_online),isDonator:liveDonatorUserIds.has(String(profile.user_id)),isVaPlus:liveVaPlusUserIds.has(String(profile.user_id))};
+          member={...(member||{}),id:profile.user_id,name:profile.username,initial:(profile.username?.[0]||'P').toUpperCase(),color:member?.color||'avatar-cyan',avatar:profile.avatar_url||'',banner:profile.equipped_cosmetics?._banner_url||'',bannerPosition:profile.equipped_cosmetics?._banner_position||{x:50,y:50},equippedCosmetics:profile.equipped_cosmetics||{},level,xp,faction:affiliations.map(row=>row.faction).join(' · ')||'Independent',factionMemberships:affiliations,game:(profile.favorite_games||[]).join(' · ')||'Multi-game',favoriteGames:Array.isArray(profile.favorite_games)?profile.favorite_games:[],bio:profile.bio||'Arcade player.',online:Boolean(profile.show_online),isDonator:liveDonatorUserIds.has(String(profile.user_id)),isVaPlus:liveVaPlusUserIds.has(String(profile.user_id)),socialBadges:(liveMemberSocialBadges.get(String(profile.user_id))||[]).map(provider=>provider==='twitch'?'Twitch Supporter':'YouTube Supporter')};
         }
       }catch(error){console.warn('Public player profile could not load:',error.message);}
     }
@@ -1120,12 +1150,12 @@
     const back=document.getElementById('modal-backdrop'),title=document.getElementById('modal-title'),eye=document.getElementById('modal-eyebrow'),body=document.getElementById('modal-body');
     const level=levelFor(Number(member.xp)||0),percent=Math.max(0,Math.min(100,Math.round(((Number(member.xp)||0)-level.floor)/Math.max(1,level.ceiling-level.floor)*100)));
     const factions=(member.factionMemberships||[]).map((item,index)=>'<article class="profile-org-card"><span class="profile-org-index">'+String(index+1).padStart(2,'0')+'</span><span class="profile-org-crest">'+esc((item.faction||'F').slice(0,1))+'</span><span class="profile-org-copy"><b>'+esc(item.faction)+'</b><small>'+esc(item.game||'COMMUNITY ORGANIZATION')+'</small></span><span class="profile-org-rank"><b>'+esc(item.rank||'Member')+'</b><small>'+(item.isLeader?'ORG LEADER':'MEMBER')+'</small></span></article>').join('');
-    const memberStaffRole=staffRecord(member.name)?.role;const badges=[levelTitle(Number(member.level)||1),...((member.factionMemberships||[]).length?['Faction Member']:[]),...weeklyGameAchievementLabels(memberWeeklyAwards),...(memberStaffRole?[staffBadgeName(memberStaffRole)].filter(Boolean):[]),...(member.isDonator?['Donator']:[]),...(member.isVaPlus?['VA Plus']:[]),...moderatorBadgesFor(member.name)];
+    const memberStaffRole=staffRecord(member.name)?.role;const badges=[levelTitle(Number(member.level)||1),...((member.factionMemberships||[]).length?['Faction Member']:[]),...weeklyGameAchievementLabels(memberWeeklyAwards),...(memberStaffRole?[staffBadgeName(memberStaffRole)].filter(Boolean):[]),...(member.isDonator?['Donator']:[]),...(member.isVaPlus?['VA Plus']:[]),...(member.socialBadges||[]),...moderatorBadgesFor(member.name)];
     const games=(member.favoriteGames||[]).map(game=>'<span>'+esc(game)+'</span>').join('')||'<span>'+esc(member.game||'Multi-game')+'</span>';
     title.textContent=member.name;eye.textContent='PUBLIC PLAYER PROFILE';
     const avatarMarkup=member.avatar?'<img class="public-profile-avatar '+(member.equippedCosmetics?.frame==='crimson-frame'?'has-crimson-frame ':'')+(member.equippedCosmetics?.effect==='legendary-effect'?'has-legendary-effect':'')+'" src="'+esc(member.avatar)+'" alt="">':'<div class="avatar-xxl '+esc(member.color||'avatar-cyan')+(member.equippedCosmetics?.frame==='crimson-frame'?' has-crimson-frame':'')+(member.equippedCosmetics?.effect==='legendary-effect'?' has-legendary-effect':'')+'">'+esc(member.initial||member.name[0]||'P')+'</div>';
     const statusMarkup=member.online?'<i class="live-dot"></i> ONLINE NOW':'<i class="offline-dot"></i> OFFLINE';
-    const badgeMarkup=badges.map((badge,index)=>'<span class="profile-achievement-chip badge-tone-'+(index%4)+(badge==='Donator'?' donor-achievement-chip':badge==='VA Plus'?' va-plus-achievement-chip':'')+'"><span>'+(badge==='Donator'?'✦':'✦')+'</span>'+esc(badge)+'</span>').join('')||'<p class="profile-empty-note">Player milestones will appear here.</p>';
+    const badgeMarkup=badges.map((badge,index)=>'<span class="profile-achievement-chip badge-tone-'+(index%4)+(badge==='Donator'?' donor-achievement-chip':badge==='VA Plus'?' va-plus-achievement-chip':badge==='Twitch Supporter'||badge==='YouTube Supporter'?' social-supporter-achievement-chip':'')+'"><span>✦</span>'+esc(badge)+'</span>').join('')||'<p class="profile-empty-note">Player milestones will appear here.</p>';
     const orgCount=(member.factionMemberships||[]).length;
     const equippedCosmetics=rewardCatalog.filter(item=>!item.unlockOnly&&member.equippedCosmetics?.[item.kind]===item.id);
     const cosmeticTags=equippedCosmetics.map(item=>'<span>'+esc(item.icon)+' '+esc(item.name)+'</span>').join('');
@@ -1193,7 +1223,7 @@
     else grid.innerHTML=list.length?list.map(m=>{
       const staff=staffRecord(m.name);
       const memberships=(m.factionMemberships||[]).filter(row=>row.faction&&row.faction!=='Independent');
-      const earnedBadges=[...new Set([String(m.rank||levelTitle(Number(m.level)||1)),...(memberships.length?['Faction Member']:[]),...(memberships.some(row=>row.isLeader)?['Org Leader']:[]),...(staff?[staffBadgeName(staff.role)]:[]),...moderatorBadgesFor(m.name),...(m.isDonator?['Donator']:[]),...(m.isVaPlus?['VA Plus']:[])].filter(Boolean))];
+      const earnedBadges=[...new Set([String(m.rank||levelTitle(Number(m.level)||1)),...(memberships.length?['Faction Member']:[]),...(memberships.some(row=>row.isLeader)?['Org Leader']:[]),...(staff?[staffBadgeName(staff.role)]:[]),...moderatorBadgesFor(m.name),...(m.isDonator?['Donator']:[]),...(m.isVaPlus?['VA Plus']:[]),...(m.socialBadges||[])].filter(Boolean))];
       const achievementChips=earnedBadges.slice(0,5).map(name=>`<span class="member-achievement-chip${name==='Donator'?' donor':name==='VA Plus'?' va-plus':''}"><i>✦</i>${esc(name)}</span>`).join('')+(earnedBadges.length>5?`<span class="member-achievement-chip more">+${earnedBadges.length-5}</span>`:'');
       const achievementMarkup=`<div class="member-achievement-preview"><div class="member-achievement-heading"><span class="eyebrow">ACHIEVEMENTS &amp; BADGES</span><small>${String(earnedBadges.length).padStart(2,'0')} UNLOCKED</small></div><div class="member-achievement-chips">${achievementChips||'<span class="member-achievement-chip">No badges yet</span>'}</div><small class="member-achievement-hint">Open profile for the full achievement list.</small></div>`;
       const orgMarkup=memberships.length?memberships.map(row=>`<span class="member-org-chip"><small>${esc(row.faction)}</small><b>${esc(row.rank||'Member')}${row.isLeader?' · LEADER':''}</b></span>`).join(''):`<span class="member-org-empty">${esc(m.faction||'Independent')}</span>`;
@@ -2062,7 +2092,7 @@
   document.getElementById('community-xp-missions-list').addEventListener('submit',async e=>{const form=e.target.closest('[data-community-claim]');if(!form)return;e.preventDefault();const mission=communityMissionCatalog().find(item=>item.id===form.dataset.communityClaim),proof=String(new FormData(form).get('proof')||'').trim();if(!mission||!proof)return;const previous=[...(data.communityClaims||[])].reverse().find(item=>item.username.toLowerCase()===data.profile.display.toLowerCase()&&item.missionId===mission.id);if(previous&&['pending','approved'].includes(previous.status)){showToast('This mission is already claimed or complete.');return;}if(databaseMode){try{const backend=await window.VABackendReady;await backend.submitCommunityXpClaim({user_id:data.currentUserId,mission_key:mission.id,provider:mission.platform,proof,xp_reward:mission.xp});data.communityClaims.push({id:`claim-${Date.now()}`,username:data.profile.display,missionId:mission.id,platform:mission.platform,proof,xp:mission.xp,status:'pending',submittedAt:new Date().toISOString()});renderCommunityMissions();showToast(`${mission.platform} XP claim sent for staff review.`);}catch(error){showToast(error.message||'Community XP claim could not be saved.');}return;}data.communityClaims.push({id:`community-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,username:data.profile.display,missionId:mission.id,platform:mission.platform,proof,xp:mission.xp,status:'pending',submittedAt:new Date().toISOString()});persist();renderCommunityMissions();showToast(`${mission.platform} XP claim sent for staff review.`);});
   window.addEventListener('va-password-recovery',()=>openModal('password-reset'));
   const requestedRoute=location.hash.slice(1);
-  if(databaseMode){window.VABackendReady.then(async backend=>{await refreshSiteConfiguration();await refreshRecentSignups();const auth=await backend.currentUser();if(auth.user)await hydrateBackendUser(backend,auth.user);else clearLiveGuestState();update();if(requestedRoute&&document.getElementById(`page-${requestedRoute}`))route(requestedRoute);}).catch(error=>{clearLiveGuestState();update();console.error('Database unavailable:',error);showToast('Account service could not connect: '+(error.message||'check your connection and try again.'));});}
+  if(databaseMode){window.VABackendReady.then(async backend=>{await refreshSiteConfiguration();await refreshRecentSignups();const auth=await backend.currentUser();if(auth.user)await hydrateBackendUser(backend,auth.user);else clearLiveGuestState();if(auth.user)await resumeSocialFollowConnection(backend);update();if(requestedRoute&&document.getElementById(`page-${requestedRoute}`))route(requestedRoute);}).catch(error=>{clearLiveGuestState();update();console.error('Database unavailable:',error);showToast('Account service could not connect: '+(error.message||'check your connection and try again.'));});}
   else if (requestedRoute && document.getElementById(`page-${requestedRoute}`)) route(requestedRoute);
   update(); renderChallenges(); renderMembers(); renderRecentActivity(); renderHomeCreatorClips(); refreshWeeklyLeaderboard(); renderAdminFactions(); renderAdminClaims(); renderPremiumClaims(); renderAdminStaff(); renderAdminMembers(); renderSanctions(); renderAdminChatReview(); applyAdminPermissions();setInterval(()=>{if(databaseMode&&data.currentUserId)refreshAccountNotifications();},30_000);setInterval(()=>{renderSanctions();renderMembers();refreshRecentSignups();if(databaseMode&&data.currentUserId&&can(currentStaffRole(),'manageMembers')&&document.getElementById('page-members')?.classList.contains('active'))refreshMemberDirectory();if(databaseMode&&data.currentUserId&&currentStaffRole())refreshBackendAdminData();},120_000);
 })();
