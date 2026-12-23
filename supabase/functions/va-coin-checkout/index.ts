@@ -160,7 +160,7 @@ Deno.serve(async (req: Request) => {
       if (targetTier !== currentTier + 1) return json(req, { error: currentTier >= 5 ? "All VA Plus tiers are already unlocked." : "Your tier progress changed. Refresh the page and try again." }, 409);
       const thresholds = [0, 500, 2500, 5000, 10000, 25000];
       const amountPence = Math.max(1, thresholds[targetTier] - donationPence);
-      const tierNames = ["", "Arcade Supporter", "Crew Supporter", "Arcade Insider", "Founders Circle", "Arcade Legend"];
+      const tierNames = ["", "Tier 1", "Tier 2", "Tier 3", "Tier 4", "Tier 5"];
       const amount = (amountPence / 100).toFixed(2);
       const paypalOrder = await paypalRequest(cfg, token, "/v2/checkout/orders", {
         method: "POST",
