@@ -231,6 +231,9 @@
         const result = await client.from('site_config').select('settings,updated_at').eq('config_key', 'main').single();
         return unwrap(result);
       },
+      async creatorFeed() {
+        return unwrap(await client.functions.invoke('creator-feed', { body: {} }));
+      },
       async saveSiteSettings(settings) {
         const result = await client.from('site_config').update({ settings, updated_at: new Date().toISOString() }).eq('config_key', 'main').select('settings,updated_at').single();
         return unwrap(result);
