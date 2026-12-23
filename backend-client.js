@@ -82,6 +82,11 @@
         const scopes=provider==='twitch'?'user:read:email user:read:follows':'openid email profile https://www.googleapis.com/auth/youtube.readonly';
         return unwrap(await client.auth.linkIdentity({provider:provider==='twitch'?'twitch':'google',options:{redirectTo:new URL(window.location.pathname,window.location.origin).href,scopes,queryParams:provider==='youtube'?{access_type:'offline',prompt:'consent'}:undefined}}));
       },
+      async connectKickAccount() {
+        const result = unwrap(await client.functions.invoke('kick-oauth', { body: { action: 'start' } }));
+        if (!result?.url) throw new Error('Kick linking could not start. Please try again.');
+        window.location.assign(result.url);
+      },
       async verifySocialFollow(provider,accessToken) {
         return unwrap(await client.functions.invoke('social-follow-verify',{body:{provider,accessToken}}));
       },
