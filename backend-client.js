@@ -72,6 +72,19 @@
       async memberVaPlusIds() {
         return unwrap(await client.rpc('public_member_va_plus_ids'));
       },
+      async mySocialFollowBadges(userId) {
+        return unwrap(await client.from('social_follow_badges').select('provider').eq('user_id',userId));
+      },
+      async publicMemberSocialBadges() {
+        return unwrap(await client.rpc('public_member_social_badges'));
+      },
+      async connectSocialAccount(provider) {
+        const scopes=provider==='twitch'?'user:read:email user:read:follows':'openid email profile https://www.googleapis.com/auth/youtube.readonly';
+        return unwrap(await client.auth.linkIdentity({provider:provider==='twitch'?'twitch':'google',options:{redirectTo:new URL(window.location.pathname,window.location.origin).href,scopes,queryParams:provider==='youtube'?{access_type:'offline',prompt:'consent'}:undefined}}));
+      },
+      async verifySocialFollow(provider,accessToken) {
+        return unwrap(await client.functions.invoke('social-follow-verify',{body:{provider,accessToken}}));
+      },
       async publicMemberProfile(userId) {
         const rows=unwrap(await client.rpc('public_member_profile_v2', { p_user_id:userId }));
         return Array.isArray(rows)?(rows[0]||null):rows;
