@@ -115,6 +115,10 @@ async function approvedSupport(cfg: ReturnType<typeof settings>, userId: string)
   const rows = await databaseRequest(cfg, "support_applications?select=category,donation_amount_gbp&user_id=eq." + encodeURIComponent(userId) + "&status=eq.approved");
   return Array.isArray(rows) ? rows : [];
 }
+async function awardedTier(cfg: ReturnType<typeof settings>, userId: string) {
+  const rows = await databaseRequest(cfg, "va_plus_tier_awards?select=tier&user_id=eq." + encodeURIComponent(userId));
+  return Array.isArray(rows) ? rows.reduce((max: number, row: any) => Math.max(max, Number(row.tier) || 0), 0) : 0;
+}
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req) });
@@ -147,14 +151,15 @@ Deno.serve(async (req: Request) => {
       if (cfg.mode !== "live" || !cfg.merchantIdValid) return json(req, { error: "VA Plus checkout is available only after PayPal Live merchant verification." }, 503);
       const targetTier = Number(body?.targetTier);
       if (!Number.isInteger(targetTier) || targetTier < 1 || targetTier > 5) return json(req, { error: "Choose a valid VA Plus tier." }, 400);
-      const supportRows = await approvedSupport(cfg, user.id);
+      const [supportRows, priorTier] = await Promise.all([approvedSupport(cfg, user.id), awardedTier(cfg, user.id)]);
       const donationPence = supportRows.filter((row: any) => row.category === "donation")
         .reduce((sum: number, row: any) => sum + Math.max(0, Math.round(Number(row.donation_amount_gbp || 0) * 100)), 0);
-      const hasTierOne = supportRows.some((row: any) => row.category === "subscription" || row.category === "donation");
-      const currentTier = donationPence >= 25000 ? 5 : donationPence >= 10000 ? 4 : donationPence >= 5000 ? 3 : donationPence >= 2500 ? 2 : hasTierOne ? 1 : 0;
+      const hasLegacyTierOne = supportRows.some((row: any) => row.category === "subscription");
+      const donationTier = donationPence >= 25000 ? 5 : donationPence >= 10000 ? 4 : donationPence >= 5000 ? 3 : donationPence >= 2500 ? 2 : donationPence >= 500 ? 1 : 0;
+      const currentTier = Math.max(priorTier, donationTier, hasLegacyTierOne ? 1 : 0);
       if (targetTier !== currentTier + 1) return json(req, { error: currentTier >= 5 ? "All VA Plus tiers are already unlocked." : "Your tier progress changed. Refresh the page and try again." }, 409);
-      const thresholds = [0, 100, 2500, 5000, 10000, 25000];
-      const amountPence = targetTier === 1 ? 100 : Math.max(1, thresholds[targetTier] - donationPence);
+      const thresholds = [0, 500, 2500, 5000, 10000, 25000];
+      const amountPence = Math.max(1, thresholds[targetTier] - donationPence);
       const tierNames = ["", "Arcade Supporter", "Crew Supporter", "Arcade Insider", "Founders Circle", "Arcade Legend"];
       const amount = (amountPence / 100).toFixed(2);
       const paypalOrder = await paypalRequest(cfg, token, "/v2/checkout/orders", {
