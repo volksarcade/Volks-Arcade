@@ -72,6 +72,9 @@
       async memberVaPlusIds() {
         return unwrap(await client.rpc('public_member_va_plus_ids'));
       },
+      async publicMemberVaPlusTiers() {
+        return unwrap(await client.rpc('public_member_va_plus_tiers'));
+      },
       async mySocialFollowBadges(userId) {
         return unwrap(await client.from('social_follow_badges').select('provider').eq('user_id',userId));
       },
