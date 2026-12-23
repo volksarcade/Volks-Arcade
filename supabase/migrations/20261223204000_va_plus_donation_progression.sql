@@ -58,7 +58,7 @@ begin
   update public.va_plus_orders set status='completed',capture_id=p_capture_id,support_application_id=app_id,completed_at=now() where paypal_order_id=p_order_id;
   return jsonb_build_object('already_fulfilled',false,'tier',unlocked_tier,'amount_pence',p_amount_pence,'coins_awarded',total_coins,'xp_awarded',total_xp);
 end;
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.review_support_application(p_application_id uuid, p_approve boolean, p_duration_months integer, p_donation_amount_gbp numeric)
  RETURNS timestamp with time zone
